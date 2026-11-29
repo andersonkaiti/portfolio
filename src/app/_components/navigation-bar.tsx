@@ -14,7 +14,7 @@ import { cn } from 'cn'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DarkModeButton } from './dark-mode-button'
 import { LanguageToggle } from './language-toggle'
 
@@ -72,6 +72,60 @@ function CtaButton({ label, link, onNavigate }: CtaButtonProps) {
   )
 }
 
+const ACTIVE_LINE = 0.35
+
+function useActiveLink(links: string[], enabled: boolean) {
+  const [active, setActive] = useState<string | null>(null)
+  const key = links.join('|')
+
+  useEffect(() => {
+    if (!enabled) {
+      setActive(null)
+      return
+    }
+
+    const hashes = key.split('|')
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const line = window.innerHeight * ACTIVE_LINE
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2
+      let current: string | null = null
+
+      for (const hash of hashes) {
+        const element = document.getElementById(hash.slice(1))
+
+        if (element && element.getBoundingClientRect().top <= line) {
+          current = hash
+        }
+      }
+
+      setActive(atBottom ? (hashes.at(-1) ?? current) : current)
+    }
+
+    const schedule = () => {
+      if (!frame) {
+        frame = requestAnimationFrame(update)
+      }
+    }
+
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [key, enabled])
+
+  return active
+}
+
 export function NavigationBar() {
   const { handleNavClick } = useLenis()
   const t = useTranslations('nav')
@@ -94,13 +148,17 @@ export function NavigationBar() {
 
   const contactLink = isSubPage ? '/#contact' : '#contact'
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const activeLink = useActiveLink(
+    navItems.map((item) => item.link),
+    !isSubPage,
+  )
 
   return (
     <Navbar>
       {/* Desktop Navigation */}
       <NavBody>
         <Logo />
-        <NavItems items={navItems} />
+        <NavItems items={navItems} activeLink={activeLink} />
         <div className="flex items-center gap-1">
           <LanguageToggle />
           <DarkModeButton />
@@ -115,13 +173,14 @@ export function NavigationBar() {
       {/* Mobile Navigation */}
       <MobileNav>
         <MobileNavHeader>
-          <MobileNavToggle
-            isOpen={isMobileMenuOpen}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          />
-          <div className="flex items-center gap-2">
+          <Logo />
+          <div className="flex items-center gap-1">
             <LanguageToggle />
             <DarkModeButton />
+            <MobileNavToggle
+              isOpen={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            />
           </div>
         </MobileNavHeader>
 
@@ -131,7 +190,8 @@ export function NavigationBar() {
         >
           {navItems.map((item: NavItem, index: number) => (
             <a
-              className="relative text-muted-foreground transition-colors hover:text-foreground"
+              className="relative flex min-h-11 items-center rounded-2xl px-3 text-[17px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              aria-current={activeLink === item.link ? 'true' : undefined}
               data-aos="fade-down"
               data-aos-delay={60 * index}
               style={{ transitionDelay: `${60 * index}ms` }}
@@ -149,7 +209,20 @@ export function NavigationBar() {
                 handleNavClick(item.link)
               }}
             >
-              <span className="block">{item.name}</span>
+              {activeLink === item.link && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-2xl bg-accent"
+                />
+              )}
+              <span
+                className={cn(
+                  'relative block',
+                  activeLink === item.link && 'text-foreground',
+                )}
+              >
+                {item.name}
+              </span>
             </a>
           ))}
         </MobileNavMenu>
