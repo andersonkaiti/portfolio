@@ -942,6 +942,32 @@ details[open] > summary .ak-plus {
   }
 }
 
+.ak-project [data-nimg="fill"] {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-project:hover [data-nimg="fill"] {
+  transform: scale(1.012);
+}
+
+.ak-project-frame {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s;
+}
+
+.ak-project-frame:active {
+  transform: scale(0.975);
+  opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-project [data-nimg="fill"],
+  .ak-project-frame {
+    transition: none;
+  }
+}
+
 .ak-stop {
   width: 11px;
   height: 11px;

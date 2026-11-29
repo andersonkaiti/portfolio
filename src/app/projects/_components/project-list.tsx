@@ -100,7 +100,11 @@ export function ProjectList({ projects }: ProjectListProps) {
                     scale: { duration: 0.2 },
                   }}
                 >
-                  <Project {...project} demoLabel={t('demo')} />
+                  <Project
+                    {...project}
+                    demoLabel={t('demo')}
+                    codeLabel={t('code')}
+                  />
                 </motion.div>
               ))}
             </AnimatePresence>

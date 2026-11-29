@@ -2,36 +2,33 @@ import { ProjectPlaceholder } from '@components/ui/project-placeholder'
 import { ProjectReveal } from '@components/ui/project-reveal'
 import type { IGithubRepository } from '@http/get-projects'
 import { formatTitle } from '@utils/format-title'
-import { formatTopic } from '@utils/format-topic'
 import { getPreviewSrc } from '@utils/get-preview-src'
-import { ArrowUpRight } from 'lucide-react'
-import Link from 'next/link'
+import { ProjectDetails } from '../../_components/sections/projects/project-details'
 import { ProjectPreview } from './project-preview'
-import { TopicLogoImage } from './topic-logo-image'
-import { getTopicLogo } from './topic-to-logo'
 
 interface ProjectProps extends IGithubRepository {
   demoLabel: string
+  codeLabel: string
 }
-
-const LINK_CLASS =
-  'inline-flex items-center gap-1.5 border-b-[1.5px] border-foreground pb-0.5 text-sm font-semibold text-foreground no-underline transition-colors hover:border-primary hover:text-primary'
 
 export function Project({
   name,
   description,
   homepage,
+  html_url,
   topics,
+  updated_at,
   demoLabel,
+  codeLabel,
 }: ProjectProps) {
   const previewSrc = getPreviewSrc(homepage)
 
   return (
     <ProjectReveal
       imageRadius={16}
-      className="flex flex-col gap-5"
+      className="ak-project flex flex-col gap-5"
       image={
-        <div className="group/card relative aspect-16/10 overflow-hidden rounded-2xl bg-ph">
+        <div className="ak-project-frame group/card relative aspect-16/10 overflow-hidden rounded-2xl bg-ph">
           {previewSrc && homepage ? (
             <ProjectPreview
               src={previewSrc}
@@ -45,46 +42,17 @@ export function Project({
         </div>
       }
     >
-      <div className="flex flex-col gap-3">
-        <h2 className="text-2xl leading-tight font-bold tracking-[-0.02em]">
-          {formatTitle(name)}
-        </h2>
-
-        <p className="text-[17px] text-body">{description}</p>
-
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {topics.map((topic) => {
-            const logo = getTopicLogo(topic)
-
-            if (!logo) {
-              return null
-            }
-
-            return (
-              <span key={topic} className="inline-flex items-center gap-2">
-                <TopicLogoImage logo={logo} topic={topic} size={16} />
-                <span className="text-sm leading-none text-foreground">
-                  {formatTopic(topic)}
-                </span>
-              </span>
-            )
-          })}
-        </div>
-
-        {homepage && (
-          <div className="pt-1">
-            <Link
-              href={homepage}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${demoLabel} — ${formatTitle(name)}`}
-              className={LINK_CLASS}
-            >
-              {demoLabel} <ArrowUpRight className="size-3.5" />
-            </Link>
-          </div>
-        )}
-      </div>
+      <ProjectDetails
+        name={name}
+        description={description}
+        topics={topics}
+        homepage={homepage}
+        repoUrl={html_url}
+        updatedAt={updated_at}
+        demoLabel={demoLabel}
+        codeLabel={codeLabel}
+        as="h2"
+      />
     </ProjectReveal>
   )
 }

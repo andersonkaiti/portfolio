@@ -17,7 +17,12 @@ export async function ProjectList({ projects }: ProjectListProps) {
     <div>
       <div>
         {latestsProjects.map((project) => (
-          <Project key={project.id} {...project} demoLabel={t('demo')} />
+          <Project
+            key={project.id}
+            {...project}
+            demoLabel={t('demo')}
+            codeLabel={t('code')}
+          />
         ))}
       </div>
 
