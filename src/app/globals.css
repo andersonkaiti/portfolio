@@ -924,6 +924,24 @@ details[open] > summary .ak-plus {
   }
 }
 
+.ak-list-row {
+  transition:
+    color 0.2s ease,
+    padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group\/row:hover .ak-list-row,
+.ak-list-row:hover {
+  padding-left: 6px;
+  color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-list-row {
+    transition: none;
+  }
+}
+
 .ak-stop {
   width: 11px;
   height: 11px;

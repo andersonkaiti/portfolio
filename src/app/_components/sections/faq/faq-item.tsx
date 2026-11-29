@@ -25,8 +25,8 @@ export function FaqItem({ question, answer }: FaqItemProps) {
         onOpenChange={setOpen}
         className="border-b border-dash/35 py-[22px]"
       >
-        <CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between gap-4 text-left text-lg font-semibold">
-          {question}
+        <CollapsibleTrigger className="group/row flex w-full cursor-pointer items-center justify-between gap-4 text-left text-lg font-semibold">
+          <span className="ak-list-row">{question}</span>
           <motion.span
             aria-hidden="true"
             className="text-xl text-primary"
