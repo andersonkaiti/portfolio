@@ -923,3 +923,27 @@ details[open] > summary .ak-plus {
     background-position: 50% 0;
   }
 }
+
+.ak-stop {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--dash);
+  background: var(--background);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ak-stop[data-reached] {
+  border-color: var(--primary);
+  background: var(--primary);
+  transform: scale(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-stop {
+    transition: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { ExperienceTimeline } from '@components/ui/experience-timeline'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import type React from 'react'
@@ -27,19 +28,18 @@ export type WorkExperienceProps = React.HTMLAttributes<HTMLDivElement> & {
 export function WorkExperience({
   experiences,
   className,
-  ...props
 }: WorkExperienceProps) {
   const rows = experiences.flatMap((exp) =>
     exp.positions.map((pos) => ({ exp, pos })),
   )
 
   return (
-    <div {...props} className={className}>
+    <ExperienceTimeline className={className}>
       {rows.map(({ exp, pos }, index) => (
         <div
           key={pos.id}
           className={cn(
-            'grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-12 gap-y-4 border-b border-dash/35 py-9 last:border-b-0',
+            'relative grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-12 gap-y-4 border-b border-dash/35 py-9 last:border-b-0',
             exp.isCurrentEmployer && 'ak-live-row',
           )}
           data-aos="fade-up"
@@ -47,6 +47,11 @@ export function WorkExperience({
           style={{ transitionDelay: `${index * 80}ms` }}
           suppressHydrationWarning
         >
+          <span
+            aria-hidden="true"
+            data-timeline-stop=""
+            className="ak-stop absolute top-[44px] -left-9"
+          />
           <div>
             <h3 className="text-[22px] font-bold tracking-[-0.01em]">
               {pos.title}
@@ -76,6 +81,6 @@ export function WorkExperience({
           )}
         </div>
       ))}
-    </div>
+    </ExperienceTimeline>
   )
 }
