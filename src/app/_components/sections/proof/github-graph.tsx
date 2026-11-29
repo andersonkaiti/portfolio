@@ -95,7 +95,7 @@ export async function GithubGraph() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
         <div>
-          <div className="font-display text-[clamp(56px,6.4vw,84px)] leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums">
+          <div className="font-display text-[clamp(48px,5vw,72px)] leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums">
             <CountUp value={stats.total} />
           </div>
           <div
@@ -131,7 +131,6 @@ export async function GithubGraph() {
       <ContributionGraph
         className="mt-10"
         data={data}
-        showLegend
         showTooltips
         caption={t.rich('source', {
           date: format.dateTime(today, { dateStyle: 'medium' }),

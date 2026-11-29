@@ -1,14 +1,13 @@
 import { Skeleton } from '@components/ui/skeleton'
 
 const SUMMARY_WIDTHS = ['w-32', 'w-24', 'w-36', 'w-16']
-const CONTRIBUTION_LEVELS = [0, 1, 2, 3, 4]
 
 export function LoadingSkeleton() {
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
         <div>
-          <Skeleton className="h-[clamp(56px,6.4vw,84px)] w-[clamp(180px,20vw,260px)] rounded-lg" />
+          <Skeleton className="h-[clamp(48px,5vw,72px)] w-[clamp(160px,18vw,230px)] rounded-lg" />
           <Skeleton className="mt-3 h-4 w-52" />
         </div>
 
@@ -24,14 +23,7 @@ export function LoadingSkeleton() {
 
       <Skeleton className="mt-10 h-[200px] w-full rounded-lg" />
 
-      <div className="mt-4 flex items-center justify-between gap-4">
-        <Skeleton className="h-4 w-56" />
-        <div className="flex items-center gap-1">
-          {CONTRIBUTION_LEVELS.map((level) => (
-            <Skeleton key={level} className="size-3 rounded-sm" />
-          ))}
-        </div>
-      </div>
+      <Skeleton className="mt-5 h-4 w-56" />
     </>
   )
 }

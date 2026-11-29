@@ -1,34 +1,24 @@
 'use client'
 
-import { FIGURE_THEME } from '@components/iso/figure-theme'
 import { CountUp } from '@components/ui/count-up'
 import { jetBrainsMono } from '@lib/fonts'
-import type { HairlineProps } from '@lucasmarkes/hairline/react'
 import { cn } from 'cn'
 import { MotionConfig, motion, useInView } from 'motion/react'
-import { type ComponentType, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 interface ProofStatProps {
   value: string
   label: string
   note: string
-  Figure: ComponentType<HairlineProps>
   index: number
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-export function ProofStat({
-  value,
-  label,
-  note,
-  Figure,
-  index,
-}: ProofStatProps) {
+export function ProofStat({ value, label, note, index }: ProofStatProps) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, amount: 0.35 })
   const base = index * 0.08
-  const state = inView ? 'show' : 'hide'
   const [hover, setHover] = useState(false)
   const [settled, setSettled] = useState(false)
 
@@ -38,7 +28,7 @@ export function ProofStat({
         ref={ref}
         onPointerEnter={() => setHover(true)}
         onPointerLeave={() => setHover(false)}
-        className="relative flex items-center justify-between gap-4 pt-7"
+        className="relative flex flex-col gap-3 pt-6"
       >
         <motion.span
           aria-hidden="true"
@@ -60,49 +50,27 @@ export function ProofStat({
           }
         />
 
-        <div className="flex min-w-0 flex-col gap-4">
-          <strong className="font-display text-[clamp(64px,7vw,96px)] leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums">
-            <CountUp value={value} />
-          </strong>
-          <div>
-            <motion.div
-              className="text-[19px] font-semibold leading-tight"
-              initial={{ opacity: 0, y: 10 }}
-              animate={
-                state === 'show' ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }
-              }
-              transition={{ duration: 0.5, delay: base + 0.25, ease: EASE }}
-            >
-              {label}
-            </motion.div>
-            <motion.div
-              className={cn(
-                'mt-1.5 text-[13px] leading-normal text-muted-foreground',
-                jetBrainsMono.className,
-              )}
-              initial={{ opacity: 0, y: 10 }}
-              animate={
-                state === 'show' ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }
-              }
-              transition={{ duration: 0.5, delay: base + 0.35, ease: EASE }}
-            >
-              {note}
-            </motion.div>
-          </div>
-        </div>
-
+        <strong className="font-display text-[clamp(48px,5vw,72px)] leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums">
+          <CountUp value={value} />
+        </strong>
         <motion.div
-          aria-hidden="true"
-          className="w-[132px] shrink-0 sm:w-[170px]"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={
-            state === 'show'
-              ? { opacity: 1, scale: 1 }
-              : { opacity: 0, scale: 0.92 }
-          }
-          transition={{ duration: 0.7, delay: base + 0.3, ease: EASE }}
+          className="text-[17px] leading-tight font-semibold"
+          initial={{ opacity: 0, y: 10 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.5, delay: base + 0.25, ease: EASE }}
         >
-          <Figure tabIndex={-1} play={hover} style={FIGURE_THEME} />
+          {label}
+        </motion.div>
+        <motion.div
+          className={cn(
+            '-mt-1.5 text-[13px] leading-normal text-muted-foreground',
+            jetBrainsMono.className,
+          )}
+          initial={{ opacity: 0, y: 10 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.5, delay: base + 0.35, ease: EASE }}
+        >
+          {note}
         </motion.div>
       </div>
     </MotionConfig>

@@ -16,7 +16,6 @@ export interface ContributionData {
 export interface ContributionGraphProps
   extends React.HTMLAttributes<HTMLDivElement> {
   data?: ContributionData[]
-  showLegend?: boolean
   caption?: React.ReactNode
   showTooltips?: boolean
 }
@@ -42,13 +41,6 @@ const CONTRIBUTION_COLORS = [
 ]
 
 const LEVEL_0 = 0
-const LEVEL_1 = 1
-const LEVEL_2 = 2
-const LEVEL_3 = 3
-const LEVEL_4 = 4
-const CONTRIBUTION_LEVELS = [LEVEL_0, LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4]
-const MONDAY_UTC = Date.UTC(2024, 0, 1)
-const WEEKDAY_ROWS = [1, 3, 5]
 const subscribeNoop = () => () => {}
 const getClientSnapshot = () => true
 const getServerSnapshot = () => false
@@ -114,7 +106,6 @@ const buildLayout = (data: ContributionData[]): Layout => {
 export function ContributionGraph({
   data = [],
   className,
-  showLegend = true,
   caption,
   showTooltips = true,
   ...divProps
@@ -143,17 +134,6 @@ export function ContributionGraph({
     () => new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }),
     [locale],
   )
-  const weekdayLabels = useMemo(() => {
-    const formatter = new Intl.DateTimeFormat(locale, {
-      weekday: 'short',
-      timeZone: 'UTC',
-    })
-    return Array.from({ length: DAYS_IN_WEEK }, (_, row) =>
-      WEEKDAY_ROWS.includes(row)
-        ? formatter.format(MONDAY_UTC + (row - 1) * DAY_MS)
-        : '',
-    )
-  }, [locale])
 
   const handleDayHover = (day: ContributionData, event: React.MouseEvent) => {
     if (showTooltips && day.date) {
@@ -185,8 +165,7 @@ export function ContributionGraph({
   return (
     <div className={cn('contribution-graph', className)} {...divProps}>
       <div className="overflow-x-auto pb-2">
-        <div className="grid grid-cols-1 sm:min-w-[884px] sm:grid-cols-[36px_1fr] sm:gap-x-2">
-          <div className="max-sm:hidden" />
+        <div className="grid grid-cols-1 sm:min-w-[848px]">
           <div
             aria-hidden="true"
             className="relative h-5 font-mono text-xs text-muted-foreground [--off:0] [--tot:var(--w)] max-sm:[--off:var(--h)] max-sm:[--tot:26]"
@@ -209,20 +188,6 @@ export function ContributionGraph({
                 }}
               >
                 {monthFormatter.format(Date.UTC(2024, header.month, 1))}
-              </span>
-            ))}
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="grid grid-rows-7 gap-1 font-mono text-[11px] text-muted-foreground max-sm:hidden"
-          >
-            {weekdayLabels.map((day, index) => (
-              <span
-                className="flex items-center"
-                key={`${day}-${DAYS_IN_WEEK + index}`}
-              >
-                {day}
               </span>
             ))}
           </div>
@@ -329,25 +294,10 @@ export function ContributionGraph({
           document.body,
         )}
 
-      {showLegend && (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 font-mono text-sm text-muted-foreground">
-          <span>{caption}</span>
-          <span className="inline-flex items-center gap-2">
-            <span>{t('less')}</span>
-            <div className="flex items-center gap-1">
-              {CONTRIBUTION_LEVELS.map((level) => (
-                <div
-                  className={cn(
-                    'size-3.5 rounded-[3px]',
-                    CONTRIBUTION_COLORS[level],
-                  )}
-                  key={level}
-                />
-              ))}
-            </div>
-            <span>{t('more')}</span>
-          </span>
-        </div>
+      {caption && (
+        <p className="mt-5 font-mono text-sm text-muted-foreground">
+          {caption}
+        </p>
       )}
     </div>
   )
