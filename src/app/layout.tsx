@@ -1,5 +1,4 @@
 import { Clarity } from '@components/analytics/clarity'
-import { PageTransition } from '@components/motion/page-transition'
 import { TooltipProvider } from '@components/ui/tooltip'
 import { SITE_URL } from '@lib/agents/site'
 import { bricolage, instrumentSans, jetBrainsMono } from '@lib/fonts'
@@ -132,7 +131,6 @@ export default function RootLayout({
                     <ScrollProgress />
                     <ScrollFade />
                     <NavigationBar />
-                    <PageTransition />
 
                     {children}
                   </TooltipProvider>
