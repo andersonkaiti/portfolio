@@ -1,4 +1,5 @@
 import { PanelFigure } from '@components/iso/panel-figure'
+import { ExpandSection } from '@components/motion/expand-section'
 import { AnimatedText } from '@components/ui/animated-text'
 import { Reveal } from '@components/ui/reveal'
 import Link from 'next/link'
@@ -17,7 +18,7 @@ export async function ContactSection() {
     'ak-btn inline-flex min-h-14 items-center rounded-full border-[1.5px] border-on-signal px-8 text-lg font-semibold text-on-signal no-underline hover:bg-on-signal hover:text-[#f2f4f1]'
 
   return (
-    <section
+    <ExpandSection
       id="contact"
       className="ak-on-signal relative scroll-mt-[120px] overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal"
     >
@@ -100,6 +101,6 @@ export async function ContactSection() {
       </div>
 
       <PanelFigure className="mx-auto mb-10 block w-[300px] lg:absolute lg:top-1/2 lg:right-10 lg:z-10 lg:mx-0 lg:-mt-[230px] lg:mb-0 lg:w-[560px]" />
-    </section>
+    </ExpandSection>
   )
 }

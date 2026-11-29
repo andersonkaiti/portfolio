@@ -125,3 +125,35 @@ test.describe('Page transitions', () => {
     expect(await curtainSeen(page)).toBe(false)
   })
 })
+
+test.describe('Contact block', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+
+  test('expands to full width as it scrolls into view', async ({ page }) => {
+    const inset = () =>
+      page.evaluate(() => {
+        const clip = (document.querySelector('#contact') as HTMLElement).style
+          .clipPath
+        return Math.max(0, ...(clip.match(/[\d.]+/g) ?? []).map(Number))
+      })
+    const jumpTo = (offset: number) =>
+      page.evaluate((extra) => {
+        const contact = document.querySelector('#contact')
+        window.scrollTo({
+          top:
+            (contact?.getBoundingClientRect().top ?? 0) +
+            window.scrollY +
+            extra,
+          behavior: 'instant',
+        })
+      }, offset)
+
+    await page.goto('/')
+    await ready(page)
+    await jumpTo(-880)
+    await expect.poll(inset, POLL).toBeGreaterThan(1)
+
+    await jumpTo(0)
+    await expect.poll(inset, POLL).toBe(0)
+  })
+})
