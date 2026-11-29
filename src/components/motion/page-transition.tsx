@@ -6,8 +6,9 @@ import { cn } from 'cn'
 import { usePathname, useRouter } from 'next/navigation'
 import { useLayoutEffect, useRef } from 'react'
 
-const COVER = 0.2
-const REVEAL = 0.25
+const COVER = 0.3
+const REVEAL = 0.35
+const EASE = 'power2.inOut'
 const FALLBACK_MS = 8000
 const FILE = /\.[a-z0-9]+$/i
 
@@ -81,12 +82,12 @@ export function PageTransition() {
         .to(label.current, {
           yPercent: -120,
           autoAlpha: 0,
-          duration: 0.15,
-          ease: 'expo.in',
+          duration: 0.2,
+          ease: 'power2.in',
         })
         .to(
           curtain.current,
-          { yPercent: -100, duration: REVEAL, ease: 'expo.inOut' },
+          { yPercent: -100, duration: REVEAL, ease: EASE },
           0.05,
         )
     })
@@ -108,13 +109,13 @@ export function PageTransition() {
         .to(curtain.current, {
           yPercent: 0,
           duration: COVER,
-          ease: 'expo.inOut',
+          ease: EASE,
         })
         .fromTo(
           label.current,
           { yPercent: 120, autoAlpha: 0 },
-          { yPercent: 0, autoAlpha: 1, duration: 0.2, ease: 'expo.out' },
-          COVER - 0.1,
+          { yPercent: 0, autoAlpha: 1, duration: 0.25, ease: 'power2.out' },
+          COVER - 0.15,
         )
         .call(
           () => {
