@@ -21,35 +21,6 @@ export function SectionContainer({
   )
 }
 
-export function SectionBand({
-  children,
-  className,
-  innerClassName,
-  ...props
-}: {
-  children: React.ReactNode
-  innerClassName?: string
-} & HTMLAttributes<HTMLElement>) {
-  return (
-    <section
-      className={cn(
-        'ak-band relative scroll-mt-[120px] overflow-hidden',
-        className,
-      )}
-      {...props}
-    >
-      <div
-        className={cn(
-          'mx-auto w-full max-w-7xl px-6 py-14 md:py-20',
-          innerClassName,
-        )}
-      >
-        {children}
-      </div>
-    </section>
-  )
-}
-
 export function SectionHeader({
   children,
   side = 'center',

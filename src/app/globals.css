@@ -708,16 +708,6 @@ body {
   }
 }
 
-.ak-band {
-  background: linear-gradient(
-    180deg,
-    var(--background) 0,
-    var(--panel) 180px,
-    var(--panel) calc(100% - 180px),
-    var(--background) 100%
-  );
-}
-
 .ak-hero-check {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -795,22 +785,6 @@ body {
 
 .ak-btn:active {
   transform: scale(0.96);
-}
-
-.ak-row {
-  transition: border-color 0.25s;
-}
-
-.ak-row .ak-row-title {
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.ak-row:hover {
-  border-bottom-color: var(--foreground);
-}
-
-.ak-row:hover .ak-row-title {
-  transform: translateX(8px);
 }
 
 details[open] > summary .ak-plus {

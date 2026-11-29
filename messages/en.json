@@ -45,32 +45,26 @@
     "label": "What I build",
     "title": "What I build",
     "s1": {
-      "num": "01",
       "title": "High-Performance Full-Stack Interfaces",
       "desc": "React/Next.js front ends over typed Node.js APIs, validated end to end with Zod."
     },
     "s2": {
-      "num": "02",
       "title": "Smart TV & Digital Signage",
       "desc": "React Native TVOS apps with real-time WebSockets for signage and medical testing."
     },
     "s3": {
-      "num": "03",
       "title": "Gamification & Engagement",
       "desc": "Haptics, feeds and rankings in a health and fitness platform."
     },
     "s4": {
-      "num": "04",
       "title": "Fintech & Admin Dashboards",
       "desc": "B2B dashboards with Pix checkout."
     },
     "s5": {
-      "num": "05",
       "title": "Logistics & Tracking",
       "desc": "The full logistics flow: customer app, control panel and delivery-person interface."
     },
     "s6": {
-      "num": "06",
       "title": "Authentication & Security",
       "desc": "OAuth social login (Apple, Google, Facebook), RBAC and validation on public-sector systems."
     }

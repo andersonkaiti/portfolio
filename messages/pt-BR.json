@@ -45,32 +45,26 @@
     "label": "O que eu construo",
     "title": "O que eu construo",
     "s1": {
-      "num": "01",
       "title": "Interfaces full-stack de alta performance",
       "desc": "Front-ends em React/Next.js sobre APIs Node.js tipadas, validadas de ponta a ponta com Zod."
     },
     "s2": {
-      "num": "02",
       "title": "Smart TV e sinalização digital",
       "desc": "Apps React Native TVOS com WebSockets em tempo real para sinalização e exames médicos."
     },
     "s3": {
-      "num": "03",
       "title": "Gamificação e engajamento",
       "desc": "Haptics, feeds e rankings em uma plataforma de saúde e fitness."
     },
     "s4": {
-      "num": "04",
       "title": "Fintech e dashboards administrativos",
       "desc": "Dashboards B2B com checkout via Pix."
     },
     "s5": {
-      "num": "05",
       "title": "Logística e rastreamento",
       "desc": "O fluxo logístico completo: app do cliente, painel de controle e interface do entregador."
     },
     "s6": {
-      "num": "06",
       "title": "Autenticação e segurança",
       "desc": "Login social OAuth (Apple, Google, Facebook), RBAC e validação em sistemas do setor público."
     }
