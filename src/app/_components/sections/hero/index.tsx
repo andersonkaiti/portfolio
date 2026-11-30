@@ -51,28 +51,26 @@ export async function HeroSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={400} className="mt-8 flex flex-wrap gap-4 lg:mt-14">
+        <Reveal delay={400} className="mt-8 flex flex-wrap gap-3 lg:mt-12">
           <a
             href="#contact"
-            className="ak-btn inline-flex min-h-16 items-center gap-5 rounded-full bg-signal py-0 pr-2.5 pl-8 text-[17px] font-semibold text-on-signal no-underline"
+            className="ak-btn group inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-[15px] font-semibold text-on-signal no-underline"
           >
             {t('cta')}
-            <span
+            <ArrowRight
               aria-hidden="true"
-              className="inline-flex size-11 items-center justify-center rounded-full bg-on-signal text-signal"
-            >
-              <ArrowRight className="size-5" />
-            </span>
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+            />
           </a>
 
           <Link
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ak-btn inline-flex min-h-16 items-center gap-3 rounded-full border-[1.5px] border-foreground px-8 text-[17px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
+            className="ak-btn inline-flex h-12 items-center gap-2 rounded-full border border-foreground/25 px-6 text-[15px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
           >
             {t('linkedin')}
-            <ArrowUpRight aria-hidden="true" className="size-5" />
+            <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
         </Reveal>
 
