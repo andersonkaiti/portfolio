@@ -86,9 +86,9 @@ export async function HeroSection() {
         </Reveal>
       </div>
 
-      <Reveal delay={300} className="min-w-0">
+      <div className="min-w-0">
         <ReleaseFigure label={t('artLabel')} />
-      </Reveal>
+      </div>
     </header>
   )
 }
