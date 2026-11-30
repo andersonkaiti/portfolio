@@ -1,10 +1,10 @@
-import { IsoHeroArt } from '@components/iso/iso-hero-art'
 import { Reveal } from '@components/ui/reveal'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import { ReleaseFigure } from './release-figure'
 
 export async function HeroSection() {
   const t = await getTranslations('hero')
@@ -14,7 +14,7 @@ export async function HeroSection() {
 
   return (
     <header
-      className="mx-auto grid w-full max-w-7xl scroll-mt-[150px] items-center gap-x-6 gap-y-8 px-6 pt-16 pb-24 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)] lg:min-h-[calc(100svh-6rem)] lg:pt-40 lg:pb-32"
+      className="mx-auto grid w-full max-w-7xl scroll-mt-[150px] items-center gap-x-6 gap-y-8 px-6 pt-16 pb-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:min-h-[calc(100svh-6rem)] lg:pt-40 lg:pb-32"
       id="hero"
     >
       <div className="min-w-0">
@@ -89,10 +89,7 @@ export async function HeroSection() {
       </div>
 
       <Reveal delay={300} className="min-w-0">
-        <IsoHeroArt
-          label={t('artLabel')}
-          layers={[t('layerUi'), t('layerApi'), t('layerDb')]}
-        />
+        <ReleaseFigure label={t('artLabel')} />
       </Reveal>
     </header>
   )

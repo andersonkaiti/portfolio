@@ -22,10 +22,7 @@
     "subtitle": "React, Next.js and Node.js in TypeScript, with authentication, AWS serverless and automated tests from day one.",
     "cta": "Let's talk",
     "linkedin": "LinkedIn",
-    "artLabel": "Isometric diagram of three stacked layers: interface, API and database",
-    "layerUi": "React · Next.js",
-    "layerApi": "Node.js · Fastify",
-    "layerDb": "PostgreSQL",
+    "artLabel": "Terminal running a release: lint, type check, Vitest tests and the build pass, then the site deploys to production",
     "social": {
       "github": "Visit Anderson Kaiti's GitHub profile",
       "linkedin": "Connect with Anderson Kaiti on LinkedIn",

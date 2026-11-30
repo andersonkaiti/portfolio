@@ -22,10 +22,7 @@
     "subtitle": "React, Next.js e Node.js em TypeScript, com autenticação, AWS serverless e testes automatizados desde o primeiro dia.",
     "cta": "Vamos conversar",
     "linkedin": "LinkedIn",
-    "artLabel": "Diagrama isométrico de três camadas empilhadas: interface, API e banco de dados",
-    "layerUi": "React · Next.js",
-    "layerApi": "Node.js · Fastify",
-    "layerDb": "PostgreSQL",
+    "artLabel": "Terminal rodando um release: lint, checagem de tipos, testes do Vitest e o build passam, e o site vai para produção",
     "social": {
       "github": "Ver perfil no GitHub",
       "linkedin": "Conectar no LinkedIn",
