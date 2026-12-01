@@ -862,7 +862,7 @@ details[open] > summary .ak-plus {
 }
 
 ::view-transition-new(.fade-in) {
-  animation: var(--vt-enter) ease-out 60ms both vt-fade;
+  animation: var(--vt-enter) ease-out both vt-fade;
 }
 
 ::view-transition {
@@ -933,7 +933,7 @@ details[open] > summary .ak-plus {
 }
 
 ::view-transition-new(.title-morph) {
-  animation: none;
+  animation: 200ms ease-out both vt-fade;
   height: 100%;
   object-fit: none;
   object-position: left top;

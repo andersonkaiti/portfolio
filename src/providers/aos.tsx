@@ -18,13 +18,28 @@ export function AosProvider({ children }: { children: React.ReactNode }) {
     )
 
     const observedSet = new WeakSet()
+    let settled = false
+
+    const showNow = (el: HTMLElement) => {
+      el.style.transition = 'none'
+      el.classList.add('aos-animate')
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          el.style.removeProperty('transition')
+        })
+      })
+    }
 
     const observeElements = () => {
-      const elements = document.querySelectorAll('[data-aos]')
+      const elements = document.querySelectorAll<HTMLElement>('[data-aos]')
       for (const el of elements) {
         if (!observedSet.has(el)) {
           if (el.getBoundingClientRect().top < window.innerHeight) {
-            el.classList.add('aos-animate')
+            if (settled) {
+              showNow(el)
+            } else {
+              el.classList.add('aos-animate')
+            }
           } else {
             observer.observe(el)
           }
@@ -34,6 +49,9 @@ export function AosProvider({ children }: { children: React.ReactNode }) {
     }
 
     observeElements()
+    const settle = window.setTimeout(() => {
+      settled = true
+    }, 1500)
 
     const mutationObserver = new MutationObserver(() => {
       observeElements()
@@ -45,6 +63,7 @@ export function AosProvider({ children }: { children: React.ReactNode }) {
     })
 
     return () => {
+      window.clearTimeout(settle)
       observer.disconnect()
       mutationObserver.disconnect()
     }

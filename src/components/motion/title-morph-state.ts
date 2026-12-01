@@ -103,6 +103,13 @@ if (typeof window !== 'undefined') {
 
   window.addEventListener('wheel', settleForScroll, { passive: true })
   window.addEventListener('touchmove', settleForScroll, { passive: true })
+  window.addEventListener(
+    'pointerdown',
+    () => {
+      active?.skipTransition()
+    },
+    { passive: true, capture: true },
+  )
   window.addEventListener('keydown', (event) => {
     if (SCROLL_KEYS.has(event.key)) {
       settleForScroll()
