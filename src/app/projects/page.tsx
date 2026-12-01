@@ -45,11 +45,6 @@ export default async function ProjectsPage() {
       </main>
 
       <section className="relative overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal">
-        <RiffleDeco
-          tone="signal"
-          className="absolute top-1/2 left-[56%] hidden w-[300px] -translate-x-1/2 -translate-y-1/2 lg:block"
-        />
-
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-12 gap-y-8 px-6 py-22">
           <Reveal>
             <h2 className="max-w-[12em] text-balance font-display text-[clamp(28px,3.6vw,44px)] leading-none font-bold tracking-[-0.035em]">
