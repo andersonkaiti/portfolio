@@ -8,9 +8,6 @@ import { ReleaseFigure } from './release-figure'
 
 export async function HeroSection() {
   const t = await getTranslations('hero')
-  const tFooter = await getTranslations('footer')
-
-  const linkedinUrl = `https://linkedin.com/in/${tFooter('values.linkedin')}`
 
   return (
     <header
@@ -64,12 +61,10 @@ export async function HeroSection() {
           </a>
 
           <Link
-            href={linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#projects"
             className="ak-btn inline-flex h-12 items-center gap-2 rounded-full border border-foreground/25 px-6 text-[15px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
           >
-            {t('linkedin')}
+            {t('projects')}
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
         </Reveal>

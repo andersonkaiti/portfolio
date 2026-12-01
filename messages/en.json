@@ -17,11 +17,11 @@
   "hero": {
     "available": "Available for work",
     "title": "Anderson Kaiti",
-    "headlinePre": "Junior Full-Stack Developer.",
-    "headlineAccent": "Code that survives the next release.",
-    "subtitle": "React, Next.js and Node.js in TypeScript, with authentication, AWS serverless and automated tests from day one.",
+    "headlinePre": "Full-Stack Web Developer.",
+    "headlineAccent": "Built for real-world releases.",
+    "subtitle": "I build production systems across web, Smart TV, fintech and logistics—with React, TypeScript and Node.js, grounded in thoughtful data models, access control and tests.",
     "cta": "Let's talk",
-    "linkedin": "LinkedIn",
+    "projects": "Explore projects",
     "artLabel": "Terminal running a release: lint, type check, Vitest tests and the build pass, then the site deploys to production",
     "social": {
       "github": "Visit Anderson Kaiti's GitHub profile",
