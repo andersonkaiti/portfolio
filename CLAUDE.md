@@ -56,7 +56,7 @@ Validated via `@t3-oss/env-nextjs` in `src/config/env.ts`. `GITHUB_TOKEN` is a *
 
 ### Data Fetching Pattern
 
-All GitHub data is fetched in async Server Components with Next.js ISR (`revalidate: 3600`) — no client-side fetching. Projects are filtered (must have topics and a description) and sorted by `pushed_at` (most recently pushed first). The GitHub contributions graph is fetched server-side in `GithubGraph` (async RSC).
+All GitHub data is fetched in async Server Components with Next.js ISR (`revalidate: 3600`) — no client-side fetching. Projects are filtered (must have topics and a description, and the site's own `portfolio` repo is always excluded) and sorted by `pushed_at` (most recently pushed first). The GitHub contributions graph is fetched server-side in `GithubGraph` (async RSC).
 
 ### Formatting
 

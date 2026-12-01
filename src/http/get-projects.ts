@@ -50,8 +50,14 @@ function normalizeHomepage(url: string | null): string | null {
   return url.startsWith('http') ? url : `https://${url}`
 }
 
+const HIDDEN_REPOS = new Set(['portfolio'])
+
 function isVisibleProject(project: IGithubRepository): boolean {
-  return project.topics.length > 0 && !!project.description
+  return (
+    !HIDDEN_REPOS.has(project.name) &&
+    project.topics.length > 0 &&
+    !!project.description
+  )
 }
 
 function firstThenRecent(a: IGithubRepository, b: IGithubRepository): number {
