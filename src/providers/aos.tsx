@@ -3,13 +3,43 @@
 import type React from 'react'
 import { useEffect } from 'react'
 
+const revealed = new Map<string, Set<number>>()
+
+function visibleTargets() {
+  return [...document.querySelectorAll<HTMLElement>('[data-aos]')].filter(
+    (el) => el.checkVisibility(),
+  )
+}
+
+function remember(el: Element) {
+  const index = visibleTargets().indexOf(el as HTMLElement)
+
+  if (index === -1) {
+    return
+  }
+
+  const path = window.location.pathname
+  const seen = revealed.get(path) ?? new Set<number>()
+  seen.add(index)
+  revealed.set(path, seen)
+}
+
+function wasRevealed(index: number) {
+  return revealed.get(window.location.pathname)?.has(index) ?? false
+}
+
 export function AosProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    const reveal = (el: Element) => {
+      el.classList.add('aos-animate')
+      remember(el)
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('aos-animate')
+            reveal(entry.target)
             observer.unobserve(entry.target)
           }
         }
@@ -22,7 +52,7 @@ export function AosProvider({ children }: { children: React.ReactNode }) {
 
     const showNow = (el: HTMLElement) => {
       el.style.transition = 'none'
-      el.classList.add('aos-animate')
+      reveal(el)
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           el.style.removeProperty('transition')
@@ -31,21 +61,31 @@ export function AosProvider({ children }: { children: React.ReactNode }) {
     }
 
     const observeElements = () => {
-      const elements = document.querySelectorAll<HTMLElement>('[data-aos]')
-      for (const el of elements) {
-        if (!observedSet.has(el)) {
-          if (el.getBoundingClientRect().top < window.innerHeight) {
-            if (settled) {
-              showNow(el)
-            } else {
-              el.classList.add('aos-animate')
-            }
-          } else {
-            observer.observe(el)
-          }
-          observedSet.add(el)
+      const targets = visibleTargets()
+
+      targets.forEach((el, index) => {
+        if (observedSet.has(el)) {
+          return
         }
-      }
+
+        observedSet.add(el)
+
+        if (wasRevealed(index)) {
+          showNow(el)
+          return
+        }
+
+        if (el.getBoundingClientRect().top < window.innerHeight) {
+          if (settled) {
+            showNow(el)
+          } else {
+            reveal(el)
+          }
+          return
+        }
+
+        observer.observe(el)
+      })
     }
 
     observeElements()
