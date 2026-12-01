@@ -17,7 +17,7 @@
   "hero": {
     "available": "Disponível para trabalhar",
     "title": "Anderson Kaiti",
-    "headlinePre": "Desenvolvedor Full-Stack Júnior.",
+    "headlinePre": "Desenvolvedor Full-Stack.",
     "headlineAccent": "Código que sobrevive ao próximo release.",
     "subtitle": "React, Next.js e Node.js em TypeScript, com autenticação, AWS serverless e testes automatizados desde o primeiro dia.",
     "cta": "Vamos conversar",
