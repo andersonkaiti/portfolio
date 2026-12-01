@@ -1,4 +1,8 @@
 import { HubDeco } from '@components/iso/hub-deco'
+import { PageTransition } from '@components/motion/page-transition'
+import { TitleMorph } from '@components/motion/title-morph'
+import { TitleMorphReturn } from '@components/motion/title-morph-return'
+import { TitleMorphSource } from '@components/motion/title-morph-source'
 import { Reveal } from '@components/ui/reveal'
 import { getInfoPage, type InfoPageKey } from '@lib/agents/content'
 import { CONTACT, SITE_URL } from '@lib/agents/site'
@@ -45,87 +49,91 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
   ]
 
   return (
-    <main className="relative mx-auto w-full max-w-7xl px-6 pt-[72px] pb-28">
-      <HubDeco className="mx-auto -mb-2 block w-60 lg:absolute lg:top-6 lg:right-6 lg:z-10 lg:mx-0 lg:mb-0 lg:w-[340px]" />
+    <PageTransition>
+      <main className="relative mx-auto w-full max-w-7xl px-6 pt-[72px] pb-28">
+        <HubDeco className="mx-auto -mb-2 block w-60 lg:absolute lg:top-6 lg:right-6 lg:z-10 lg:mx-0 lg:mb-0 lg:w-[340px]" />
 
-      <div className="flex max-w-3xl flex-col gap-8">
-        <Reveal>
-          <Link
-            href="/"
+        <div className="flex max-w-3xl flex-col gap-8">
+          <Reveal>
+            <TitleMorphReturn page={pageKey}>
+              <Link
+                href="/"
+                scroll={false}
+                className={cn(
+                  'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',
+                  jetBrainsMono.className,
+                )}
+              >
+                <ArrowLeft className="size-[18px]" /> {t('home')}
+              </Link>
+            </TitleMorphReturn>
+          </Reveal>
+
+          <TitleMorph page={pageKey}>
+            <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-[0.98] font-bold tracking-[-0.035em]">
+              {page.title}
+            </h1>
+          </TitleMorph>
+          <Reveal delay={160}>
+            <p className="max-w-[34em] text-[clamp(18px,1.9vw,23px)] leading-[1.45] text-body">
+              {page.lead}
+            </p>
+          </Reveal>
+          {pageKey === 'contact' && (
+            <Reveal delay={200} className="flex flex-wrap gap-3">
+              {contactLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target={
+                    link.href.startsWith('mailto:') ? undefined : '_blank'
+                  }
+                  rel="noopener noreferrer"
+                  className="ak-btn inline-flex min-h-12 items-center rounded-full border-[1.5px] border-foreground px-6 text-base font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </Reveal>
+          )}
+          {page.sections.map((section) => (
+            <section
+              key={section.heading}
+              className="flex flex-col gap-4 border-t border-dash/35 pt-8"
+            >
+              <h2 className="font-display text-2xl leading-tight font-bold tracking-[-0.02em]">
+                {section.heading}
+              </h2>
+              {section.body.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="max-w-[40em] text-lg leading-[1.6] text-body"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+          ))}
+          <nav
+            aria-label="Site"
             className={cn(
-              'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',
+              'flex flex-wrap gap-x-6 gap-y-2 border-t border-dash/35 pt-8 text-sm',
               jetBrainsMono.className,
             )}
           >
-            <ArrowLeft className="size-[18px]" /> {t('home')}
-          </Link>
-        </Reveal>
-
-        <Reveal delay={80}>
-          <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-[0.98] font-bold tracking-[-0.035em]">
-            {page.title}
-          </h1>
-        </Reveal>
-
-        <Reveal delay={160}>
-          <p className="max-w-[34em] text-[clamp(18px,1.9vw,23px)] leading-[1.45] text-body">
-            {page.lead}
-          </p>
-        </Reveal>
-
-        {pageKey === 'contact' && (
-          <Reveal delay={200} className="flex flex-wrap gap-3">
-            {contactLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                className="ak-btn inline-flex min-h-12 items-center rounded-full border-[1.5px] border-foreground px-6 text-base font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
-              >
-                {link.label}
-              </a>
+            {OTHER_PAGES[pageKey].map((other) => (
+              <TitleMorphSource key={other} page={other}>
+                <Link
+                  href={`/${other}`}
+                  className="inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                >
+                  {t(`nav.${other}`)}
+                </Link>
+              </TitleMorphSource>
             ))}
-          </Reveal>
-        )}
-
-        {page.sections.map((section) => (
-          <section
-            key={section.heading}
-            className="flex flex-col gap-4 border-t border-dash/35 pt-8"
-          >
-            <h2 className="font-display text-2xl leading-tight font-bold tracking-[-0.02em]">
-              {section.heading}
-            </h2>
-            {section.body.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="max-w-[40em] text-lg leading-[1.6] text-body"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </section>
-        ))}
-
-        <nav
-          aria-label="Site"
-          className={cn(
-            'flex flex-wrap gap-x-6 gap-y-2 border-t border-dash/35 pt-8 text-sm',
-            jetBrainsMono.className,
-          )}
-        >
-          {OTHER_PAGES[pageKey].map((other) => (
-            <Link
-              key={other}
-              href={`/${other}`}
-              className="inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4 hover:text-foreground"
-            >
-              {t(`nav.${other}`)}
-            </Link>
-          ))}
-        </nav>
-      </div>
-    </main>
+          </nav>
+        </div>
+      </main>
+    </PageTransition>
   )
 }

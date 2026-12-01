@@ -841,3 +841,125 @@ details[open] > summary .ak-plus {
     transition: none;
   }
 }
+
+:root {
+  --vt-exit: 200ms;
+  --vt-enter: 300ms;
+  --vt-move: 400ms;
+}
+
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+::view-transition-old(.fade-out) {
+  animation: var(--vt-exit) ease-in both vt-fade reverse;
+}
+
+::view-transition-new(.fade-in) {
+  animation: var(--vt-enter) ease-out 60ms both vt-fade;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+.ak-vt-nav {
+  view-transition-name: site-nav;
+}
+
+.ak-vt-progress {
+  view-transition-name: scroll-progress;
+}
+
+:root[data-theme-switching] .ak-vt-nav,
+:root[data-theme-switching] .ak-vt-progress {
+  view-transition-name: none;
+}
+
+[data-title-morphing] [data-title-morph] {
+  view-transition-class: title-morph;
+}
+
+[data-title-morphing] [data-title-morph="projects"] {
+  view-transition-name: page-title-projects;
+}
+
+[data-title-morphing] [data-title-morph="about"] {
+  view-transition-name: page-title-about;
+}
+
+[data-title-morphing] [data-title-morph="contact"] {
+  view-transition-name: page-title-contact;
+}
+
+[data-title-morphing] [data-title-morph="privacy"] {
+  view-transition-name: page-title-privacy;
+}
+
+[data-title-return="projects"] [data-title-morph-source="projects"] > * {
+  view-transition-name: page-title-projects;
+  view-transition-class: title-morph;
+}
+
+[data-title-return="about"] [data-title-morph-source="about"] > * {
+  view-transition-name: page-title-about;
+  view-transition-class: title-morph;
+}
+
+[data-title-return="contact"] [data-title-morph-source="contact"] > * {
+  view-transition-name: page-title-contact;
+  view-transition-class: title-morph;
+}
+
+[data-title-return="privacy"] [data-title-morph-source="privacy"] > * {
+  view-transition-name: page-title-privacy;
+  view-transition-class: title-morph;
+}
+
+::view-transition-group(.title-morph) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 50;
+}
+
+::view-transition-old(.title-morph) {
+  animation: 120ms ease-in both vt-fade reverse;
+}
+
+::view-transition-new(.title-morph) {
+  animation: none;
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-old(site-nav),
+::view-transition-old(scroll-progress) {
+  display: none;
+}
+
+::view-transition-new(site-nav),
+::view-transition-new(scroll-progress) {
+  animation: none;
+}
+
+::view-transition-group(site-nav),
+::view-transition-group(scroll-progress) {
+  animation: none;
+  z-index: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

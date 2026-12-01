@@ -1,5 +1,6 @@
 import { PanelFigure } from '@components/iso/panel-figure'
 import { ExpandSection } from '@components/motion/expand-section'
+import { TitleMorphSource } from '@components/motion/title-morph-source'
 import { AnimatedText } from '@components/ui/animated-text'
 import { Reveal } from '@components/ui/reveal'
 import Link from 'next/link'
@@ -88,13 +89,14 @@ export async function ContactSection() {
           <p>{t('tagline')}</p>
           <nav className="flex flex-wrap gap-x-5">
             {(['about', 'contact', 'privacy'] as const).map((page) => (
-              <Link
-                key={page}
-                href={`/${page}`}
-                className="inline-flex min-h-11 items-center underline underline-offset-4"
-              >
-                {tPages(page)}
-              </Link>
+              <TitleMorphSource key={page} page={page}>
+                <Link
+                  href={`/${page}`}
+                  className="inline-flex min-h-11 items-center underline underline-offset-4"
+                >
+                  {tPages(page)}
+                </Link>
+              </TitleMorphSource>
             ))}
           </nav>
         </div>

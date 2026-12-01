@@ -33,11 +33,20 @@ export function AnimatedThemeToggler({
       return
     }
 
-    await document.startViewTransition(() => {
+    const root = document.documentElement
+    root.setAttribute('data-theme-switching', '')
+
+    const transition = document.startViewTransition(() => {
       flushSync(() => {
         setTheme(newTheme)
       })
-    }).ready
+    })
+
+    transition.finished.finally(() => {
+      root.removeAttribute('data-theme-switching')
+    })
+
+    await transition.ready
 
     const { top, left, width, height } =
       buttonRef.current.getBoundingClientRect()

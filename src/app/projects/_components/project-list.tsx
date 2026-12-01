@@ -1,5 +1,7 @@
 'use client'
 
+import { TitleMorph } from '@components/motion/title-morph'
+import { TitleMorphReturn } from '@components/motion/title-morph-return'
 import { Reveal } from '@components/ui/reveal'
 import type { IGithubRepository } from '@http/get-projects'
 import { jetBrainsMono } from '@lib/fonts'
@@ -36,23 +38,25 @@ export function ProjectList({ projects }: ProjectListProps) {
   return (
     <div className="flex w-full flex-col gap-8">
       <Reveal>
-        <Link
-          href="/"
-          className={cn(
-            'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',
-            jetBrainsMono.className,
-          )}
-        >
-          <ArrowLeft className="size-[18px]" /> {t('backToHome')}
-        </Link>
+        <TitleMorphReturn page="projects">
+          <Link
+            href="/"
+            scroll={false}
+            className={cn(
+              'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',
+              jetBrainsMono.className,
+            )}
+          >
+            <ArrowLeft className="size-[18px]" /> {t('backToHome')}
+          </Link>
+        </TitleMorphReturn>
       </Reveal>
 
-      <Reveal delay={80}>
+      <TitleMorph page="projects">
         <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-[0.98] font-bold tracking-[-0.035em]">
           {t('title')}
         </h1>
-      </Reveal>
-
+      </TitleMorph>
       <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <span
           className={cn(
@@ -73,7 +77,6 @@ export function ProjectList({ projects }: ProjectListProps) {
           />
         </div>
       </div>
-
       {filteredProjects.length === 0 ? (
         hasActiveFilters ? (
           <ProjectsEmpty

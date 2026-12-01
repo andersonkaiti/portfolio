@@ -8,7 +8,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left bg-primary"
+      className="ak-vt-progress pointer-events-none fixed inset-x-0 top-0 z-50 h-1 origin-left bg-primary"
       style={{ scaleX: scrollYProgress }}
     />
   )

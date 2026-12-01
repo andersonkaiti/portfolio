@@ -39,6 +39,61 @@ test.describe('Navigation', () => {
     expect(await page.locator('[data-page-curtain]').count()).toBe(0)
   })
 
+  test('crossfades pages, flies the clicked link into the title, keeps the navbar still', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const seen: string[] = []
+      const start = document.startViewTransition?.bind(document)
+      Object.assign(window, { vtSeen: seen })
+      if (!start) return
+      document.startViewTransition = ((arg: StartViewTransitionOptions) => {
+        const transition = start(arg)
+        transition.ready
+          .then(() => {
+            for (const animation of document.getAnimations()) {
+              const pseudo = (animation.effect as KeyframeEffect | null)
+                ?.pseudoElement
+              if (pseudo) seen.push(pseudo)
+            }
+          })
+          .catch(() => {})
+        return transition
+      }) as typeof document.startViewTransition
+    })
+    const seen = () =>
+      page.evaluate(() => (window as unknown as { vtSeen: string[] }).vtSeen)
+
+    await page.goto('/')
+    await ready(page)
+    await page.evaluate(() => {
+      ;(window as unknown as { vtSeen: string[] }).vtSeen.length = 0
+    })
+    const viewAll = page.locator('main a[href="/projects"]').first()
+    await viewAll.scrollIntoViewIfNeeded()
+    await page.waitForLoadState('networkidle')
+    await viewAll.click()
+    await expect.poll(settledOn(page, '/projects'), POLL).toBe(true)
+    await expect
+      .poll(async () => (await seen()).join(' '), POLL)
+      .toMatch(/view-transition-new\(_t_/)
+    expect((await seen()).join(' ')).toMatch(
+      /view-transition-group\(page-title-projects\)/,
+    )
+
+    await page.evaluate(() => {
+      ;(window as unknown as { vtSeen: string[] }).vtSeen.length = 0
+    })
+    await page.locator('main a[href="/"]').first().click()
+    await expect.poll(settledOn(page, '/'), POLL).toBe(true)
+    await expect
+      .poll(async () => (await seen()).join(' '), POLL)
+      .toMatch(/view-transition-group\(page-title-projects\)/)
+    expect((await seen()).join(' ')).not.toMatch(
+      /view-transition-(old|new)\(site-nav\)/,
+    )
+  })
+
   test('survives back and forward without errors', async ({ page }) => {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))

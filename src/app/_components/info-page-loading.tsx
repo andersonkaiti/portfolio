@@ -1,5 +1,6 @@
 import { Skeleton } from '@components/ui/skeleton'
 import type { CSSProperties } from 'react'
+import { LoadingTitle } from './loading-title'
 
 type Lines = readonly [count: number, last: number]
 
@@ -246,12 +247,7 @@ export function InfoPageLoading({ page }: { page: InfoPageLoadingKey }) {
           <Skeleton className="h-3.5 w-[50px] bg-skeleton" />
         </div>
 
-        <ResponsiveText
-          shape={shape.title}
-          lineHeight={0.98}
-          bar={0.62}
-          className="text-[clamp(40px,6vw,72px)]"
-        />
+        <LoadingTitle page={page} />
 
         <ResponsiveText
           shape={shape.lead}

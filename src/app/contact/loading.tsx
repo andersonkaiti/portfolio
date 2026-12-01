@@ -1,5 +1,10 @@
+import { PageTransition } from '@components/motion/page-transition'
 import { InfoPageLoading } from '../_components/info-page-loading'
 
 export default function Loading() {
-  return <InfoPageLoading page="contact" />
+  return (
+    <PageTransition>
+      <InfoPageLoading page="contact" />
+    </PageTransition>
+  )
 }

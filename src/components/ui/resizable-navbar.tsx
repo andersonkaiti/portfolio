@@ -64,7 +64,9 @@ export function Navbar({ children, className }: NavbarProps) {
   })
 
   return (
-    <motion.div className={cn('sticky inset-x-0 top-5 z-40 w-full', className)}>
+    <motion.div
+      className={cn('ak-vt-nav sticky inset-x-0 top-5 z-40 w-full', className)}
+    >
       {React.Children.map(children, (child) =>
         React.isValidElement(child)
           ? React.cloneElement(
