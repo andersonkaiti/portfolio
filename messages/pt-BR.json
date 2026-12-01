@@ -17,11 +17,11 @@
   "hero": {
     "available": "Disponível para trabalhar",
     "title": "Anderson Kaiti",
-    "headlinePre": "Desenvolvedor Full-Stack Júnior.",
-    "headlineAccent": "Código que sobrevive ao próximo release.",
-    "subtitle": "React, Next.js e Node.js em TypeScript, com autenticação, AWS serverless e testes automatizados desde o primeiro dia.",
+    "headlinePre": "Desenvolvedor Web Full-Stack.",
+    "headlineAccent": "Feito para releases reais.",
+    "subtitle": "Construo sistemas em produção para web, Smart TV, fintech e logística — com React, TypeScript e Node.js, apoiados por bons modelos de dados, controle de acesso e testes.",
     "cta": "Vamos conversar",
-    "linkedin": "LinkedIn",
+    "projects": "Ver projetos",
     "artLabel": "Terminal rodando um release: lint, checagem de tipos, testes do Vitest e o build passam, e o site vai para produção",
     "social": {
       "github": "Ver perfil no GitHub",
