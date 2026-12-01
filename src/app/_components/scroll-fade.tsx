@@ -31,7 +31,9 @@ export function ScrollFade() {
     const update = () => {
       frame = 0
       const baseZone = window.innerHeight * ZONE
-      const targets = document.querySelectorAll<HTMLElement>('main [data-aos]')
+      const targets = document.querySelectorAll<HTMLElement>(
+        'main [data-aos]:not(#hero [data-aos])',
+      )
 
       for (const element of targets) {
         if (element.getClientRects().length === 0) {

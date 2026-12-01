@@ -30,20 +30,17 @@ export async function HeroSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={200}>
-          <h1 className="mt-6 text-balance lg:mt-10 font-bold leading-[0.96] tracking-[-0.04em] text-[clamp(36px,min(4.2vw,6vh),60px)]">
-            {t('headlinePre')}{' '}
-            <span
-              className="ak-underline-draw"
-              style={{
-                backgroundImage:
-                  'linear-gradient(var(--signal), var(--signal))',
-              }}
-            >
-              {t('headlineAccent')}
-            </span>
-          </h1>
-        </Reveal>
+        <h1 className="mt-6 text-balance lg:mt-10 font-bold leading-[0.96] tracking-[-0.04em] text-[clamp(36px,min(4.2vw,6vh),60px)]">
+          {t('headlinePre')}{' '}
+          <span
+            className="ak-underline-draw"
+            style={{
+              backgroundImage: 'linear-gradient(var(--signal), var(--signal))',
+            }}
+          >
+            {t('headlineAccent')}
+          </span>
+        </h1>
 
         <Reveal delay={300}>
           <p className="mt-6 max-w-[34em] lg:mt-12 text-[clamp(18px,1.9vw,23px)] leading-[1.45] text-body">
