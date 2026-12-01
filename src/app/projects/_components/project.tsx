@@ -3,6 +3,7 @@ import { ProjectReveal } from '@components/ui/project-reveal'
 import type { IGithubRepository } from '@http/get-projects'
 import { formatTitle } from '@utils/format-title'
 import { getPreviewSrc } from '@utils/get-preview-src'
+import { cn } from 'cn'
 import { ProjectDetails } from '../../_components/sections/projects/project-details'
 import { ProjectPreview } from './project-preview'
 
@@ -28,7 +29,12 @@ export function Project({
       imageRadius={16}
       className="ak-project flex flex-col gap-5"
       image={
-        <div className="ak-project-frame group/card relative aspect-16/10 overflow-hidden rounded-2xl bg-ph">
+        <div
+          className={cn(
+            'ak-project-frame group/card relative aspect-16/10 overflow-hidden rounded-2xl bg-ph',
+            previewSrc && homepage && 'border border-border',
+          )}
+        >
           {previewSrc && homepage ? (
             <ProjectPreview
               src={previewSrc}
