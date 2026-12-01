@@ -2,9 +2,7 @@
 
 import type { MouseEvent, ReactNode } from 'react'
 import type { TitleMorphPage } from './title-morph'
-import { beginTitleMorph } from './title-morph-state'
-
-const HOLD = 2000
+import { beginTitleMorph, nameTitleSource } from './title-morph-state'
 
 export function TitleMorphSource({
   page,
@@ -20,14 +18,8 @@ export function TitleMorphSource({
       return
     }
 
-    target.style.setProperty('view-transition-name', `page-title-${page}`)
-    target.style.setProperty('view-transition-class', 'title-morph')
+    nameTitleSource(target, page)
     beginTitleMorph()
-
-    window.setTimeout(() => {
-      target.style.removeProperty('view-transition-name')
-      target.style.removeProperty('view-transition-class')
-    }, HOLD)
   }
 
   return (

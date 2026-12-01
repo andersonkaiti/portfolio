@@ -113,6 +113,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${instrumentSans.variable} ${bricolage.variable} ${jetBrainsMono.variable}`}
     >

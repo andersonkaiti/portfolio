@@ -20,13 +20,29 @@ function visibleTitle() {
   return null
 }
 
+let source: HTMLElement | null = null
+
+function releaseTitleMorph() {
+  window.clearTimeout(release)
+  root().removeAttribute('data-title-morphing')
+  root().removeAttribute('data-title-return')
+  source?.style.removeProperty('view-transition-name')
+  source?.style.removeProperty('view-transition-class')
+  source = null
+}
+
+export function nameTitleSource(target: HTMLElement, page: string) {
+  source?.style.removeProperty('view-transition-name')
+  source?.style.removeProperty('view-transition-class')
+  source = target
+  target.style.setProperty('view-transition-name', `page-title-${page}`)
+  target.style.setProperty('view-transition-class', 'title-morph')
+}
+
 export function beginTitleMorph() {
   root().setAttribute('data-title-morphing', '')
   window.clearTimeout(release)
-  release = window.setTimeout(() => {
-    root().removeAttribute('data-title-morphing')
-    root().removeAttribute('data-title-return')
-  }, HOLD)
+  release = window.setTimeout(releaseTitleMorph, HOLD)
 }
 
 export function markTitleReturn(page: string) {
@@ -47,7 +63,52 @@ export function takeTraversal() {
   return value
 }
 
+const SCROLL_KEYS = new Set([
+  'ArrowDown',
+  'ArrowUp',
+  'PageDown',
+  'PageUp',
+  'Home',
+  'End',
+  ' ',
+])
+
+let active: ViewTransition | null = null
+
+function settleForScroll() {
+  if (root().hasAttribute('data-title-morphing')) {
+    releaseTitleMorph()
+  }
+
+  active?.skipTransition()
+}
+
 if (typeof window !== 'undefined') {
+  const start = document.startViewTransition?.bind(document)
+
+  if (start) {
+    document.startViewTransition = ((
+      ...args: Parameters<typeof document.startViewTransition>
+    ) => {
+      const transition = start(...args)
+      active = transition
+      transition.finished.finally(() => {
+        if (active === transition) {
+          active = null
+        }
+      })
+      return transition
+    }) as typeof document.startViewTransition
+  }
+
+  window.addEventListener('wheel', settleForScroll, { passive: true })
+  window.addEventListener('touchmove', settleForScroll, { passive: true })
+  window.addEventListener('keydown', (event) => {
+    if (SCROLL_KEYS.has(event.key)) {
+      settleForScroll()
+    }
+  })
+
   window.addEventListener('popstate', () => {
     traversing = true
     const page = visibleTitle()
