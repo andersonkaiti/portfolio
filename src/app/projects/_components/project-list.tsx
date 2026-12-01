@@ -1,17 +1,17 @@
 'use client'
 
-import { Button } from '@components/ui/button'
 import { Reveal } from '@components/ui/reveal'
 import type { IGithubRepository } from '@http/get-projects'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
-import { ArrowLeft, SearchX } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useAvailableTechs } from '../_hooks/use-available-techs'
 import { useProjectFilters } from '../_hooks/use-project-filters'
 import { Project } from './project'
+import { ProjectsEmpty } from './projects-empty'
 import { SearchInput } from './search-input'
 import { TechFilter } from './tech-filter'
 
@@ -25,6 +25,7 @@ export function ProjectList({ projects }: ProjectListProps) {
     q,
     setQ,
     tech,
+    setTech,
     toggleTech,
     filteredProjects,
     clearFilters,
@@ -74,17 +75,24 @@ export function ProjectList({ projects }: ProjectListProps) {
       </div>
 
       {filteredProjects.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 py-20 text-center">
-          <SearchX className="size-10 text-muted-foreground/40" />
-          <p className="font-medium text-foreground text-sm">
-            {hasActiveFilters ? t('noProjectsFiltered') : t('noProjects')}
+        hasActiveFilters ? (
+          <ProjectsEmpty
+            projects={projects}
+            query={q}
+            techs={tech}
+            onClearQuery={() => setQ(null)}
+            onRemoveTech={toggleTech}
+            onTry={(topic) => {
+              setQ(null)
+              setTech([topic])
+            }}
+            onClearAll={clearFilters}
+          />
+        ) : (
+          <p className="py-20 text-center text-base text-body">
+            {t('noProjects')}
           </p>
-          {hasActiveFilters && (
-            <Button variant="outline" size="sm" onClick={clearFilters}>
-              {t('clearFilters')}
-            </Button>
-          )}
-        </div>
+        )
       ) : (
         <MotionConfig reducedMotion="user">
           <div className="mt-10 grid w-full grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-12 gap-y-[72px]">
