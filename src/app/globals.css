@@ -577,6 +577,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ak-fade-word,
   .ak-release-card,
   .ak-release-line,
   .ak-release-cursor {
@@ -715,6 +716,20 @@ body {
     radial-gradient(ellipse 12% 20% at 36% 100%, #000 10%, transparent 70%),
     radial-gradient(ellipse 16% 28% at 68% 96%, #000 10%, transparent 70%),
     radial-gradient(ellipse 10% 22% at 94% 64%, #000 10%, transparent 70%);
+}
+
+.ak-fade-word {
+  display: inline-block;
+  animation: ak-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.1s + var(--i, 0) * 55ms) backwards;
+}
+
+@keyframes ak-word-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+  }
 }
 
 .ak-pain,

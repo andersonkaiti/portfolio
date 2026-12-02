@@ -1,4 +1,5 @@
 import { Reveal } from '@components/ui/reveal'
+import { countWords, WordReveal } from '@components/ui/word-reveal'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -31,14 +32,17 @@ export async function HeroSection() {
         </Reveal>
 
         <h1 className="mt-6 text-balance lg:mt-10 font-bold leading-[0.96] tracking-[-0.04em] text-[clamp(36px,min(4.2vw,6vh),60px)]">
-          {t('headlinePre')}{' '}
+          <WordReveal text={t('headlinePre')} />{' '}
           <span
             className="ak-underline-draw"
             style={{
               backgroundImage: 'linear-gradient(var(--signal), var(--signal))',
             }}
           >
-            {t('headlineAccent')}
+            <WordReveal
+              text={t('headlineAccent')}
+              offset={countWords(t('headlinePre'))}
+            />
           </span>
         </h1>
 
