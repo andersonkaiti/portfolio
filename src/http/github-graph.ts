@@ -1,4 +1,5 @@
 import { env } from '@config/env'
+import { cacheLife } from 'next/cache'
 
 export interface IContributionData {
   date: string
@@ -45,9 +46,6 @@ export async function generateGitHubContributionData(
         to,
       },
     }),
-    next: {
-      revalidate: 3600,
-    },
   })
 
   const json = await response.json()
@@ -68,6 +66,19 @@ export async function generateGitHubContributionData(
   }
 
   return data
+}
+
+export async function getContributionData() {
+  'use cache'
+  cacheLife('hours')
+
+  const today = new Date()
+  const oneYearAgo = new Date(today)
+  oneYearAgo.setFullYear(today.getFullYear() - 1)
+
+  const data = await generateGitHubContributionData(oneYearAgo, today)
+
+  return { data, updatedAt: today.toISOString() }
 }
 
 function mapLevel(level: string): number {

@@ -2,14 +2,10 @@ import { ContributionGraph } from '@components/ui/contribution-graph'
 import { CountUp } from '@components/ui/count-up'
 import { FlameIcon } from '@components/ui/flame-icon'
 import { LinkPreview } from '@components/ui/link-preview'
-import {
-  generateGitHubContributionData,
-  type IContributionData,
-} from '@http/github-graph'
+import { getContributionData, type IContributionData } from '@http/github-graph'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
-import { connection } from 'next/server'
-import { getFormatter, getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 
 const DAY_MS = 86_400_000
 
@@ -53,22 +49,21 @@ function getStats(data: IContributionData[]) {
 }
 
 export async function GithubGraph() {
-  await connection()
-
-  const today = new Date()
-  const oneYearAgo = new Date()
-  oneYearAgo.setFullYear(today.getFullYear() - 1)
-
-  let data: IContributionData[]
+  let result: Awaited<ReturnType<typeof getContributionData>>
 
   try {
-    data = await generateGitHubContributionData(oneYearAgo, today)
+    result = await getContributionData()
   } catch {
     return null
   }
 
+  const { data, updatedAt } = result
+
   const t = await getTranslations('proof')
-  const format = await getFormatter()
+  const locale = await getLocale()
+  const updated = new Intl.DateTimeFormat(locale, {
+    dateStyle: 'medium',
+  }).format(new Date(updatedAt))
   const stats = getStats(data)
 
   const summary = [
@@ -133,7 +128,7 @@ export async function GithubGraph() {
         data={data}
         showTooltips
         caption={t.rich('source', {
-          date: format.dateTime(today, { dateStyle: 'medium' }),
+          date: updated,
           github: (chunks) => (
             <LinkPreview
               url="https://github.com/andersonkaiti"
