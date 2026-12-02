@@ -1,6 +1,7 @@
 'use client'
 
 import { CountUp } from '@components/ui/count-up'
+import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { MotionConfig, motion, useInView } from 'motion/react'
@@ -17,7 +18,9 @@ const EASE = [0.22, 1, 0.36, 1] as const
 
 export function ProofStat({ value, label, note, index }: ProofStatProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.35 })
+  const seen = useInView(ref, { once: true, amount: 0.35 })
+  const instant = useInstantArrival()
+  const inView = instant || seen
   const base = index * 0.08
   const [hover, setHover] = useState(false)
   const [settled, setSettled] = useState(false)

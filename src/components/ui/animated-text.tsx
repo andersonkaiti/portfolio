@@ -1,5 +1,6 @@
 'use client'
 
+import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import { Fragment, useRef } from 'react'
 
@@ -19,7 +20,9 @@ export function AnimatedText({
   delay = 0,
 }: AnimatedTextProps) {
   const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.6 })
+  const seen = useInView(ref, { once: true, amount: 0.6 })
+  const instant = useInstantArrival()
+  const inView = instant || seen
   const reduceMotion = useReducedMotion()
   const words = children.split(' ')
 

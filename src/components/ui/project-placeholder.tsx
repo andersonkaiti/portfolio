@@ -1,5 +1,6 @@
 'use client'
 
+import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { MotionConfig, motion, useInView } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
@@ -31,7 +32,9 @@ const STROKE = 'color-mix(in srgb, currentColor 55%, transparent)'
 
 export function ProjectPlaceholder() {
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.4 })
+  const seen = useInView(ref, { once: true, amount: 0.4 })
+  const instant = useInstantArrival()
+  const inView = instant || seen
   const [sweep, setSweep] = useState(0)
   const [hover, setHover] = useState(false)
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { useInView, useReducedMotion } from 'motion/react'
 import { useLocale } from 'next-intl'
 import { useRef } from 'react'
@@ -69,7 +70,9 @@ function RollingDigit({ digit, active, delay, instant }: RollingDigitProps) {
 
 export function CountUp({ value, suffix: extraSuffix = '' }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.6 })
+  const seen = useInView(ref, { once: true, amount: 0.6 })
+  const instant = useInstantArrival()
+  const inView = instant || seen
   const reduce = useReducedMotion()
   const locale = useLocale()
   const parsed = parseValue(value, extraSuffix)

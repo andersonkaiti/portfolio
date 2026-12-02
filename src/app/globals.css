@@ -229,6 +229,19 @@
   filter: none;
 }
 
+[data-instant] [data-aos] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+}
+
+[data-instant] .ak-fade-word,
+[data-instant] .ak-underline-draw {
+  animation-duration: 0s;
+  animation-delay: 0s;
+}
+
 [data-aos="fade"] {
   filter: none;
 }
