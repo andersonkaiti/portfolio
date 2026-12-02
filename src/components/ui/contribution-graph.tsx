@@ -103,6 +103,31 @@ const buildLayout = (data: ContributionData[]): Layout => {
   return { days, weeks, months: trimmed }
 }
 
+const CELL_BASE =
+  'aspect-square cursor-pointer rounded-[2px] hover:outline-2 hover:outline-foreground/40 sm:rounded-[3px]'
+const cellClasses = new Map<string, string>()
+
+function cellClass(level: number, hidden: boolean) {
+  const key = `${level}|${hidden}`
+  const cached = cellClasses.get(key)
+
+  if (cached) {
+    return cached
+  }
+
+  const value = cn(
+    CELL_BASE,
+    hidden && 'max-sm:hidden',
+    CONTRIBUTION_COLORS[level],
+    level <= DIM_MAX_LEVEL && 'ak-cell',
+  )
+  cellClasses.set(key, value)
+  return value
+}
+
+const EMPTY_CELL = 'aspect-square'
+const EMPTY_CELL_HIDDEN = 'aspect-square max-sm:hidden'
+
 export function ContributionGraph({
   data = [],
   className,
@@ -146,21 +171,53 @@ export function ContributionGraph({
     setHoveredDay(null)
   }
 
+  const dateFormatter = useMemo(
+    () =>
+      new Intl.DateTimeFormat(locale, {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      }),
+    [locale],
+  )
+
   const formatDate = (dateString: string) => {
     if (!dateString) {
       return ''
     }
     const [yearStr, monthStr, dayStr] = dateString.split('-')
     const date = new Date(Number(yearStr), Number(monthStr) - 1, Number(dayStr))
-    return date.toLocaleDateString(locale, {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    })
+    return dateFormatter.format(date)
   }
 
   const getContributionText = (count: number) => t('contributions', { count })
+
+  const cellLabels = useMemo(() => {
+    const counts = new Map<number, string>()
+
+    return yearData.map((day) => {
+      if (!day.date) {
+        return ''
+      }
+
+      let text = counts.get(day.count)
+
+      if (text === undefined) {
+        text = t('contributions', { count: day.count })
+        counts.set(day.count, text)
+      }
+
+      const [yearStr, monthStr, dayStr] = day.date.split('-')
+      const date = new Date(
+        Number(yearStr),
+        Number(monthStr) - 1,
+        Number(dayStr),
+      )
+
+      return `${dateFormatter.format(date)}: ${text}`
+    })
+  }, [yearData, t, dateFormatter])
 
   return (
     <div className={cn('contribution-graph', className)} {...divProps}>
@@ -201,29 +258,23 @@ export function ContributionGraph({
               }}
             >
               {yearData.map((dayData, index) => {
+                const hidden = Math.floor(index / DAYS_IN_WEEK) < hiddenWeeks
+
                 if (!dayData.date) {
                   return (
                     <li
                       aria-hidden="true"
-                      className={cn(
-                        'aspect-square',
-                        Math.floor(index / DAYS_IN_WEEK) < hiddenWeeks &&
-                          'max-sm:hidden',
-                      )}
+                      className={hidden ? EMPTY_CELL_HIDDEN : EMPTY_CELL}
                       key={`empty-${Math.floor(index / DAYS_IN_WEEK)}-${index % DAYS_IN_WEEK}`}
                     />
                   )
                 }
 
+                const label = cellLabels[index]
+
                 return (
                   <li
-                    className={cn(
-                      'aspect-square cursor-pointer rounded-[2px] hover:outline-2 hover:outline-foreground/40 sm:rounded-[3px]',
-                      Math.floor(index / DAYS_IN_WEEK) < hiddenWeeks &&
-                        'max-sm:hidden',
-                      CONTRIBUTION_COLORS[dayData.level],
-                      dayData.level <= DIM_MAX_LEVEL && 'ak-cell',
-                    )}
+                    className={cellClass(dayData.level, hidden)}
                     key={dayData.date}
                     style={
                       dayData.level <= DIM_MAX_LEVEL
@@ -232,14 +283,10 @@ export function ContributionGraph({
                           } as React.CSSProperties)
                         : undefined
                     }
-                    aria-label={`${formatDate(dayData.date)}: ${getContributionText(dayData.count)}`}
+                    aria-label={label}
                     onMouseEnter={(e) => handleDayHover(dayData, e)}
                     onMouseLeave={handleDayLeave}
-                    title={
-                      showTooltips
-                        ? `${formatDate(dayData.date)}: ${getContributionText(dayData.count)}`
-                        : undefined
-                    }
+                    title={showTooltips ? label : undefined}
                   />
                 )
               })}

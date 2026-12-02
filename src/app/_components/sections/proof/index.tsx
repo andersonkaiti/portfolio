@@ -1,3 +1,4 @@
+import { LiveScope } from '@components/ui/live-scope'
 import { Reveal } from '@components/ui/reveal'
 import { SectionContainer, SectionTitle } from '@components/ui/section'
 import { jetBrainsMono } from '@lib/fonts'
@@ -43,10 +44,12 @@ export async function ProofSection() {
           </h3>
         </Reveal>
 
-        <Reveal className="mt-6 space-y-8">
-          <Suspense fallback={<LoadingSkeleton />}>
-            <GithubGraph />
-          </Suspense>
+        <Reveal className="mt-6">
+          <LiveScope className="space-y-8">
+            <Suspense fallback={<LoadingSkeleton />}>
+              <GithubGraph />
+            </Suspense>
+          </LiveScope>
         </Reveal>
       </div>
     </SectionContainer>

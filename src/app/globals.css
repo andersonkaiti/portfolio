@@ -943,6 +943,40 @@ details[open] > summary .ak-plus {
   }
 }
 
+.ak-cell,
+.ak-flame-body,
+.ak-flame-core,
+.ak-ember,
+.ak-flow-dash,
+.ak-hub-ring {
+  animation-play-state: paused;
+}
+
+[data-live]
+  :is(
+    .ak-cell,
+    .ak-flame-body,
+    .ak-flame-core,
+    .ak-ember,
+    .ak-flow-dash,
+    .ak-hub-ring
+  ) {
+  animation-play-state: running;
+}
+
+[data-title-morphing]
+  [data-live]
+  :is(
+    .ak-cell,
+    .ak-flame-body,
+    .ak-flame-core,
+    .ak-ember,
+    .ak-flow-dash,
+    .ak-hub-ring
+  ) {
+  animation-play-state: paused;
+}
+
 @keyframes ak-cell {
   0%,
   22%,
