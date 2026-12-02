@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "ascii-animation": {
+      "source": "iart-ai/web-animation-skills",
+      "commit": "ed3a045192679b24d32090ee7a983871311ababd",
+      "sourceType": "github",
+      "skillPath": "skills/ascii-animation/SKILL.md",
+      "computedHash": "b8b5f56046c43c82c3300d46c4295014c590bc340cb9351cfbe89f41f0a8f2b7"
+    },
     "nextjs-performance": {
       "source": "giuseppe-trisciuoglio/developer-kit",
       "commit": "fe73fb33a09ee6562eeec7415a3f9a3bcf795177",
