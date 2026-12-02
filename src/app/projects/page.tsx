@@ -56,7 +56,7 @@ export default async function ProjectsPage() {
             <Reveal delay={80}>
               <Link
                 href="/#contact"
-                className="ak-btn inline-flex min-h-14 items-center rounded-full bg-on-signal px-8 text-lg font-semibold text-[#f2f4f1] no-underline"
+                className="ak-btn inline-flex min-h-14 items-center rounded-full bg-on-signal px-8 text-lg font-semibold text-[#f4f4f5] no-underline"
               >
                 {t('ctaButton')}
               </Link>
