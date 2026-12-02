@@ -1,4 +1,5 @@
 import { PageTransition } from '@components/motion/page-transition'
+import { DotsBand } from '@components/ui/dots-band'
 import { buildSiteJsonLd, serializeJsonLd } from '@lib/agents/structured-data'
 import { ContactSection } from './_components/sections/contact'
 import { ExperiencesSection } from './_components/sections/experiences'
@@ -27,14 +28,22 @@ export default function Home() {
         />
         <HeroSection />
         <PainSection />
-        <StepsSection />
+        <DotsBand>
+          <StepsSection />
+        </DotsBand>
         <SolutionsSection />
-        <ProofSection />
+        <DotsBand flip soft>
+          <ProofSection />
+        </DotsBand>
         <ExperiencesSection />
         <ProjectListSection />
-        <WorkSection />
+        <DotsBand>
+          <WorkSection />
+        </DotsBand>
         <RiskSection />
-        <FaqSection />
+        <DotsBand flip>
+          <FaqSection />
+        </DotsBand>
         <ContactSection />
       </main>
     </PageTransition>

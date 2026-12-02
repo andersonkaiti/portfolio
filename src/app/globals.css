@@ -674,6 +674,125 @@ body {
     0 1px 2px rgb(0 0 0 / 0.45);
 }
 
+.ak-halftone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ak-halftone::before,
+.ak-halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+.ak-halftone::before {
+  background-image: radial-gradient(
+    circle,
+    rgb(var(--dot-rgb, 42 58 18) / var(--dot-a, 0.5)) 1.1px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+  mask-image:
+    radial-gradient(ellipse 30% 46% at 10% 86%, #000 20%, transparent 72%),
+    radial-gradient(ellipse 24% 34% at 36% 100%, #000 20%, transparent 72%),
+    radial-gradient(ellipse 32% 48% at 68% 94%, #000 20%, transparent 72%),
+    radial-gradient(ellipse 22% 38% at 94% 62%, #000 20%, transparent 72%),
+    radial-gradient(ellipse 18% 24% at 82% 8%, #000 20%, transparent 72%);
+}
+
+.ak-halftone::after {
+  background-image: radial-gradient(
+    circle,
+    rgb(var(--dot-rgb, 42 58 18) / var(--dot-a, 0.55)) 0.8px,
+    transparent 1.2px
+  );
+  background-size: 7px 7px;
+  mask-image:
+    radial-gradient(ellipse 14% 26% at 10% 88%, #000 10%, transparent 70%),
+    radial-gradient(ellipse 12% 20% at 36% 100%, #000 10%, transparent 70%),
+    radial-gradient(ellipse 16% 28% at 68% 96%, #000 10%, transparent 70%),
+    radial-gradient(ellipse 10% 22% at 94% 64%, #000 10%, transparent 70%);
+}
+
+.ak-pain,
+.ak-dots-host {
+  --dot-rgb: 42 58 18;
+  --dot-a: 0.3;
+  --edge: 26 27 30;
+  --edge-a: 0.1;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.dark .ak-pain,
+.dark .ak-dots-host {
+  --dot-rgb: 255 255 255;
+  --dot-a: 0.18;
+  --edge: 255 255 255;
+  --edge-a: 0.12;
+}
+
+@media (max-width: 767px) {
+  .ak-dots-host {
+    --dot-a: 0.14;
+  }
+
+  .dark .ak-dots-host {
+    --dot-a: 0.09;
+  }
+
+  .ak-pain {
+    --dot-a: 0.22;
+  }
+
+  .dark .ak-pain {
+    --dot-a: 0.13;
+  }
+}
+
+.ak-dots-host.ak-soft {
+  --dot-a: 0.2;
+}
+
+.dark .ak-dots-host.ak-soft {
+  --dot-a: 0.12;
+}
+
+@media (max-width: 767px) {
+  .ak-dots-host.ak-soft {
+    --dot-a: 0.1;
+  }
+
+  .dark .ak-dots-host.ak-soft {
+    --dot-a: 0.06;
+  }
+}
+
+.ak-on-signal {
+  --dot-a: 0.34;
+}
+
+.ak-pain > .ak-halftone,
+.ak-dots-host > .ak-halftone {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+}
+
+@media (min-width: 1024px) {
+  .ak-flip > .ak-halftone {
+    transform: scaleX(-1);
+  }
+}
+
 .ak-btn {
   transition:
     transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),

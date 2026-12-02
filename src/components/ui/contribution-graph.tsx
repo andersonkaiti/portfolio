@@ -33,10 +33,10 @@ const TOOLTIP_MAX_WIDTH = 224
 const TOOLTIP_SCREEN_MARGIN = 8
 
 const CONTRIBUTION_COLORS = [
-  'bg-primary/10',
-  'bg-primary/20',
-  'bg-primary/40',
-  'bg-primary/60',
+  'bg-[color-mix(in_oklab,var(--color-primary)_10%,var(--color-background))]',
+  'bg-[color-mix(in_oklab,var(--color-primary)_20%,var(--color-background))]',
+  'bg-[color-mix(in_oklab,var(--color-primary)_40%,var(--color-background))]',
+  'bg-[color-mix(in_oklab,var(--color-primary)_60%,var(--color-background))]',
   'bg-primary',
 ]
 

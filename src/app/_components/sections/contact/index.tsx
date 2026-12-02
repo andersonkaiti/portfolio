@@ -23,7 +23,8 @@ export async function ContactSection() {
       id="contact"
       className="ak-on-signal relative scroll-mt-[120px] overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal"
     >
-      <div className="mx-auto w-full max-w-7xl px-6 pt-20 pb-12">
+      <span aria-hidden="true" className="ak-halftone" />
+      <div className="relative mx-auto w-full max-w-7xl px-6 pt-20 pb-12">
         <Reveal>
           <AnimatedText
             as="h2"
