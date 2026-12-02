@@ -152,6 +152,11 @@
   "pain": {
     "title": "Contratar um júnior é uma aposta. Eu a transformo em uma aposta segura.",
     "subtitle": "Já entreguei para produção em duas instituições públicas e em uma empresa de produto. Eu meço o que construo e me importo com o porquê da arquitetura: autenticação, controle de acesso, modelos de dados, testes.",
+    "highlights": [
+      "duas instituições públicas e em uma empresa de produto",
+      "meço o que construo",
+      "autenticação, controle de acesso, modelos de dados, testes"
+    ],
     "q1": "Vai precisar de meses de acompanhamento?",
     "q2": "O código vai sobreviver ao code review?",
     "q3": "Entende de autenticação, permissões e dados, ou só de interface?",

@@ -152,6 +152,11 @@
   "pain": {
     "title": "Hiring a junior is a bet. I make it a safe one.",
     "subtitle": "I've shipped to production in two public institutions and one product company. I measure what I build and I care about the why behind the architecture: auth, access control, data models, tests.",
+    "highlights": [
+      "two public institutions and one product company",
+      "measure what I build",
+      "auth, access control, data models, tests"
+    ],
     "q1": "Will they need months of hand-holding?",
     "q2": "Will their code survive code review?",
     "q3": "Do they understand auth, permissions and data, or just UI?",
