@@ -187,7 +187,7 @@
   "notFound": {
     "label": "404",
     "title": "Nada por aqui",
-    "description": "Essa página não existe ou mudou de lugar. Abra a gaveta: não tem nada aqui dentro.",
+    "description": "Essa página não existe ou mudou de lugar.",
     "home": "Voltar para o início",
     "projects": "Ver projetos"
   },

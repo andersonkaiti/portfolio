@@ -187,7 +187,7 @@
   "notFound": {
     "label": "404",
     "title": "Nothing here",
-    "description": "This page doesn’t exist or was moved. Open the drawer: there is nothing inside.",
+    "description": "This page doesn’t exist or was moved.",
     "home": "Back to home",
     "projects": "See projects"
   },
