@@ -58,6 +58,7 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
             <TitleMorphReturn page={pageKey}>
               <Link
                 href="/"
+                prefetch
                 scroll={false}
                 className={cn(
                   'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',

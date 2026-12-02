@@ -30,6 +30,7 @@ function Logo() {
   return (
     <Link
       href="/"
+      prefetch
       aria-label="Anderson Kaiti"
       className="inline-flex items-baseline font-display text-2xl leading-none font-normal tracking-[-0.035em] whitespace-nowrap text-foreground no-underline"
     >
