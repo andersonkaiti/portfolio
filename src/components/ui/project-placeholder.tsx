@@ -49,7 +49,7 @@ export function ProjectPlaceholder() {
           setSweep((count) => count + 1)
         }}
         onPointerLeave={() => setHover(false)}
-        className="relative size-full overflow-hidden rounded-[inherit] border border-line bg-panel text-muted-foreground"
+        className="relative size-full overflow-hidden rounded-[inherit] bg-panel text-muted-foreground"
         style={DOTS}
       >
         {sweep > 0 && (

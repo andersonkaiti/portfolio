@@ -32,7 +32,7 @@ export function Project({
         <div
           className={cn(
             'ak-project-frame group/card relative aspect-16/10 overflow-hidden rounded-2xl bg-ph',
-            previewSrc && homepage && 'border border-border',
+            'ak-ring',
           )}
         >
           {previewSrc && homepage ? (
