@@ -11,10 +11,12 @@ function visibleTargets() {
   )
 }
 
-function remember(el: Element) {
-  const index = visibleTargets().indexOf(el as HTMLElement)
+const positions = new WeakMap<Element, number>()
 
-  if (index === -1) {
+function remember(el: Element) {
+  const index = positions.get(el)
+
+  if (index === undefined) {
     return
   }
 
@@ -69,6 +71,7 @@ export function AosProvider({ children }: { children: React.ReactNode }) {
         }
 
         observedSet.add(el)
+        positions.set(el, index)
 
         if (wasRevealed(index)) {
           showNow(el)
