@@ -1,4 +1,5 @@
 const HOLD = 2000
+const WAIT = 10000
 
 let release = 0
 let returning: string | null = null
@@ -39,10 +40,14 @@ export function nameTitleSource(target: HTMLElement, page: string) {
   target.style.setProperty('view-transition-class', 'title-morph')
 }
 
+function holdTitleMorph(ms: number) {
+  window.clearTimeout(release)
+  release = window.setTimeout(releaseTitleMorph, ms)
+}
+
 export function beginTitleMorph() {
   root().setAttribute('data-title-morphing', '')
-  window.clearTimeout(release)
-  release = window.setTimeout(releaseTitleMorph, HOLD)
+  holdTitleMorph(WAIT)
 }
 
 export function markTitleReturn(page: string) {
@@ -92,6 +97,11 @@ if (typeof window !== 'undefined') {
     ) => {
       const transition = start(...args)
       active = transition
+
+      if (root().hasAttribute('data-title-morphing')) {
+        holdTitleMorph(HOLD)
+      }
+
       transition.finished.finally(() => {
         if (active === transition) {
           active = null
