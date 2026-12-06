@@ -868,6 +868,26 @@ body {
   }
 }
 
+.ak-tech {
+  @apply relative flex h-[5.5rem] items-center justify-center overflow-hidden border-border bg-background;
+}
+
+.ak-tech-logo {
+  @apply relative flex opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0;
+}
+
+.ak-tech:not(:nth-child(4n)) {
+  @apply border-r;
+}
+
+.ak-tech:nth-child(n + 5) {
+  @apply border-t;
+}
+
+.ak-chip {
+  @apply inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 text-[13px] text-body;
+}
+
 .ak-term-row {
   @apply grid grid-cols-[1rem_3.5rem_auto] items-center justify-start gap-x-2 sm:grid-cols-[1rem_4.5rem_8rem_auto];
 }

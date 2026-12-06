@@ -75,10 +75,7 @@ export function ProjectDetails({
       {techs.length > 0 && (
         <ul className="mt-5 flex list-none flex-wrap gap-1.5 p-0">
           {visible.map(({ topic, logo }) => (
-            <li
-              key={topic}
-              className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-background/60 px-2.5 text-[13px] text-body"
-            >
+            <li key={topic} className="ak-chip">
               <TopicLogoImage logo={logo} topic={topic} size={14} />
               {formatTopic(topic)}
             </li>

@@ -1,5 +1,5 @@
+import { Reveal } from '@components/ui/reveal'
 import {
-  SectionContainer,
   SectionHeader,
   SectionLabel,
   SectionTitle,
@@ -11,19 +11,29 @@ import { getWorkExperiences } from './experiences'
 export async function ExperiencesSection() {
   const t = await getTranslations('experiences')
   const experiences = await getWorkExperiences()
+  const title = t.rich('title', { accent: (chunks) => <span>{chunks}</span> })
 
   return (
-    <SectionContainer id="experiences">
-      <SectionHeader side="left">
-        <SectionLabel>{t('label')}</SectionLabel>
-        <SectionTitle className="sr-only">
-          {t.rich('title', {
-            accent: (chunks) => <span>{chunks}</span>,
-          })}
-        </SectionTitle>
-      </SectionHeader>
+    <section
+      id="experiences"
+      className="scroll-mt-[120px] space-y-8 py-14 md:space-y-10 md:py-20"
+    >
+      <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+        <SectionHeader side="left">
+          <SectionLabel aria-hidden="true">{t('label')}</SectionLabel>
+          <SectionTitle className="sr-only">{title}</SectionTitle>
+        </SectionHeader>
+      </div>
 
-      <WorkExperience experiences={experiences} />
-    </SectionContainer>
+      <div className="border-y border-border/70">
+        <Reveal>
+          <WorkExperience
+            experiences={experiences}
+            heading={title}
+            subtitle={t('subtitle')}
+          />
+        </Reveal>
+      </div>
+    </section>
   )
 }
