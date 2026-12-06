@@ -149,22 +149,6 @@
       "description": "Explore os projetos open-source de Anderson Kaiti, desenvolvidos com React, Next.js, Node.js, TypeScript e muito mais."
     }
   },
-  "pain": {
-    "title": "Contratar um júnior é uma aposta. Eu a transformo em uma aposta segura.",
-    "subtitle": "Já entreguei para produção em duas instituições públicas e em uma empresa de produto. Eu meço o que construo e me importo com o porquê da arquitetura: autenticação, controle de acesso, modelos de dados, testes.",
-    "highlights": [
-      "duas instituições públicas e em uma empresa de produto",
-      "meço o que construo",
-      "autenticação, controle de acesso, modelos de dados, testes"
-    ],
-    "q1": "Vai precisar de meses de acompanhamento?",
-    "q2": "O código vai sobreviver ao code review?",
-    "q3": "Entende de autenticação, permissões e dados, ou só de interface?",
-    "q4": "Consegue entregar, ou só termina tutoriais?",
-    "closing": "Entrega rápida, sem código que machuca depois.",
-    "worry": "O que as equipes temem ao contratar um júnior",
-    "q5": "Vai se comunicar bem com uma equipe internacional?"
-  },
   "steps": {
     "title": "Meu método: medir, construir, provar.",
     "s1": {

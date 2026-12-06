@@ -1,11 +1,11 @@
 import { PageTransition } from '@components/motion/page-transition'
 import { DotsBand } from '@components/ui/dots-band'
+import { GridRule } from '@components/ui/grid-rule'
 import { buildSiteJsonLd, serializeJsonLd } from '@lib/agents/structured-data'
 import { ContactSection } from './_components/sections/contact'
 import { ExperiencesSection } from './_components/sections/experiences'
 import { FaqSection } from './_components/sections/faq'
 import { HeroSection } from './_components/sections/hero'
-import { PainSection } from './_components/sections/pain'
 import { ProjectListSection } from './_components/sections/projects'
 import { ProofSection } from './_components/sections/proof'
 import { RiskSection } from './_components/sections/risk'
@@ -26,24 +26,35 @@ export default function Home() {
             __html: serializeJsonLd(buildSiteJsonLd()),
           }}
         />
-        <HeroSection />
-        <PainSection />
+        <DotsBand soft>
+          <HeroSection />
+        </DotsBand>
+        <GridRule />
         <DotsBand>
           <StepsSection />
         </DotsBand>
+        <GridRule />
         <SolutionsSection />
+        <GridRule />
+        <ProofSection />
+        <GridRule />
         <DotsBand flip soft>
-          <ProofSection />
+          <ExperiencesSection />
         </DotsBand>
-        <ExperiencesSection />
+        <GridRule />
         <ProjectListSection />
+        <GridRule />
         <DotsBand>
           <WorkSection />
         </DotsBand>
-        <RiskSection />
+        <GridRule />
+        <DotsBand soft>
+          <RiskSection />
+        </DotsBand>
         <DotsBand flip>
           <FaqSection />
         </DotsBand>
+        <GridRule />
         <ContactSection />
       </main>
     </PageTransition>

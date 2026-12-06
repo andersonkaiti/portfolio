@@ -87,16 +87,6 @@ async function homeMarkdown(): Promise<string> {
 
 ${t('hero.available')}. ${t('work.openToValue')} · ${t('work.formatValue')} · ${t('work.languagesValue')}.
 
-## ${t('pain.title')}
-
-${t('pain.subtitle')}
-
-${t('pain.worry')}:
-
-${list('pain', ['q1', 'q2', 'q3', 'q4', 'q5'])}
-
-${t('pain.closing')}
-
 ## ${t('steps.title')}
 
 ${t('steps.note')}

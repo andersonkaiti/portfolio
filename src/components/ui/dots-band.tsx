@@ -13,7 +13,7 @@ export function DotsBand({
   return (
     <div className={cn('ak-dots-host', flip && 'ak-flip', soft && 'ak-soft')}>
       <span aria-hidden="true" className="ak-halftone" />
-      <div className="relative">{children}</div>
+      {children}
     </div>
   )
 }
