@@ -2,7 +2,20 @@
 
 import { cn } from 'cn'
 import { motion, useReducedMotion } from 'motion/react'
-import { type ReactNode, useState } from 'react'
+import {
+  type CSSProperties,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import {
+  HubFace,
+  type HubSource,
+  type HubTrace,
+  TRACE,
+  timeline,
+} from './hub-face'
 
 interface MethodStage {
   key: string
@@ -41,6 +54,28 @@ const M_OUT_BLOCKED = 'M150,0 V8 Q150,20 162,20 H213 Q225,20 225,32 V39'
 const OUT_OK = 'M440,110 H488 Q500,110 500,98 V56 Q500,44 512,44 H548'
 const OUT_BLOCKED = 'M440,110 H488 Q500,110 500,122 V164 Q500,176 512,176 H548'
 
+const HITS = [
+  {
+    from: 'lcp',
+    hover: 0,
+    box: 'top-[3.7%] left-[6.5%] h-[18.5%] w-[20.5%]',
+  },
+  {
+    from: 'inp',
+    hover: 0,
+    box: 'top-[63.9%] left-[6.5%] h-[18.5%] w-[20.5%]',
+  },
+  {
+    from: 'hub',
+    hover: 1,
+    box: 'top-[13.9%] left-[43.2%] h-[55.6%] w-[16.2%]',
+  },
+] as const satisfies readonly {
+  from: HubSource
+  hover: number
+  box: string
+}[]
+
 const CENTERED = {
   transformBox: 'fill-box',
   transformOrigin: 'center',
@@ -72,16 +107,45 @@ function Connector({
   )
 }
 
+const timing = (delay: number, dur = 0) =>
+  ({ '--d': `${delay}ms`, '--t': `${dur}ms` }) as CSSProperties
+
+function Packet({
+  d,
+  tone,
+  delay,
+  dur,
+}: {
+  d: string
+  tone: string
+  delay: number
+  dur: number
+}) {
+  return (
+    <path
+      d={d}
+      pathLength={1}
+      fill="none"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      className={cn('ak-packet', tone)}
+      style={timing(delay, dur)}
+    />
+  )
+}
+
 function Badge({
   x,
   y,
   ok,
   show,
+  pulse,
 }: {
   x: number
   y: number
   ok: boolean
   show: boolean
+  pulse?: { id: number; delay: number } | null
 }) {
   return (
     <g
@@ -91,6 +155,19 @@ function Badge({
         show ? 'opacity-100' : 'opacity-70',
       )}
     >
+      {pulse ? (
+        <circle
+          key={pulse.id}
+          r="11"
+          fill="none"
+          strokeWidth="1.5"
+          className={cn(
+            'ak-ring',
+            ok ? 'stroke-primary' : 'stroke-destructive',
+          )}
+          style={timing(pulse.delay)}
+        />
+      ) : null}
       <circle
         r="11"
         className={cn(
@@ -120,11 +197,6 @@ const HEX_INSET =
   '0.00,-44.54 38.57,-22.27 38.57,22.27 0.00,44.54 -38.57,22.27 -38.57,-22.27'
 const HEX_FACE =
   '0.00,-41.54 35.97,-20.77 35.97,20.77 0.00,41.54 -35.97,20.77 -35.97,-20.77'
-const FORK = [
-  'M-16,0 H-4',
-  'M-4,0 H4 L12,-9 H28',
-  'M-4,0 H4 L12,9 H28',
-] as const
 
 function HubDefs({ id }: { id: string }) {
   return (
@@ -160,7 +232,7 @@ function HubDefs({ id }: { id: string }) {
   )
 }
 
-function Hub({ id, lit }: { id: string; lit: boolean }) {
+function Hub({ id }: { id: string }) {
   return (
     <g strokeLinejoin="round">
       <g style={{ filter: 'drop-shadow(0 16px 14px var(--hub-shadow))' }}>
@@ -202,22 +274,6 @@ function Hub({ id, lit }: { id: string; lit: boolean }) {
         fill={`url(#${id}-dots)`}
         stroke={`url(#${id}-dots)`}
       />
-      <g
-        fill="none"
-        strokeLinecap="round"
-        className="transition-colors duration-500"
-        stroke={lit ? 'var(--primary)' : 'var(--hub-line)'}
-        opacity={lit ? 1 : 0.7}
-        style={
-          lit ? { filter: 'drop-shadow(0 0 4px var(--primary))' } : undefined
-        }
-      >
-        <path d="M-30,0 H-19" strokeWidth="3.2" />
-        {FORK.map((d) => (
-          <path key={d} d={d} strokeWidth="2.6" strokeDasharray="0.1 3.8" />
-        ))}
-        <path d="M28,-9 h.1 M28,9 h.1" strokeWidth="5" />
-      </g>
     </g>
   )
 }
@@ -300,18 +356,29 @@ function Node({
   note,
   tone,
   children,
+  onTrace,
 }: {
   title: string
   note: string
   tone: string
   children?: ReactNode
+  onTrace?: () => void
 }) {
-  return (
-    <div className="flex flex-col items-center gap-2 px-3 py-2 text-center">
+  const body = (
+    <>
       {children}
       <span className="text-[15px] font-medium text-foreground">{title}</span>
       <span className={cn('font-mono text-[12px]', tone)}>{note}</span>
-    </div>
+    </>
+  )
+  const frame = 'flex flex-col items-center gap-2 px-3 py-2 text-center'
+
+  return onTrace ? (
+    <button type="button" onClick={onTrace} className={cn(frame, 'ak-hit')}>
+      {body}
+    </button>
+  ) : (
+    <div className={frame}>{body}</div>
   )
 }
 
@@ -319,12 +386,50 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
   const reduce = useReducedMotion()
   const [hover, setHover] = useState(-1)
   const [pin, setPin] = useState(-1)
+  const [trace, setTrace] = useState<HubTrace | null>(null)
+  const count = useRef(0)
+
+  useEffect(() => {
+    if (!trace) return
+    const id = setTimeout(() => setTrace(null), timeline(trace.from).total)
+    return () => clearTimeout(id)
+  }, [trace])
+
+  const run = (from: HubSource) => {
+    count.current += 1
+    setTrace({ id: count.current, from })
+  }
 
   const on = hover >= 0 ? hover : pin
   const idle = on < 0
   const spring = reduce
     ? { duration: 0 }
     : ({ type: 'spring', bounce: 0, duration: 0.5 } as const)
+
+  const times = trace ? timeline(trace.from) : null
+  const pulse = trace && times ? { id: trace.id, delay: times.pulse } : null
+  const hubActive = on === 1 || trace !== null
+  const status = trace ? `${labels.after} ${labels.afterValue}` : ''
+  const inPaths = (paths: readonly string[]) =>
+    trace && trace.from !== 'hub' ? (
+      <Packet
+        key={trace.id}
+        d={paths[trace.from === 'lcp' ? 0 : 1] ?? ''}
+        tone="stroke-foreground"
+        delay={TRACE.inDelay}
+        dur={TRACE.inDur}
+      />
+    ) : null
+  const outPath = (d: string) =>
+    trace && times ? (
+      <Packet
+        key={trace.id}
+        d={d}
+        tone="stroke-primary"
+        delay={times.out}
+        dur={TRACE.outDur}
+      />
+    ) : null
 
   const leftLit = idle || on === 0 || on === 1
   const rightLit = idle || on === 1 || on === 2
@@ -383,148 +488,181 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
         </div>
       </div>
 
+      <output className="sr-only">{status}</output>
+
       <div className="mx-auto hidden w-full max-w-6xl px-6 md:block md:px-10">
-        <svg
-          viewBox="0 20 740 216"
-          role="img"
-          aria-label={labels.diagram}
-          className="mx-auto block h-auto w-full max-w-[940px] overflow-visible"
-        >
-          <HubDefs id="dh" />
-          <Connector d={IN_PATHS[0]} lit={leftLit} dashed={false} />
-          <Connector d={IN_PATHS[1]} lit={leftLit} dashed={false} />
-          <Connector d={OUT_OK} lit={rightLit} dashed={false} />
-          <Connector d={OUT_BLOCKED} lit={false} dashed />
-
-          <motion.g
-            style={CENTERED}
-            animate={stage(0)}
-            transition={spring}
-            onPointerEnter={() => setHover(0)}
-            onPointerLeave={() => setHover(-1)}
+        <div className="relative mx-auto w-full max-w-[940px]">
+          <svg
+            viewBox="0 20 740 216"
+            role="img"
+            aria-label={labels.diagram}
+            className="block h-auto w-full overflow-visible"
           >
-            <Glyph y={35} kind="gauge" lit={leftLit} />
-            <text
-              x="84"
-              y="41"
-              fontSize="14.5"
-              fontWeight="500"
-              className="fill-foreground"
-            >
-              LCP
-            </text>
-            <text
-              x="84"
-              y="58"
-              fontSize="11.5"
-              className="fill-muted-foreground font-mono"
-            >
-              {`${labels.before} ${labels.beforeValue}`}
-            </text>
-            <Glyph y={166} kind="pulse" lit={leftLit} />
-            <text
-              x="84"
-              y="172"
-              fontSize="14.5"
-              fontWeight="500"
-              className="fill-foreground"
-            >
-              INP · CLS
-            </text>
-            <text
-              x="84"
-              y="189"
-              fontSize="11.5"
-              className="fill-muted-foreground font-mono"
-            >
-              {labels.measuring}
-            </text>
-          </motion.g>
+            <HubDefs id="dh" />
+            <Connector d={IN_PATHS[0]} lit={leftLit} dashed={false} />
+            <Connector d={IN_PATHS[1]} lit={leftLit} dashed={false} />
+            <Connector d={OUT_OK} lit={rightLit} dashed={false} />
+            <Connector d={OUT_BLOCKED} lit={false} dashed />
+            {inPaths(IN_PATHS)}
+            {outPath(OUT_OK)}
 
-          <motion.g
-            style={CENTERED}
-            animate={stage(1)}
-            transition={spring}
-            onPointerEnter={() => setHover(1)}
-            onPointerLeave={() => setHover(-1)}
-          >
-            <g transform="translate(380,110)">
-              <Hub id="dh" lit={idle || on === 1} />
-            </g>
-            <text
-              x="380"
-              y="196"
-              textAnchor="middle"
-              fontSize="11"
-              fontWeight="500"
-              className="fill-foreground"
+            <motion.g
+              style={CENTERED}
+              animate={stage(0)}
+              transition={spring}
+              onPointerEnter={() => setHover(0)}
+              onPointerLeave={() => setHover(-1)}
             >
-              {steps[1]?.tag}
-            </text>
-            {CHECKS.map((check, index) => (
+              <Glyph y={35} kind="gauge" lit={leftLit} />
               <text
-                key={check}
-                x={(CHECK_X[index] ?? 380) - 4}
-                y="213"
-                textAnchor="middle"
-                fontSize="9.5"
-                className={cn(
-                  'font-mono transition-colors duration-500',
-                  (idle || on === 1) && checked >= index
-                    ? 'fill-primary'
-                    : 'fill-muted-foreground',
-                )}
+                x="84"
+                y="41"
+                fontSize="14.5"
+                fontWeight="500"
+                className="fill-foreground"
               >
-                {check}
+                LCP
               </text>
-            ))}
-          </motion.g>
+              <text
+                x="84"
+                y="58"
+                fontSize="11.5"
+                className="fill-muted-foreground font-mono"
+              >
+                {`${labels.before} ${labels.beforeValue}`}
+              </text>
+              <Glyph y={166} kind="pulse" lit={leftLit} />
+              <text
+                x="84"
+                y="172"
+                fontSize="14.5"
+                fontWeight="500"
+                className="fill-foreground"
+              >
+                INP · CLS
+              </text>
+              <text
+                x="84"
+                y="189"
+                fontSize="11.5"
+                className="fill-muted-foreground font-mono"
+              >
+                {labels.measuring}
+              </text>
+            </motion.g>
 
-          <motion.g
-            style={CENTERED}
-            animate={stage(2)}
-            transition={spring}
-            onPointerEnter={() => setHover(2)}
-            onPointerLeave={() => setHover(-1)}
-          >
-            <Badge x={500} y={77} ok show={rightLit} />
-            <Badge x={500} y={143} ok={false} show={idle || on === 2} />
-            <text
-              x="566"
-              y="41"
-              fontSize="14.5"
-              fontWeight="500"
-              className="fill-foreground"
+            <motion.g
+              style={CENTERED}
+              animate={stage(1)}
+              transition={spring}
+              onPointerEnter={() => setHover(1)}
+              onPointerLeave={() => setHover(-1)}
             >
-              LCP −75%
-            </text>
-            <text
-              x="566"
-              y="58"
-              fontSize="11.5"
-              className="fill-primary font-mono"
+              <g transform="translate(380,110)">
+                <Hub id="dh" />
+              </g>
+              <text
+                x="380"
+                y="196"
+                textAnchor="middle"
+                fontSize="11"
+                fontWeight="500"
+                className="fill-foreground"
+              >
+                {steps[1]?.tag}
+              </text>
+              {CHECKS.map((check, index) => (
+                <text
+                  key={check}
+                  x={(CHECK_X[index] ?? 380) - 4}
+                  y="213"
+                  textAnchor="middle"
+                  fontSize="9.5"
+                  className={cn(
+                    'font-mono transition-colors duration-500',
+                    (idle || on === 1) && checked >= index
+                      ? 'fill-primary'
+                      : 'fill-muted-foreground',
+                  )}
+                >
+                  {check}
+                </text>
+              ))}
+            </motion.g>
+
+            <motion.g
+              style={CENTERED}
+              animate={stage(2)}
+              transition={spring}
+              onPointerEnter={() => setHover(2)}
+              onPointerLeave={() => setHover(-1)}
             >
-              {`${labels.after} ${labels.afterValue}`}
-            </text>
-            <text
-              x="566"
-              y="172"
-              fontSize="14.5"
-              fontWeight="500"
-              className="fill-foreground"
-            >
-              {labels.guesswork}
-            </text>
-            <text
-              x="566"
-              y="189"
-              fontSize="11.5"
-              className="fill-destructive font-mono"
-            >
-              {labels.guessworkNote}
-            </text>
-          </motion.g>
-        </svg>
+              <Badge x={500} y={77} ok show={rightLit} pulse={pulse} />
+              <Badge x={500} y={143} ok={false} show={idle || on === 2} />
+              <text
+                x="566"
+                y="41"
+                fontSize="14.5"
+                fontWeight="500"
+                className="fill-foreground"
+              >
+                LCP −75%
+              </text>
+              <text
+                x="566"
+                y="58"
+                fontSize="11.5"
+                className="fill-primary font-mono"
+              >
+                {`${labels.after} ${labels.afterValue}`}
+              </text>
+              <text
+                x="566"
+                y="172"
+                fontSize="14.5"
+                fontWeight="500"
+                className="fill-foreground"
+              >
+                {labels.guesswork}
+              </text>
+              <text
+                x="566"
+                y="189"
+                fontSize="11.5"
+                className="fill-destructive font-mono"
+              >
+                {labels.guessworkNote}
+              </text>
+            </motion.g>
+          </svg>
+
+          <HubFace
+            active={hubActive}
+            trace={trace}
+            reduced={!!reduce}
+            className="pointer-events-none absolute top-[41.67%] left-[51.35%] aspect-square h-auto w-[8.9%] -translate-x-1/2 -translate-y-1/2"
+          />
+
+          {HITS.map(({ from, hover: group, box }) => (
+            <button
+              key={from}
+              type="button"
+              aria-label={
+                from === 'lcp'
+                  ? 'LCP'
+                  : from === 'inp'
+                    ? 'INP · CLS'
+                    : (steps[1]?.tag ?? '')
+              }
+              onClick={() => run(from)}
+              onMouseEnter={() => setHover(group)}
+              onMouseLeave={() => setHover(-1)}
+              onFocus={() => setHover(group)}
+              onBlur={() => setHover(-1)}
+              className={cn('ak-hit absolute', box)}
+            />
+          ))}
+        </div>
       </div>
 
       <div className="mx-auto flex w-full max-w-sm flex-col px-6 md:hidden">
@@ -533,6 +671,7 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
             title="LCP"
             note={`${labels.before} ${labels.beforeValue}`}
             tone="text-muted-foreground"
+            onTrace={() => run('lcp')}
           >
             <MiniGlyph kind="gauge" />
           </Node>
@@ -540,6 +679,7 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
             title="INP · CLS"
             note={labels.measuring}
             tone="text-muted-foreground"
+            onTrace={() => run('inp')}
           >
             <MiniGlyph kind="pulse" />
           </Node>
@@ -552,17 +692,31 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
         >
           <Connector d={M_IN[0]} lit={leftLit} dashed={false} />
           <Connector d={M_IN[1]} lit={leftLit} dashed={false} />
+          {inPaths(M_IN)}
         </svg>
 
         <div className="-mt-2 flex flex-col items-center gap-1">
-          <svg
-            viewBox="-72 -72 144 144"
-            className="size-36 overflow-visible"
-            aria-hidden="true"
+          <button
+            type="button"
+            aria-label={steps[1]?.tag}
+            onClick={() => run('hub')}
+            className="ak-hit relative size-36"
           >
-            <HubDefs id="dm" />
-            <Hub id="dm" lit={idle || on === 1} />
-          </svg>
+            <svg
+              viewBox="-72 -72 144 144"
+              className="size-36 overflow-visible"
+              aria-hidden="true"
+            >
+              <HubDefs id="dm" />
+              <Hub id="dm" />
+            </svg>
+            <HubFace
+              active={hubActive}
+              trace={trace}
+              reduced={!!reduce}
+              className="pointer-events-none absolute top-1/2 left-1/2 aspect-square h-auto w-[45.8%] -translate-x-1/2 -translate-y-1/2"
+            />
+          </button>
           <span className="text-[13px] font-medium text-foreground">
             {steps[1]?.tag}
           </span>
@@ -578,7 +732,8 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
         >
           <Connector d={M_OUT_OK} lit={rightLit} dashed={false} />
           <Connector d={M_OUT_BLOCKED} lit={false} dashed />
-          <Badge x={75} y={50} ok show={rightLit} />
+          {outPath(M_OUT_OK)}
+          <Badge x={75} y={50} ok show={rightLit} pulse={pulse} />
           <Badge x={225} y={50} ok={false} show={idle || on === 2} />
         </svg>
 

@@ -1291,3 +1291,44 @@ h3 {
   mask-composite: intersect;
   -webkit-mask-composite: source-in;
 }
+
+.ak-hit {
+  @apply cursor-pointer rounded-xl outline-primary focus-visible:outline-2;
+}
+
+.ak-packet {
+  stroke-dasharray: 0.08 2;
+  stroke-dashoffset: 0.1;
+  animation: ak-packet var(--t) var(--d) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.ak-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ak-ring 700ms var(--d) ease-out forwards;
+}
+
+@keyframes ak-packet {
+  to {
+    stroke-dashoffset: -1.05;
+  }
+}
+
+@keyframes ak-ring {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-packet,
+  .ak-ring {
+    display: none;
+  }
+}
