@@ -7,7 +7,7 @@ export function LoadingSkeleton() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
         <div>
-          <Skeleton className="h-[clamp(48px,5vw,72px)] w-[clamp(160px,18vw,230px)] rounded-lg" />
+          <Skeleton className="h-[clamp(28px,3vw,38px)] w-[clamp(160px,18vw,230px)] rounded-lg" />
           <Skeleton className="mt-3 h-4 w-52" />
         </div>
 

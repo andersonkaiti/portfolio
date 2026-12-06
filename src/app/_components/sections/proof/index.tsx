@@ -1,6 +1,10 @@
 import { LiveScope } from '@components/ui/live-scope'
 import { Reveal } from '@components/ui/reveal'
-import { SectionContainer, SectionTitle } from '@components/ui/section'
+import {
+  SectionHeader,
+  SectionLabel,
+  SectionTitle,
+} from '@components/ui/section'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { getTranslations } from 'next-intl/server'
@@ -9,30 +13,55 @@ import { GithubGraph } from './github-graph'
 import { LoadingSkeleton } from './loading-skeleton'
 import { ProofStat } from './proof-stat'
 
-const STATS = ['stat1', 'stat2', 'stat3', 'stat4'] as const
+const STATS = [
+  {
+    key: 'stat1',
+    span: 'md:col-span-2 lg:col-span-4',
+    large: true,
+    icon: 'orgs',
+  },
+  { key: 'stat2', span: 'lg:col-span-2', large: false, icon: 'years' },
+  { key: 'stat3', span: 'lg:col-span-2', large: false, icon: 'stack' },
+  {
+    key: 'stat4',
+    span: 'md:col-span-2 lg:col-span-4',
+    large: true,
+    icon: 'domains',
+  },
+] as const
 
 export async function ProofSection() {
   const t = await getTranslations('proof')
 
   return (
-    <SectionContainer id="proof" className="space-y-12 pb-6">
-      <Reveal>
-        <SectionTitle>{t('title')}</SectionTitle>
-      </Reveal>
-
-      <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
-        {STATS.map((stat, index) => (
-          <ProofStat
-            key={stat}
-            index={index}
-            value={t(`${stat}Value`)}
-            label={t(`${stat}Label`)}
-            note={t(`${stat}Note`)}
-          />
-        ))}
+    <section
+      id="proof"
+      className="scroll-mt-[120px] space-y-8 pt-14 pb-6 md:space-y-10 md:pt-20"
+    >
+      <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+        <SectionHeader side="left">
+          <SectionLabel aria-hidden="true">{t('title')}</SectionLabel>
+          <SectionTitle className="sr-only">{t('title')}</SectionTitle>
+        </SectionHeader>
       </div>
 
-      <div className="pt-8">
+      <div className="border-y border-border/70">
+        <div className="mx-auto grid max-w-6xl gap-px bg-border max-md:border-x max-md:border-border md:grid-cols-2 lg:grid-cols-6">
+          {STATS.map(({ key, span, large, icon }, index) => (
+            <Reveal key={key} delay={(index % 3) * 80} className={span}>
+              <ProofStat
+                large={large}
+                icon={icon}
+                value={t(`${key}Value`)}
+                label={t(`${key}Label`)}
+                note={t(`${key}Note`)}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-6xl px-6 pt-8 md:px-10">
         <Reveal>
           <h3
             className={cn(
@@ -52,6 +81,6 @@ export async function ProofSection() {
           </LiveScope>
         </Reveal>
       </div>
-    </SectionContainer>
+    </section>
   )
 }

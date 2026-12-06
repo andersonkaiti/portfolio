@@ -24,9 +24,6 @@ const DAYS_IN_WEEK = 7
 const DAY_MS = 86_400_000
 const MOBILE_WEEKS = 26
 const MIN_WEEKS_BEFORE_FIRST_MONTH = 2
-const DIM_MAX_LEVEL = 1
-const WAVE_COLUMN_STEP = 0.07
-const WAVE_ROW_STEP = 0.04
 const TOOLTIP_OFFSET_X = 10
 const TOOLTIP_OFFSET_Y = 40
 const TOOLTIP_MAX_WIDTH = 224
@@ -119,7 +116,6 @@ function cellClass(level: number, hidden: boolean) {
     CELL_BASE,
     hidden && 'max-sm:hidden',
     CONTRIBUTION_COLORS[level],
-    level <= DIM_MAX_LEVEL && 'ak-cell',
   )
   cellClasses.set(key, value)
   return value
@@ -221,8 +217,8 @@ export function ContributionGraph({
 
   return (
     <div className={cn('contribution-graph', className)} {...divProps}>
-      <div className="overflow-x-auto pb-2">
-        <div className="grid grid-cols-1 sm:min-w-[848px]">
+      <div className="pb-2">
+        <div className="grid grid-cols-1">
           <div
             aria-hidden="true"
             className="relative h-5 font-mono text-xs text-muted-foreground [--off:0] [--tot:var(--w)] max-sm:[--off:var(--h)] max-sm:[--tot:26]"
@@ -276,13 +272,6 @@ export function ContributionGraph({
                   <li
                     className={cellClass(dayData.level, hidden)}
                     key={dayData.date}
-                    style={
-                      dayData.level <= DIM_MAX_LEVEL
-                        ? ({
-                            '--d': `${(Math.floor(index / DAYS_IN_WEEK) * WAVE_COLUMN_STEP + (index % DAYS_IN_WEEK) * WAVE_ROW_STEP).toFixed(2)}s`,
-                          } as React.CSSProperties)
-                        : undefined
-                    }
                     aria-label={label}
                     onMouseEnter={(e) => handleDayHover(dayData, e)}
                     onMouseLeave={handleDayLeave}

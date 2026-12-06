@@ -1,81 +1,61 @@
-'use client'
-
+import { IsoIcon, type IsoIconKind } from '@components/iso/iso-icon'
 import { CountUp } from '@components/ui/count-up'
-import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
-import { MotionConfig, motion, useInView } from 'motion/react'
-import { useRef, useState } from 'react'
 
 interface ProofStatProps {
   value: string
   label: string
   note: string
-  index: number
+  large?: boolean
+  icon?: IsoIconKind
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const
-
-export function ProofStat({ value, label, note, index }: ProofStatProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const seen = useInView(ref, { once: true, amount: 0.35 })
-  const instant = useInstantArrival()
-  const inView = instant || seen
-  const base = index * 0.08
-  const [hover, setHover] = useState(false)
-  const [settled, setSettled] = useState(false)
-
+export function ProofStat({ value, label, note, large, icon }: ProofStatProps) {
   return (
-    <MotionConfig reducedMotion="user">
+    <div className="group ak-dotcell relative h-full overflow-hidden bg-background">
       <div
-        ref={ref}
-        onPointerEnter={() => setHover(true)}
-        onPointerLeave={() => setHover(false)}
-        className="relative flex flex-col gap-3 pt-6"
+        className={cn(
+          'flex h-full gap-4 p-8 transition-transform duration-500 ease-out group-hover:scale-[1.05] md:p-10',
+          large
+            ? 'flex-col md:flex-row md:items-center md:justify-between'
+            : 'flex-col justify-between',
+        )}
       >
-        <motion.span
-          aria-hidden="true"
-          className="absolute top-0 left-0 h-px w-full origin-left bg-dash/25"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: inView ? 1 : 0 }}
-          transition={{ duration: 0.8, delay: base, ease: EASE }}
-        />
-        <motion.span
-          aria-hidden="true"
-          className="absolute -top-px left-0 h-0.5 w-full origin-left bg-primary"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: !inView ? 0 : hover ? 1 : 1 / 3 }}
-          onAnimationComplete={() => inView && setSettled(true)}
-          transition={
-            settled
-              ? { duration: 0.6, ease: EASE }
-              : { duration: 0.9, delay: base + 0.1, ease: EASE }
-          }
-        />
-
-        <strong className="font-display text-[clamp(48px,5vw,72px)] leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums">
-          <CountUp value={value} />
-        </strong>
-        <motion.div
-          className="text-[17px] leading-tight font-semibold"
-          initial={{ opacity: 0, y: 10 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.5, delay: base + 0.25, ease: EASE }}
-        >
-          {label}
-        </motion.div>
-        <motion.div
-          className={cn(
-            '-mt-1.5 text-[13px] leading-normal text-muted-foreground',
-            jetBrainsMono.className,
-          )}
-          initial={{ opacity: 0, y: 10 }}
-          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.5, delay: base + 0.35, ease: EASE }}
-        >
-          {note}
-        </motion.div>
+        {icon && !large && (
+          <IsoIcon
+            kind={icon}
+            className="-ml-3 w-32 self-start [&_svg]:h-auto [&_svg]:w-full"
+          />
+        )}
+        <div className="flex min-w-0 flex-col gap-3">
+          <strong
+            className={cn(
+              'font-display leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums',
+              large
+                ? 'text-[clamp(44px,5.4vw,72px)]'
+                : 'text-[clamp(28px,3vw,38px)]',
+            )}
+          >
+            <CountUp value={value} />
+          </strong>
+          <div className="text-[17px] leading-tight font-semibold">{label}</div>
+          <div
+            className={cn(
+              '-mt-1.5 text-[13px] leading-normal text-muted-foreground',
+              jetBrainsMono.className,
+            )}
+          >
+            {note}
+          </div>
+        </div>
+        {icon && large && (
+          <IsoIcon
+            kind={icon}
+            className="w-[200px] shrink-0 self-start md:self-center [&_svg]:h-auto [&_svg]:w-full"
+          />
+        )}
       </div>
-    </MotionConfig>
+    </div>
   )
 }
