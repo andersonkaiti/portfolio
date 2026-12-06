@@ -21,7 +21,7 @@ export async function WorkSection() {
   const tObjections = await getTranslations('objections')
 
   return (
-    <SectionContainer className="pb-10">
+    <SectionContainer id="work" className="pb-10">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-16">
         <div>
           <Reveal>
@@ -29,7 +29,7 @@ export async function WorkSection() {
           </Reveal>
 
           <div className="mt-9">
-            <Reveal className="flex flex-wrap gap-x-6 gap-y-1 border-b border-dash/35 py-5 last:border-b-0">
+            <Reveal className="flex flex-wrap gap-x-6 gap-y-1 border-b border-dotted border-dash/80 py-5 last:border-b-0">
               <span
                 className={cn(
                   'w-[110px] pt-1 text-sm text-muted-foreground',
@@ -63,7 +63,7 @@ export async function WorkSection() {
               <Reveal
                 key={label}
                 delay={index * 80}
-                className="flex flex-wrap gap-x-6 gap-y-1 border-b border-dash/35 py-5 last:border-b-0"
+                className="flex flex-wrap gap-x-6 gap-y-1 border-b border-dotted border-dash/80 py-5 last:border-b-0"
               >
                 <span
                   className={cn(
@@ -89,7 +89,7 @@ export async function WorkSection() {
           <div className="mt-9 flex flex-col gap-7">
             {OBJECTIONS.map((n, index) => (
               <Reveal key={n} delay={index * 80}>
-                <p className="font-display text-[22px] font-bold">
+                <p className="font-display text-[16px] font-bold">
                   {tObjections(`q${n}`)}
                 </p>
                 <p className="mt-2 text-body">{tObjections(`a${n}`)}</p>

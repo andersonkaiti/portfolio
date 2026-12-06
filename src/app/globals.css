@@ -868,6 +868,14 @@ body {
   }
 }
 
+.ak-navlink {
+  @apply relative px-2 py-2 whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:px-2.5;
+}
+
+.ak-navlink-m {
+  @apply relative flex min-h-11 items-center rounded-2xl px-3 text-[17px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground;
+}
+
 .ak-tech {
   @apply relative flex h-[5.5rem] items-center justify-center overflow-hidden border-border bg-background;
 }

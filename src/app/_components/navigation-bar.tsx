@@ -133,18 +133,16 @@ export function NavigationBar() {
   const pathname = usePathname()
   const isSubPage = pathname !== '/'
 
+  const home = isSubPage ? '/' : ''
   const navItems: NavItem[] = [
-    {
-      name: t('solutions'),
-      link: isSubPage ? '/#solutions' : '#solutions',
-    },
-    {
-      name: t('experiences'),
-      link: isSubPage ? '/#experiences' : '#experiences',
-    },
-    { name: t('projects'), link: isSubPage ? '/#projects' : '#projects' },
-    { name: t('faq'), link: isSubPage ? '/#faq' : '#faq' },
-    { name: t('contact'), link: isSubPage ? '/#contact' : '#contact' },
+    { name: t('method'), link: `${home}#method` },
+    { name: t('solutions'), link: `${home}#solutions` },
+    { name: t('proof'), link: `${home}#proof` },
+    { name: t('experiences'), link: `${home}#experiences` },
+    { name: t('projects'), link: `${home}#projects` },
+    { name: t('work'), link: `${home}#work` },
+    { name: t('faq'), link: `${home}#faq` },
+    { name: t('contact'), link: `${home}#contact` },
   ]
 
   const contactLink = isSubPage ? '/#contact' : '#contact'
@@ -191,7 +189,7 @@ export function NavigationBar() {
         >
           {navItems.map((item: NavItem, index: number) => (
             <a
-              className="relative flex min-h-11 items-center rounded-2xl px-3 text-[17px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="ak-navlink-m"
               aria-current={activeLink === item.link ? 'true' : undefined}
               data-aos="fade-down"
               data-aos-delay={60 * index}

@@ -87,7 +87,7 @@ export function NavBody({ children, className, visible }: NavBodyProps) {
         boxShadow: visible
           ? '0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset'
           : 'none',
-        width: visible ? '70%' : '100%',
+        width: visible ? '90%' : '100%',
         y: visible ? 20 : 0,
       }}
       data-visible={visible ? 'true' : 'false'}
@@ -127,7 +127,7 @@ export function NavItems({
     >
       {items.map((item, idx) => (
         <a
-          className="relative px-2.5 py-2 text-muted-foreground transition-colors hover:text-foreground"
+          className="ak-navlink"
           aria-current={activeLink === item.link ? 'true' : undefined}
           data-aos="fade-down"
           data-aos-delay={60 * idx}
