@@ -60,7 +60,7 @@ export function ProjectDetails({
       <Heading
         className={cn(
           'mt-1.5 leading-[1.15] font-semibold tracking-[-0.02em]',
-          size === 'lg' ? 'text-[28px]' : 'text-2xl',
+          size === 'lg' ? 'text-[24px]' : 'text-xl',
         )}
       >
         {title}

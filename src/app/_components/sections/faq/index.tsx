@@ -11,7 +11,7 @@ export async function FaqSection() {
   return (
     <section
       id="faq"
-      className="mx-auto w-full max-w-7xl scroll-mt-[120px] px-6 pb-14 md:pb-20"
+      className="mx-auto w-full max-w-6xl scroll-mt-[120px] px-6 md:px-10 pb-14 md:pb-20"
     >
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-12">
         <Reveal>

@@ -11,7 +11,7 @@ export function SectionContainer({
   return (
     <section
       className={cn(
-        'mx-auto w-full max-w-7xl scroll-mt-[120px] space-y-8 px-6 py-14 md:space-y-10 md:py-20',
+        'mx-auto w-full max-w-6xl scroll-mt-[120px] space-y-8 px-6 md:px-10 py-14 md:space-y-10 md:py-20',
         className,
       )}
       {...props}
@@ -68,7 +68,7 @@ export function SectionTitle({
   ...rest
 }: { children: React.ReactNode } & HTMLAttributes<HTMLHeadingElement>) {
   const titleClass = cn(
-    'text-balance font-bold leading-[1.04] tracking-[-0.03em] text-[clamp(30px,3.6vw,44px)]',
+    'text-balance font-bold leading-[1.04] tracking-[-0.03em] text-[clamp(22px,2.4vw,30px)]',
     className,
   )
 
@@ -93,7 +93,7 @@ export function SectionSubtitle({
 }: { children: React.ReactNode } & HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className="max-w-[36em] text-balance text-base leading-7 text-body md:text-lg"
+      className="max-w-[36em] text-balance text-base leading-7 text-body"
       {...rest}
     >
       {children}

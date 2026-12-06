@@ -23,9 +23,9 @@ export function FaqItem({ question, answer }: FaqItemProps) {
       <Collapsible
         open={open}
         onOpenChange={setOpen}
-        className="border-b border-dash/35 py-[22px]"
+        className="border-b border-dotted border-dash/80 py-[22px]"
       >
-        <CollapsibleTrigger className="group/row flex w-full cursor-pointer items-center justify-between gap-4 text-left text-lg font-semibold">
+        <CollapsibleTrigger className="group/row flex w-full cursor-pointer items-center justify-between gap-4 text-left text-[15px] font-semibold">
           <span className="ak-list-row">{question}</span>
           <motion.span
             aria-hidden="true"

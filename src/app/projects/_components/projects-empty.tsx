@@ -63,7 +63,7 @@ export function ProjectsEmpty({
   return (
     <div className="mt-10 flex flex-col items-center rounded-2xl border border-dashed border-border px-6 pt-8 pb-14 text-center md:pb-20">
       <CactusFigure className="-my-4 w-[300px] md:-my-8 md:w-[420px]" />
-      <p className="mt-2 max-w-[24em] text-balance font-display text-2xl leading-[1.15] font-bold tracking-[-0.02em] md:text-[28px]">
+      <p className="mt-2 max-w-[24em] text-balance font-display text-xl leading-[1.15] font-bold tracking-[-0.02em] md:text-[24px]">
         {title}
       </p>
       <p className="mt-3 max-w-[34em] text-base text-body">{t('emptyHint')}</p>

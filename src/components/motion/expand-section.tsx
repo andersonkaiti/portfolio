@@ -27,7 +27,7 @@ export function ExpandSection({ id, className, children }: ExpandSectionProps) {
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start end', 'start 0.2'],
+    offset: ['start end', 'end end'],
   })
   const progress = useSpring(scrollYProgress, {
     stiffness: 220,

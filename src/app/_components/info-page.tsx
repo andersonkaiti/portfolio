@@ -50,7 +50,7 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
 
   return (
     <PageTransition>
-      <main className="relative mx-auto w-full max-w-7xl px-6 pt-[72px] pb-28">
+      <main className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-[72px] pb-28">
         <HubDeco className="mx-auto -mb-2 block w-60 lg:absolute lg:top-6 lg:right-6 lg:z-10 lg:mx-0 lg:mb-0 lg:w-[340px]" />
 
         <div className="flex max-w-3xl flex-col gap-8">
@@ -71,12 +71,12 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
           </Reveal>
 
           <TitleMorph page={pageKey}>
-            <h1 className="font-display text-[clamp(40px,6vw,72px)] leading-[0.98] font-bold tracking-[-0.035em]">
+            <h1 className="font-display text-[clamp(28px,3.6vw,42px)] leading-[0.98] font-bold tracking-[-0.035em]">
               {page.title}
             </h1>
           </TitleMorph>
           <Reveal delay={160}>
-            <p className="max-w-[34em] text-[clamp(18px,1.9vw,23px)] leading-[1.45] text-body">
+            <p className="max-w-[34em] text-[clamp(15px,1.2vw,17px)] leading-[1.45] text-body">
               {page.lead}
             </p>
           </Reveal>
@@ -102,13 +102,13 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
               key={section.heading}
               className="flex flex-col gap-4 border-t border-dash/35 pt-8"
             >
-              <h2 className="font-display text-2xl leading-tight font-bold tracking-[-0.02em]">
+              <h2 className="font-display text-lg leading-tight font-bold tracking-[-0.02em]">
                 {section.heading}
               </h2>
               {section.body.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="max-w-[40em] text-lg leading-[1.6] text-body"
+                  className="max-w-[40em] text-base leading-[1.6] text-body"
                 >
                   {paragraph}
                 </p>

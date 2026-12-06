@@ -16,7 +16,7 @@ export async function ContactSection() {
   const whatsappUrl = `https://wa.me/${t('values.whatsapp').replace(/\D/g, '')}`
 
   const outlined =
-    'ak-btn inline-flex min-h-14 items-center rounded-full border-[1.5px] border-on-signal px-8 text-lg font-semibold text-on-signal no-underline hover:bg-on-signal hover:text-[#f4f4f5]'
+    'ak-btn inline-flex min-h-12 items-center rounded-full border-[1.5px] border-on-signal px-7 text-base font-semibold text-on-signal no-underline hover:bg-on-signal hover:text-[#f4f4f5]'
 
   return (
     <ExpandSection
@@ -24,18 +24,18 @@ export async function ContactSection() {
       className="ak-on-signal relative scroll-mt-[120px] overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal"
     >
       <span aria-hidden="true" className="ak-halftone" />
-      <div className="relative mx-auto w-full max-w-7xl px-6 pt-20 pb-12">
+      <div className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-20 pb-12">
         <Reveal>
           <AnimatedText
             as="h2"
-            className="max-w-[11em] text-balance font-display text-[clamp(34px,4.6vw,60px)] leading-none font-bold tracking-[-0.035em]"
+            className="max-w-[11em] text-balance font-display text-[clamp(24px,2.8vw,36px)] leading-none font-bold tracking-[-0.035em]"
           >
             {t('title')}
           </AnimatedText>
         </Reveal>
 
         <Reveal delay={80}>
-          <p className="mt-7 max-w-[30em] text-[22px] leading-[1.45] text-[#2a3a12]">
+          <p className="mt-7 max-w-[30em] text-base leading-[1.45] text-[#2a3a12]">
             {t('subtitle')}
           </p>
         </Reveal>
@@ -43,7 +43,7 @@ export async function ContactSection() {
         <Reveal delay={160} className="mt-10 flex flex-wrap gap-4">
           <a
             href={`mailto:${email}`}
-            className="ak-btn inline-flex min-h-14 items-center rounded-full bg-on-signal px-8 text-lg font-semibold text-[#f4f4f5] no-underline"
+            className="ak-btn inline-flex min-h-12 items-center rounded-full bg-on-signal px-7 text-base font-semibold text-[#f4f4f5] no-underline"
           >
             {t('emailCta')}
           </a>
@@ -70,7 +70,7 @@ export async function ContactSection() {
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center text-[17px] underline underline-offset-4"
+            className="inline-flex min-h-11 items-center text-[15px] underline underline-offset-4"
           >
             {t('rows.github')}
           </a>
@@ -78,7 +78,7 @@ export async function ContactSection() {
 
         <Reveal
           delay={240}
-          className="mt-16 max-w-[42em] border-t border-on-signal/30 pt-8 text-lg text-[#2a3a12]"
+          className="mt-16 max-w-[42em] border-t border-on-signal/30 pt-8 text-base text-[#2a3a12]"
         >
           <strong className="font-semibold text-on-signal">
             {t('psLabel')}

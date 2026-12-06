@@ -117,12 +117,20 @@ export default function RootLayout({
       className={`${instrumentSans.variable} ${bricolage.variable} ${jetBrainsMono.variable}`}
     >
       <body className="relative antialiased transition-colors">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-full max-w-6xl -translate-x-1/2 border-x border-foreground/20 md:block dark:border-border/70"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 hidden w-full max-w-312 -translate-x-1/2 border-x border-foreground/12 md:block dark:border-border/50"
+        />
         <Suspense fallback={null}>
           <I18nProvider>
             <LenisProvider>
               <ThemeProvider
                 attribute="class"
-                defaultTheme="system"
+                defaultTheme="dark"
                 disableTransitionOnChange
                 enableSystem
               >

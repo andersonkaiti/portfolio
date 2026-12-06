@@ -15,7 +15,7 @@ export function LoadingTitle({ page }: { page: LoadingTitlePage }) {
     <TitleMorph page={page}>
       <div
         aria-hidden="true"
-        className="font-display text-[clamp(40px,6vw,72px)] leading-[0.98] font-bold tracking-[-0.035em]"
+        className="font-display text-[clamp(28px,3.6vw,42px)] leading-[0.98] font-bold tracking-[-0.035em]"
       >
         {title}
       </div>

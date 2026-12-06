@@ -237,7 +237,7 @@ export function InfoPageLoading({ page }: { page: InfoPageLoadingKey }) {
   return (
     <div
       aria-busy="true"
-      className="relative mx-auto w-full max-w-7xl px-6 pt-[72px] pb-28"
+      className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-[72px] pb-28"
     >
       <HubSkeleton />
 
@@ -253,7 +253,7 @@ export function InfoPageLoading({ page }: { page: InfoPageLoadingKey }) {
           shape={shape.lead}
           lineHeight={1.45}
           bar={0.62}
-          className="max-w-[34em] text-[clamp(18px,1.9vw,23px)]"
+          className="max-w-[34em] text-[clamp(15px,1.2vw,17px)]"
         />
 
         {shape.pills && (
@@ -277,7 +277,7 @@ export function InfoPageLoading({ page }: { page: InfoPageLoadingKey }) {
               shape={section.h}
               lineHeight={1.25}
               bar={0.6}
-              className="text-2xl"
+              className="text-xl"
             />
             {section.p.map((paragraph) => (
               <ResponsiveText
@@ -285,7 +285,7 @@ export function InfoPageLoading({ page }: { page: InfoPageLoadingKey }) {
                 shape={paragraph}
                 lineHeight={1.6}
                 bar={0.62}
-                className="max-w-[40em] text-lg"
+                className="max-w-[40em] text-base"
               />
             ))}
           </section>

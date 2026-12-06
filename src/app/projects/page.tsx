@@ -37,7 +37,7 @@ export default async function ProjectsPage() {
   return (
     <PageTransition>
       <NuqsAdapter>
-        <main className="relative mx-auto w-full max-w-7xl px-6 pt-[72px] pb-28">
+        <main className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-[72px] pb-28">
           <RiffleDeco
             interactive
             className="absolute top-6 right-6 z-10 hidden w-[300px] lg:block"
@@ -47,16 +47,16 @@ export default async function ProjectsPage() {
         </main>
 
         <section className="relative overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal">
-          <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-12 gap-y-8 px-6 py-22">
+          <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-12 gap-y-8 px-6 md:px-10 py-22">
             <Reveal>
-              <h2 className="max-w-[12em] text-balance font-display text-[clamp(28px,3.6vw,44px)] leading-none font-bold tracking-[-0.035em]">
+              <h2 className="max-w-[12em] text-balance font-display text-[clamp(22px,2.4vw,30px)] leading-none font-bold tracking-[-0.035em]">
                 {t('ctaTitle')}
               </h2>
             </Reveal>
             <Reveal delay={80}>
               <Link
                 href="/#contact"
-                className="ak-btn inline-flex min-h-14 items-center rounded-full bg-on-signal px-8 text-lg font-semibold text-[#f4f4f5] no-underline"
+                className="ak-btn inline-flex min-h-12 items-center rounded-full bg-on-signal px-7 text-base font-semibold text-[#f4f4f5] no-underline"
               >
                 {t('ctaButton')}
               </Link>

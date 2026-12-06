@@ -27,7 +27,7 @@ export function Project({
   return (
     <ProjectReveal
       imageRadius={12}
-      className="ak-project grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-center gap-x-12 gap-y-8 py-10"
+      className="ak-project grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-center gap-x-12 gap-y-8 py-10 first:pt-0"
       image={
         <div
           className={cn(
