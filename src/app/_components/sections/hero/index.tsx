@@ -1,3 +1,4 @@
+import { AsciiField } from '@components/ui/ascii-field'
 import { Reveal } from '@components/ui/reveal'
 import { countWords, WordReveal } from '@components/ui/word-reveal'
 import { jetBrainsMono } from '@lib/fonts'
@@ -15,10 +16,11 @@ export async function HeroSection() {
 
   return (
     <header
-      className="mx-auto grid w-full max-w-7xl scroll-mt-[150px] items-center gap-x-6 gap-y-8 px-6 pt-16 pb-24 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:min-h-[calc(100svh-6rem)] lg:pt-40 lg:pb-32"
+      className="relative mx-auto flex w-full max-w-6xl scroll-mt-[150px] flex-col items-center gap-y-8 px-6 md:px-10 pt-16 pb-0 text-center lg:pt-32"
       id="hero"
     >
-      <div className="min-w-0">
+      <AsciiField className="ak-ascii-field absolute inset-0 -z-10 size-full opacity-40 md:opacity-90" />
+      <div className="flex min-w-0 max-w-3xl flex-col items-center">
         <Reveal delay={100}>
           <div
             className={cn(
@@ -31,28 +33,32 @@ export async function HeroSection() {
           </div>
         </Reveal>
 
-        <h1 className="mt-6 text-balance lg:mt-10 font-bold leading-[0.96] tracking-[-0.04em] text-[clamp(36px,min(4.2vw,6vh),60px)]">
+        <h1 className="mt-6 text-balance lg:mt-10 font-bold leading-[0.96] tracking-[-0.04em] text-[clamp(30px,min(4vw,6vh),48px)]">
           <WordReveal text={t('headlinePre')} />{' '}
-          <span
-            className="ak-underline-draw"
-            style={{
-              backgroundImage: 'linear-gradient(var(--signal), var(--signal))',
-            }}
-          >
+          <span className="text-primary">
+            <span aria-hidden="true" className="text-primary/55">
+              {'<'}
+            </span>
             <WordReveal
               text={t('headlineAccent')}
               offset={countWords(t('headlinePre'))}
             />
+            <span aria-hidden="true" className="text-primary/55">
+              {' />'}
+            </span>
           </span>
         </h1>
 
         <Reveal delay={300}>
-          <p className="mt-6 max-w-[34em] lg:mt-12 text-[clamp(18px,1.9vw,23px)] leading-[1.45] text-body">
+          <p className="mx-auto mt-6 max-w-[34em] lg:mt-12 text-[clamp(15px,1.2vw,17px)] leading-[1.45] text-body">
             {t('subtitle')}
           </p>
         </Reveal>
 
-        <Reveal delay={400} className="mt-8 flex flex-wrap gap-3 lg:mt-12">
+        <Reveal
+          delay={400}
+          className="mt-8 flex flex-wrap justify-center gap-3 lg:mt-10"
+        >
           <a
             href="#contact"
             className="ak-btn group inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-[15px] font-semibold text-on-signal no-underline"
@@ -87,7 +93,7 @@ export async function HeroSection() {
         </Reveal>
       </div>
 
-      <div className="min-w-0">
+      <div className="w-full min-w-0 max-w-4xl text-left">
         <ReleaseFigure label={t('artLabel')} />
       </div>
     </header>
