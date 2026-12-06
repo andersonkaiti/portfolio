@@ -1104,30 +1104,6 @@ details[open] > summary .ak-plus {
   }
 }
 
-.ak-stop {
-  width: 11px;
-  height: 11px;
-  border-radius: 9999px;
-  border: 1.5px solid var(--dash);
-  background: var(--background);
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ak-stop[data-reached] {
-  border-color: var(--primary);
-  background: var(--primary);
-  transform: scale(1.18);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ak-stop {
-    transition: none;
-  }
-}
-
 :root {
   --vt-exit: 200ms;
   --vt-enter: 300ms;
@@ -1265,6 +1241,35 @@ h3 {
     center / 100% 1px no-repeat,
     linear-gradient(color-mix(in srgb, var(--foreground) 45%, transparent) 0 0)
     center / 1px 100% no-repeat;
+}
+
+.ak-dotcell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  transition: opacity 0.5s ease-out;
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) var(--dotcell-mix, 58%), transparent)
+      1px,
+    transparent 1.4px
+  );
+  background-size: 12px 12px;
+  mask-image: radial-gradient(
+    ellipse 80% 80% at 100% 100%,
+    #000,
+    transparent 75%
+  );
+}
+
+.dark .ak-dotcell {
+  --dotcell-mix: 32%;
+}
+
+.ak-dotcell:hover::before,
+.ak-dotcell[data-active="true"]::before {
+  opacity: 1;
 }
 
 .ak-ascii-field {

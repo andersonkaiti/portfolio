@@ -151,6 +151,8 @@
   },
   "steps": {
     "title": "My method: baseline, build, prove.",
+    "label": "My method",
+    "headline": "Baseline, build, prove.",
     "s1": {
       "tag": "Baseline",
       "title": "Measure the starting point",
@@ -166,7 +168,15 @@
       "title": "Show the numbers",
       "desc": "Before and after, no “it feels faster”."
     },
-    "note": "I measure the starting point, build the fix, then show the numbers. That's how a legacy Joomla site went from 2.4 s to 0.6 s LCP. No guesswork and no “it feels faster”."
+    "note": "I measure the starting point, build the fix, then show the numbers. That's how a legacy Joomla site went from 2.4 s to 0.6 s LCP. No guesswork and no “it feels faster”.",
+    "diagram": "Method diagram: measure the baseline, build the fix, prove it with before and after numbers.",
+    "guesswork": "Guesswork",
+    "guessworkNote": "no numbers",
+    "measuring": "measuring",
+    "before": "before",
+    "after": "after",
+    "beforeValue": "2.4 s",
+    "afterValue": "0.6 s"
   },
   "notFound": {
     "label": "404",

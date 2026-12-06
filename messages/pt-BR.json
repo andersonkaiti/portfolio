@@ -151,6 +151,8 @@
   },
   "steps": {
     "title": "Meu método: medir, construir, provar.",
+    "label": "Meu método",
+    "headline": "Medir, construir, provar.",
     "s1": {
       "tag": "Medir",
       "title": "Medir o ponto de partida",
@@ -166,7 +168,15 @@
       "title": "Mostrar os números",
       "desc": "Antes e depois, sem “parece mais rápido”."
     },
-    "note": "Eu meço o ponto de partida, construo a correção e depois mostro os números. Foi assim que um site legado em Joomla foi de 2,4 s para 0,6 s de LCP. Sem achismo e sem “parece mais rápido”."
+    "note": "Eu meço o ponto de partida, construo a correção e depois mostro os números. Foi assim que um site legado em Joomla foi de 2,4 s para 0,6 s de LCP. Sem achismo e sem “parece mais rápido”.",
+    "diagram": "Diagrama do método: medir o ponto de partida, construir a correção e provar com números de antes e depois.",
+    "guesswork": "Achismo",
+    "guessworkNote": "sem números",
+    "measuring": "medindo",
+    "before": "antes",
+    "after": "depois",
+    "beforeValue": "2,4 s",
+    "afterValue": "0,6 s"
   },
   "notFound": {
     "label": "404",
