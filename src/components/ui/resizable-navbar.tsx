@@ -96,31 +96,34 @@ export function Navbar({ children, className }: NavbarProps) {
   )
 }
 
+const PILL =
+  'pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 bg-white/80 opacity-0 shadow-[0_0_24px_rgba(34,42,53,0.06),0_1px_1px_rgba(0,0,0,0.05),0_0_0_1px_rgba(34,42,53,0.04),0_0_4px_rgba(34,42,53,0.08),0_16px_68px_rgba(47,48,55,0.05),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-[10px] transition-opacity duration-300 group-data-[visible=true]/nav:opacity-100 motion-reduce:transition-none dark:bg-neutral-950/80'
+
+const EASE = 'ease-[cubic-bezier(0.165,0.84,0.44,1)]'
+
 export function NavBody({ children, className, visible }: NavBodyProps) {
   return (
-    <motion.div
-      animate={{
-        backdropFilter: visible ? 'blur(10px)' : 'none',
-        boxShadow: visible
-          ? '0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset'
-          : 'none',
-        width: visible ? '90%' : '100%',
-        y: visible ? 20 : 0,
-      }}
+    <div
       data-visible={visible ? 'true' : 'false'}
       className={cn(
-        'group/nav relative z-60 mx-auto hidden min-h-17 w-full max-w-7xl flex-row items-center justify-between self-start rounded-full bg-transparent p-4 lg:flex dark:bg-transparent',
-        visible && 'bg-white/80 dark:bg-neutral-950/80',
-        className,
+        'group/nav relative z-60 hidden w-full self-start transition-transform duration-500 data-[visible=true]:translate-y-5 lg:block motion-reduce:transition-none',
+        EASE,
       )}
-      transition={{
-        type: 'spring',
-        stiffness: 200,
-        damping: 50,
-      }}
     >
-      {children}
-    </motion.div>
+      <span
+        aria-hidden="true"
+        className={cn(PILL, 'w-[90%] max-w-7xl rounded-full')}
+      />
+      <div
+        className={cn(
+          'relative mx-auto flex min-h-17 w-full max-w-7xl flex-row items-center justify-between p-4 transition-[width] duration-500 group-data-[visible=true]/nav:w-[90%] motion-reduce:transition-none',
+          EASE,
+          className,
+        )}
+      >
+        {children}
+      </div>
+    </div>
   )
 }
 
@@ -194,31 +197,25 @@ export function NavItems({
 
 export function MobileNav({ children, className, visible }: MobileNavProps) {
   return (
-    <motion.div
-      animate={{
-        backdropFilter: visible ? 'blur(10px)' : 'none',
-        boxShadow: visible
-          ? '0 0 24px rgba(34, 42, 53, 0.06), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(34, 42, 53, 0.04), 0 0 4px rgba(34, 42, 53, 0.08), 0 16px 68px rgba(47, 48, 55, 0.05), 0 1px 0 rgba(255, 255, 255, 0.1) inset'
-          : 'none',
-        width: visible ? '92%' : '100%',
-        paddingRight: visible ? '6px' : '0px',
-        paddingLeft: visible ? '16px' : '0px',
-        y: visible ? 8 : 0,
-      }}
+    <div
+      data-visible={visible ? 'true' : 'false'}
       data-mobile-nav=""
       className={cn(
-        'relative z-50 mx-auto flex min-h-13 w-full max-w-[calc(100vw-2rem)] items-center justify-between rounded-[28px] bg-transparent px-0 py-1.5 lg:hidden',
-        visible && 'bg-white/80 dark:bg-neutral-950/80',
-        className,
+        'group/nav relative z-50 mx-auto w-full max-w-[calc(100vw-2rem)] transition-transform duration-500 data-[visible=true]:translate-y-2 lg:hidden motion-reduce:transition-none',
+        EASE,
       )}
-      transition={{
-        type: 'spring',
-        stiffness: 200,
-        damping: 50,
-      }}
     >
-      {children}
-    </motion.div>
+      <span aria-hidden="true" className={cn(PILL, 'w-[92%] rounded-[28px]')} />
+      <div
+        className={cn(
+          'relative mx-auto flex min-h-13 w-full items-center justify-between px-0 py-1.5 transition-[width,padding] duration-500 group-data-[visible=true]/nav:w-[92%] group-data-[visible=true]/nav:pr-1.5 group-data-[visible=true]/nav:pl-4 motion-reduce:transition-none',
+          EASE,
+          className,
+        )}
+      >
+        {children}
+      </div>
+    </div>
   )
 }
 
