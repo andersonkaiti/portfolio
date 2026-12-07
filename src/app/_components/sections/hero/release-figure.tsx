@@ -15,7 +15,7 @@ export function ReleaseFigure({ label }: { label: string }) {
       role="img"
       aria-label={label}
       className={cn(
-        'ak-release relative w-full overflow-x-clip opacity-100 dark:opacity-85',
+        'ak-release relative w-full overflow-x-clip opacity-90 dark:opacity-70',
         jetBrainsMono.className,
       )}
     >
