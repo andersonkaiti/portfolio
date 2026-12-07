@@ -162,7 +162,7 @@ function Badge({
           fill="none"
           strokeWidth="1.5"
           className={cn(
-            'ak-ring',
+            'ak-pulse-ring',
             ok ? 'stroke-primary' : 'stroke-destructive',
           )}
           style={timing(pulse.delay)}
