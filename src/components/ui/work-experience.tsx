@@ -80,7 +80,6 @@ export function WorkExperience({
           return (
             <div
               key={pos.id}
-              data-exp-row={pos.id}
               className={cn(
                 'group ak-dotcell relative overflow-hidden bg-background p-8 md:p-10',
                 exp.isCurrentEmployer && 'ak-live-row',
