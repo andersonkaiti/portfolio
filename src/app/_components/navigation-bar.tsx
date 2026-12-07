@@ -88,41 +88,77 @@ function useActiveLink(links: string[], enabled: boolean) {
     }
 
     const hashes = key.split('|')
+    const crossed = new Set<string>()
+    let atBottom = false
     let frame = 0
+    let last: string | null = null
 
-    const update = () => {
+    const resolve = () => {
       frame = 0
-      const line = window.innerHeight * ACTIVE_LINE
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2
       let current: string | null = null
 
       for (const hash of hashes) {
-        const element = document.getElementById(hash.slice(1))
-
-        if (element && element.getBoundingClientRect().top <= line) {
+        if (crossed.has(hash)) {
           current = hash
         }
       }
 
-      setActive(atBottom ? (hashes.at(-1) ?? current) : current)
+      const next = atBottom ? (hashes.at(-1) ?? current) : current
+
+      if (next !== last) {
+        last = next
+        setActive(next)
+      }
     }
 
     const schedule = () => {
       if (!frame) {
-        frame = requestAnimationFrame(update)
+        frame = requestAnimationFrame(resolve)
       }
     }
 
-    update()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const hash = `#${entry.target.id}`
+
+          if (entry.isIntersecting) {
+            crossed.add(hash)
+          } else {
+            crossed.delete(hash)
+          }
+        }
+        schedule()
+      },
+      {
+        rootMargin: `${window.innerHeight * 100}px 0px -${(1 - ACTIVE_LINE) * 100}% 0px`,
+      },
+    )
+
+    for (const hash of hashes) {
+      const element = document.getElementById(hash.slice(1))
+
+      if (element) {
+        observer.observe(element)
+      }
+    }
+
+    const sentinel = document.createElement('div')
+    sentinel.setAttribute('aria-hidden', 'true')
+    sentinel.style.cssText = 'height:1px;pointer-events:none'
+    document.body.append(sentinel)
+
+    const bottomObserver = new IntersectionObserver(([entry]) => {
+      atBottom = entry?.isIntersecting ?? false
+      schedule()
+    })
+    bottomObserver.observe(sentinel)
 
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
+      observer.disconnect()
+      bottomObserver.disconnect()
+      sentinel.remove()
     }
   }, [key, enabled])
 
