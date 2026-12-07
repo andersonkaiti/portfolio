@@ -1,5 +1,6 @@
 'use client'
 
+import { ProjectPlaceholder } from '@components/ui/project-placeholder'
 import { Skeleton } from '@components/ui/skeleton'
 import { cn } from 'cn'
 import Image from 'next/image'
@@ -20,6 +21,7 @@ export function ProjectPreview({
   bleed = true,
 }: ProjectPreviewProps) {
   const [loaded, setLoaded] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   return (
     <Link
@@ -35,7 +37,11 @@ export function ProjectPreview({
           bleed ? 'aspect-video' : 'h-full',
         )}
       >
-        {!loaded && <Skeleton className="absolute inset-0 rounded-none" />}
+        {!(loaded || failed) && (
+          <Skeleton className="absolute inset-0 rounded-none" />
+        )}
+
+        {failed && <ProjectPlaceholder />}
 
         <Image
           src={src}
@@ -51,6 +57,7 @@ export function ProjectPreview({
               : 'opacity-0 transition-opacity duration-400',
           )}
           onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
         />
 
         {bleed && (

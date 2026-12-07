@@ -223,7 +223,35 @@
 
 @layer components {
   .ak-skeleton {
-    @apply animate-shimmer rounded-md bg-accent bg-size-[200%_100%] bg-[linear-gradient(110deg,transparent_35%,rgba(255,255,255,0.7)_50%,transparent_65%)] dark:bg-[linear-gradient(110deg,transparent_35%,rgba(255,255,255,0.07)_50%,transparent_65%)] motion-reduce:animate-none;
+    @apply relative overflow-hidden rounded-md bg-accent;
+  }
+
+  .ak-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 65%
+    );
+    animation: ak-skeleton-sweep 2s linear infinite;
+  }
+
+  .dark .ak-skeleton::after {
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.07) 50%,
+      transparent 65%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ak-skeleton::after {
+      animation: none;
+    }
   }
 
   .ak-word {
@@ -435,16 +463,28 @@ body {
 }
 
 .ak-pulse-dot {
+  position: relative;
+}
+
+.ak-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
   animation: pulse-dot 2s ease-out infinite;
 }
 
 @keyframes pulse-dot {
   0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+    opacity: 0.45;
+    transform: scale(1);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 8px transparent;
+    opacity: 0;
+    transform: scale(3);
   }
 }
 
@@ -630,30 +670,32 @@ body {
   position: relative;
 }
 
+.ak-live-row {
+  overflow-x: clip;
+}
+
 .ak-live-row::after {
   content: "";
   position: absolute;
-  right: 0;
   bottom: -1px;
   left: 0;
+  width: 30%;
   height: 2px;
   background: linear-gradient(
-      90deg,
-      transparent,
-      var(--primary) 50%,
-      transparent
-    )
-    no-repeat;
-  background-size: 30% 100%;
+    90deg,
+    transparent,
+    var(--primary) 50%,
+    transparent
+  );
   animation: ak-live-sweep 4.5s ease-in-out infinite;
 }
 
 @keyframes ak-live-sweep {
   from {
-    background-position: -40% 0;
+    transform: translateX(-134%);
   }
   to {
-    background-position: 140% 0;
+    transform: translateX(467%);
   }
 }
 
@@ -929,15 +971,27 @@ details[open] > summary .ak-plus {
 
 .ak-flame-body {
   animation: ak-sway 2.2s ease-in-out infinite;
+  animation-play-state: paused;
 }
 
 .ak-flame-core {
   animation: ak-core 1.3s ease-in-out infinite;
+  animation-play-state: paused;
 }
 
 .ak-ember {
   opacity: 0;
   animation: ak-ember 2.6s ease-out var(--d, 0s) infinite;
+  animation-play-state: paused;
+}
+
+@keyframes ak-skeleton-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
 }
 
 @keyframes ak-sway {
@@ -984,7 +1038,7 @@ details[open] > summary .ak-plus {
   .ak-flame-body,
   .ak-flame-core,
   .ak-ember,
-  .ak-pulse-dot,
+  .ak-pulse-dot::after,
   .ak-flow-dash,
   .ak-hub-ring {
     animation: none;
@@ -1005,7 +1059,7 @@ details[open] > summary .ak-plus {
 
   .ak-live-row::after {
     animation: none;
-    background-position: 50% 0;
+    transform: translateX(117%);
   }
 }
 
