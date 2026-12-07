@@ -4,45 +4,63 @@ import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { useEffect, useRef } from 'react'
 
-const RAMP = ' .:-.+'
-const FRAME_MS = 83
+const RAMP = ' .:-=+*#'
+const TOP = RAMP.length - 3
 const CELL_W = 12
 const CELL_H = 20
 const FONT = 12
-const REST_TIME = 6
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 
 const clamp = (value: number, min = 0, max = 1) =>
   Math.min(max, Math.max(min, value))
 
+const smooth = (edge0: number, edge1: number, value: number) => {
+  const t = clamp((value - edge0) / (edge1 - edge0))
+  return t * t * (3 - 2 * t)
+}
+
+function field(x: number, y: number) {
+  const u = x * 0.05
+  const v = y * 0.085
+  const wu = u + 0.55 * Math.sin(v * 1.3 + 0.7)
+  const wv = v + 0.45 * Math.sin(u * 1.1 + 2.1)
+  const wave =
+    0.55 * Math.sin(wu * 2.2 + Math.sin(wv * 1.4) * 1.7) +
+    0.3 * Math.sin((wu + wv) * 1.6 + 1.2) +
+    0.15 * Math.sin(wv * 3.1 - wu * 0.9)
+
+  return smooth(0.18, 0.92, 0.5 + 0.5 * wave)
+}
+
 export function AsciiField({ className }: { className?: string }) {
-  const ref = useRef<HTMLCanvasElement>(null)
+  const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const canvas = ref.current
-    const ctx = canvas?.getContext('2d')
+    const target = ref.current
+    const canvas = document.createElement('canvas')
+    const ctx = canvas.getContext('2d')
 
-    if (!(canvas && ctx)) {
+    if (!(target && ctx)) {
       return
     }
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let url = ''
+    let pending = 0
+
     let width = 0
     let height = 0
     let cols = 0
     let rows = 0
     let ink = ''
     let font = ''
-    let raf = 0
-    let last = 0
-    let visible = false
 
     const readStyle = () => {
-      const style = getComputedStyle(canvas)
+      const style = getComputedStyle(target)
       ink = style.color
       font = `${FONT}px ${style.fontFamily}`
     }
 
-    const draw = (t: number) => {
+    const draw = () => {
       ctx.clearRect(0, 0, width, height)
       ctx.font = font
       ctx.textBaseline = 'top'
@@ -50,31 +68,37 @@ export function AsciiField({ className }: { className?: string }) {
 
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
-          const a =
-            Math.sin(x * 0.14 + t * 0.22) * Math.sin(y * 0.33 - t * 0.17)
-          const b =
-            Math.sin((x * 0.6 + y) * 0.09 + t * 0.12) *
-            Math.sin((x - y * 0.8) * 0.07 - t * 0.1)
-          const lum = clamp(((a + b) / 2 - 0.05) * 2.4, 0, 0.85)
+          const threshold = ((BAYER[(y % 4) * 4 + (x % 4)] ?? 0) + 0.5) / 16
+          const level = clamp(Math.floor(field(x, y) * TOP + threshold), 0, TOP)
 
-          if (lum < 0.1) {
+          if (level === 0) {
             continue
           }
 
-          const glyph = RAMP.charAt(
-            clamp(Math.round(lum * (RAMP.length - 1)), 1, RAMP.length - 1),
-          )
-
-          ctx.globalAlpha = 0.3 + lum * 0.4
-          ctx.fillText(glyph, x * CELL_W, y * CELL_H)
+          ctx.globalAlpha = 0.22 + level * 0.09
+          ctx.fillText(RAMP.charAt(level), x * CELL_W, y * CELL_H)
         }
       }
 
       ctx.globalAlpha = 1
+
+      const ticket = ++pending
+      canvas.toBlob((blob) => {
+        if (!blob || ticket !== pending) {
+          return
+        }
+
+        const next = URL.createObjectURL(blob)
+        target.style.backgroundImage = `url(${next})`
+        if (url) {
+          URL.revokeObjectURL(url)
+        }
+        url = next
+      })
     }
 
     const resize = () => {
-      const rect = canvas.getBoundingClientRect()
+      const rect = target.getBoundingClientRect()
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
       width = rect.width
       height = rect.height
@@ -84,59 +108,15 @@ export function AsciiField({ className }: { className?: string }) {
       canvas.height = Math.max(1, Math.round(height * ratio))
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
       readStyle()
-      draw(reduced.matches ? REST_TIME : performance.now() / 1000)
-    }
-
-    const loop = (now: number) => {
-      raf = requestAnimationFrame(loop)
-
-      if (now - last < FRAME_MS) {
-        return
-      }
-
-      last = now
-      draw(now / 1000)
-    }
-
-    const start = () => {
-      if (!raf && visible && !reduced.matches) {
-        raf = requestAnimationFrame(loop)
-      }
-    }
-
-    const stop = () => {
-      cancelAnimationFrame(raf)
-      raf = 0
+      draw()
     }
 
     const resizeObserver = new ResizeObserver(resize)
-    resizeObserver.observe(canvas)
-
-    const intersection = new IntersectionObserver(([entry]) => {
-      visible = Boolean(entry?.isIntersecting)
-      if (visible) {
-        start()
-      } else {
-        stop()
-      }
-    })
-    intersection.observe(canvas)
-
-    const onMotion = () => {
-      stop()
-      if (reduced.matches) {
-        draw(REST_TIME)
-      } else {
-        start()
-      }
-    }
-    reduced.addEventListener('change', onMotion)
+    resizeObserver.observe(target)
 
     const theme = new MutationObserver(() => {
       readStyle()
-      if (!raf) {
-        draw(reduced.matches ? REST_TIME : performance.now() / 1000)
-      }
+      draw()
     })
     theme.observe(document.documentElement, {
       attributes: true,
@@ -144,19 +124,20 @@ export function AsciiField({ className }: { className?: string }) {
     })
 
     return () => {
-      stop()
+      pending++
       resizeObserver.disconnect()
-      intersection.disconnect()
       theme.disconnect()
-      reduced.removeEventListener('change', onMotion)
+      if (url) {
+        URL.revokeObjectURL(url)
+      }
     }
   }, [])
 
   return (
-    <canvas
+    <div
       ref={ref}
       className={cn(
-        'pointer-events-none text-foreground',
+        'pointer-events-none bg-size-[100%_100%] bg-no-repeat text-foreground',
         jetBrainsMono.className,
         className,
       )}
