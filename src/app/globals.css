@@ -850,6 +850,10 @@ body {
   --dot-a: 0.34;
 }
 
+.ak-on-signal .ak-halftone {
+  will-change: transform;
+}
+
 .ak-dots-host > .ak-halftone {
   mask-image: linear-gradient(
     to bottom,
