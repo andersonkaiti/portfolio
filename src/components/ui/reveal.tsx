@@ -1,23 +1,25 @@
 'use client'
 
 import { useInstantArrival } from '@hooks/use-instant-arrival'
+import { cn } from 'cn'
 import { motion, useReducedMotion } from 'motion/react'
 import { type ReactNode, useState } from 'react'
 
 interface RevealProps {
   delay?: number
+  solid?: boolean
   className?: string
   children?: ReactNode
 }
 
-export function Reveal({ delay = 0, className, children }: RevealProps) {
+export function Reveal({ delay = 0, solid, className, children }: RevealProps) {
   const instant = useInstantArrival()
   const reduce = useReducedMotion()
   const [shown, setShown] = useState(false)
 
   const content = (
     <motion.div
-      className={className}
+      className={solid ? 'h-full' : className}
       data-shown={shown || undefined}
       initial={instant ? false : { opacity: 0, y: reduce ? 0 : 14 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -33,5 +35,9 @@ export function Reveal({ delay = 0, className, children }: RevealProps) {
     </motion.div>
   )
 
-  return content
+  return solid ? (
+    <div className={cn('bg-background', className)}>{content}</div>
+  ) : (
+    content
+  )
 }

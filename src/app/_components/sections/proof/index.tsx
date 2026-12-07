@@ -48,7 +48,7 @@ export async function ProofSection() {
       <div className="border-y border-border/70">
         <div className="mx-auto grid max-w-6xl gap-px bg-border max-md:border-x max-md:border-border md:grid-cols-2 lg:grid-cols-6">
           {STATS.map(({ key, span, large, icon }, index) => (
-            <Reveal key={key} delay={(index % 3) * 80} className={span}>
+            <Reveal key={key} solid delay={(index % 3) * 80} className={span}>
               <ProofStat
                 large={large}
                 icon={icon}

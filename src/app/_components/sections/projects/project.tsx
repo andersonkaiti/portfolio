@@ -31,7 +31,7 @@ export function Project({
       image={
         <div
           className={cn(
-            'ak-project-frame group/card relative aspect-16/10 overflow-hidden rounded-xl bg-ph',
+            'ak-project-frame group/card relative aspect-16/10 overflow-hidden rounded-xl bg-background',
             'ak-ring',
           )}
         >

@@ -223,7 +223,7 @@
 
 @layer components {
   .ak-skeleton {
-    @apply relative overflow-hidden rounded-md bg-accent;
+    @apply relative overflow-hidden rounded-md bg-background;
   }
 
   .ak-skeleton::after {

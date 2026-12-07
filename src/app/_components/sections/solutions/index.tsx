@@ -62,7 +62,7 @@ export async function SolutionsSection() {
         <div className="mx-auto grid max-w-6xl gap-px bg-border max-md:border-x max-md:border-border md:grid-cols-2 lg:grid-cols-6">
           {ITEMS.map(
             ({ key, span, icon: Icon, figure, layout, large }, index) => (
-              <Reveal key={key} delay={(index % 3) * 80} className={span}>
+              <Reveal key={key} solid delay={(index % 3) * 80} className={span}>
                 <div className="group ak-dotcell relative h-full overflow-hidden bg-background">
                   <div
                     className={cn(
@@ -81,7 +81,7 @@ export async function SolutionsSection() {
                     )}
                     <div className="flex min-w-0 flex-1 flex-col gap-5">
                       {Icon && (
-                        <span className="grid size-10 place-items-center border border-border bg-card text-primary">
+                        <span className="grid size-10 place-items-center border border-border bg-background text-primary">
                           <Icon aria-hidden="true" className="size-[18px]" />
                         </span>
                       )}
