@@ -46,13 +46,13 @@ Validated via `@t3-oss/env-nextjs` in `src/config/env.ts`. `GITHUB_TOKEN` is a *
 - `src/app/projects/` — dedicated `/projects` route with its own `_components/`
 - `src/components/ui/` — shared UI primitives (Radix UI-based)
 - `src/http/` — GitHub API fetch functions with Zod validation and ISR (`revalidate: 3600`)
-- `src/providers/` — client-side providers: `AosProvider` (IntersectionObserver), `LenisProvider` (native scroll)
+- `src/providers/` — client-side providers: `ArrivalProvider` (instant arrival back on the home page), `LenisProvider` (native scroll)
 - `src/config/env.ts` — type-safe env via `@t3-oss/env-nextjs`
 - `public/assets/` — SVG icons served as static files (many have dark/light variants, e.g. `aws/aws-dark.svg` and `aws/aws-light.svg`)
 
 ### Provider Stack (layout.tsx)
 
-`LenisProvider` (native scroll context, inside `<body>`) → `ThemeProvider` (next-themes) → `AosProvider` (IntersectionObserver animations) → `TooltipProvider` (Radix)
+`LenisProvider` (native scroll context, inside `<body>`) → `ThemeProvider` (next-themes) → `ArrivalProvider` (instant arrival) → `TooltipProvider` (Radix)
 
 ### Data Fetching Pattern
 

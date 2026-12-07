@@ -1,18 +1,37 @@
-import type { HTMLAttributes } from 'react'
+'use client'
 
-interface RevealProps extends HTMLAttributes<HTMLDivElement> {
+import { useInstantArrival } from '@hooks/use-instant-arrival'
+import { motion, useReducedMotion } from 'motion/react'
+import { type ReactNode, useState } from 'react'
+
+interface RevealProps {
   delay?: number
+  className?: string
+  children?: ReactNode
 }
 
-export function Reveal({ delay = 0, className, style, ...props }: RevealProps) {
-  return (
-    <div
+export function Reveal({ delay = 0, className, children }: RevealProps) {
+  const instant = useInstantArrival()
+  const reduce = useReducedMotion()
+  const [shown, setShown] = useState(false)
+
+  const content = (
+    <motion.div
       className={className}
-      data-aos="fade-up"
-      data-aos-delay={delay}
-      style={{ transitionDelay: `${delay}ms`, ...style }}
-      suppressHydrationWarning
-      {...props}
-    />
+      data-shown={shown || undefined}
+      initial={instant ? false : { opacity: 0, y: reduce ? 0 : 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1, margin: '0px 0px -50px 0px' }}
+      transition={{
+        duration: reduce ? 0.2 : 0.9,
+        ease: [0.22, 1, 0.36, 1],
+        delay: delay / 1000,
+      }}
+      onViewportEnter={() => setShown(true)}
+    >
+      {children}
+    </motion.div>
   )
+
+  return content
 }

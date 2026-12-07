@@ -8,9 +8,11 @@ import {
   NavBody,
   Navbar,
   NavItems,
+  useNavEntrance,
 } from '@components/ui/resizable-navbar'
 import { useLenis } from '@providers/lenis'
 import { cn } from 'cn'
+import { motion } from 'motion/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -129,6 +131,7 @@ function useActiveLink(links: string[], enabled: boolean) {
 
 export function NavigationBar() {
   const { handleNavClick } = useLenis()
+  const entrance = useNavEntrance()
   const t = useTranslations('nav')
   const pathname = usePathname()
   const isSubPage = pathname !== '/'
@@ -188,13 +191,10 @@ export function NavigationBar() {
           onClose={() => setIsMobileMenuOpen(false)}
         >
           {navItems.map((item: NavItem, index: number) => (
-            <a
+            <motion.a
               className="ak-navlink-m"
               aria-current={activeLink === item.link ? 'true' : undefined}
-              data-aos="fade-down"
-              data-aos-delay={60 * index}
-              style={{ transitionDelay: `${60 * index}ms` }}
-              suppressHydrationWarning
+              {...entrance(index)}
               href={item.link}
               key={`mobile-link-${item.name}`}
               onClick={(event) => {
@@ -222,7 +222,7 @@ export function NavigationBar() {
               >
                 {item.name}
               </span>
-            </a>
+            </motion.a>
           ))}
         </MobileNavMenu>
       </MobileNav>

@@ -2,7 +2,7 @@ import { Clarity } from '@components/analytics/clarity'
 import { TooltipProvider } from '@components/ui/tooltip'
 import { SITE_URL } from '@lib/agents/site'
 import { bricolage, instrumentSans, jetBrainsMono } from '@lib/fonts'
-import { AosProvider } from '@providers/aos'
+import { ArrivalProvider } from '@providers/arrival'
 import { LenisProvider } from '@providers/lenis'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -134,14 +134,14 @@ export default function RootLayout({
                 disableTransitionOnChange
                 enableSystem
               >
-                <AosProvider>
+                <ArrivalProvider>
                   <TooltipProvider>
                     <ScrollProgress />
                     <NavigationBar />
 
                     {children}
                   </TooltipProvider>
-                </AosProvider>
+                </ArrivalProvider>
               </ThemeProvider>
             </LenisProvider>
           </I18nProvider>

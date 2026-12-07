@@ -1,5 +1,6 @@
 'use client'
 
+import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { useLenis } from '@providers/lenis'
 import { IconMenu2, IconX } from '@tabler/icons-react'
 import { cn } from 'cn'
@@ -7,6 +8,7 @@ import {
   AnimatePresence,
   motion,
   useMotionValueEvent,
+  useReducedMotion,
   useScroll,
 } from 'motion/react'
 
@@ -49,6 +51,21 @@ interface MobileNavMenuProps {
   className?: string
   isOpen: boolean
   onClose: () => void
+}
+
+export function useNavEntrance() {
+  const instant = useInstantArrival()
+  const reduce = useReducedMotion()
+
+  return (index: number) => ({
+    initial: instant ? false : { opacity: 0, y: reduce ? 0 : -14 },
+    animate: { opacity: 1, y: 0 },
+    transition: {
+      duration: reduce ? 0.2 : 0.9,
+      ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
+      delay: 0.06 * index,
+    },
+  })
 }
 
 export function Navbar({ children, className }: NavbarProps) {
@@ -114,6 +131,7 @@ export function NavItems({
   onItemClick,
 }: NavItemsProps) {
   const { handleNavClick } = useLenis()
+  const entrance = useNavEntrance()
 
   const [hovered, setHovered] = useState<number | null>(null)
 
@@ -126,13 +144,10 @@ export function NavItems({
       onMouseLeave={() => setHovered(null)}
     >
       {items.map((item, idx) => (
-        <a
+        <motion.a
           className="ak-navlink"
           aria-current={activeLink === item.link ? 'true' : undefined}
-          data-aos="fade-down"
-          data-aos-delay={60 * idx}
-          style={{ transitionDelay: `${60 * idx}ms` }}
-          suppressHydrationWarning
+          {...entrance(idx)}
           href={item.link}
           key={`link-${item.name}`}
           onClick={(event) => {
@@ -171,7 +186,7 @@ export function NavItems({
           >
             {item.name}
           </span>
-        </a>
+        </motion.a>
       ))}
     </motion.div>
   )

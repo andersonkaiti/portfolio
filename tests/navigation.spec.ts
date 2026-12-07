@@ -18,7 +18,7 @@ async function ready(page: Page) {
     .poll(
       () =>
         page.evaluate(
-          () => document.querySelectorAll('[data-aos].aos-animate').length > 0,
+          () => document.querySelectorAll('[data-shown]').length > 0,
         ),
       POLL,
     )
