@@ -23,8 +23,8 @@ export function Reveal({ delay = 0, className, children }: RevealProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1, margin: '0px 0px -50px 0px' }}
       transition={{
-        duration: reduce ? 0.2 : 0.9,
-        ease: [0.22, 1, 0.36, 1],
+        duration: reduce ? 0.2 : 0.8,
+        ease: [0.165, 0.84, 0.44, 1],
         delay: delay / 1000,
       }}
       onViewportEnter={() => setShown(true)}

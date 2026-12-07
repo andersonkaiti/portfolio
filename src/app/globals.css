@@ -264,7 +264,8 @@
   }
 }
 
-[data-instant] .ak-fade-word {
+[data-instant] .ak-fade-word,
+[data-instant] .ak-release-card {
   animation-duration: 0s;
   animation-delay: 0s;
 }
@@ -768,17 +769,35 @@ body {
     radial-gradient(ellipse 10% 22% at 94% 64%, #000 10%, transparent 70%);
 }
 
+.ak-mask {
+  display: inline-block;
+  overflow: clip;
+  margin: 0 -0.05em -0.14em;
+  padding: 0 0.05em 0.14em;
+  vertical-align: bottom;
+}
+
 .ak-fade-word {
   display: inline-block;
-  animation: ak-word-in 0.85s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(0.1s + var(--i, 0) * 55ms) backwards;
+  animation: ak-word-in 0.95s cubic-bezier(0.165, 0.84, 0.44, 1)
+    calc(0.15s + var(--i, 0) * 70ms) backwards;
 }
 
 @keyframes ak-word-in {
   from {
+    transform: translateY(115%);
+  }
+}
+
+.ak-release-card {
+  transform-origin: 50% 0;
+  animation: ak-tilt-in 1.3s cubic-bezier(0.165, 0.84, 0.44, 1) 0.55s backwards;
+}
+
+@keyframes ak-tilt-in {
+  from {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateY(14px);
+    transform: perspective(1400px) translateY(48px) rotateX(7deg) scale(0.96);
   }
 }
 
