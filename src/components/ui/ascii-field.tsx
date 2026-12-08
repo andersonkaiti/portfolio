@@ -90,6 +90,7 @@ export function AsciiField({ className }: { className?: string }) {
 
         const next = URL.createObjectURL(blob)
         target.style.backgroundImage = `url(${next})`
+        target.setAttribute('data-ready', '')
         if (url) {
           URL.revokeObjectURL(url)
         }

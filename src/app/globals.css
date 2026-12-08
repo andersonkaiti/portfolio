@@ -1345,6 +1345,27 @@ h3 {
   -webkit-mask-composite: source-in;
 }
 
+.ak-ascii-field[data-ready] {
+  animation: ak-ascii-in 1.8s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s backwards;
+}
+
+@keyframes ak-ascii-in {
+  from {
+    opacity: 0;
+  }
+}
+
+[data-instant] .ak-ascii-field[data-ready] {
+  animation-duration: 0s;
+  animation-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-ascii-field[data-ready] {
+    animation: none;
+  }
+}
+
 .ak-hit {
   @apply cursor-pointer rounded-xl outline-primary focus-visible:outline-2;
 }
