@@ -1,8 +1,9 @@
 'use client'
 
 import { env } from '@config/env'
-import ClarityClient from '@microsoft/clarity'
 import { useEffect } from 'react'
+
+const DELAY = 3000
 
 export function Clarity() {
   useEffect(() => {
@@ -12,7 +13,26 @@ export function Clarity() {
       return
     }
 
-    ClarityClient.init(projectId)
+    let idle = 0
+    const load = () => {
+      import('@microsoft/clarity').then(({ default: clarity }) => {
+        clarity.init(projectId)
+      })
+    }
+    const timer = window.setTimeout(() => {
+      if ('requestIdleCallback' in window) {
+        idle = window.requestIdleCallback(load, { timeout: 2000 })
+      } else {
+        load()
+      }
+    }, DELAY)
+
+    return () => {
+      window.clearTimeout(timer)
+      if (idle) {
+        window.cancelIdleCallback(idle)
+      }
+    }
   }, [])
 
   return null
