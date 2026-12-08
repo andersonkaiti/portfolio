@@ -266,9 +266,22 @@
 
 [data-instant] .ak-fade-word,
 [data-instant] .ak-release-card,
+[data-instant] .ak-rise,
 [data-instant] .ak-nav-in {
   animation-duration: 0s;
   animation-delay: 0s;
+}
+
+.ak-rise {
+  animation: ak-rise 0.8s cubic-bezier(0.165, 0.84, 0.44, 1)
+    calc(var(--d, 0) * 1ms) backwards;
+}
+
+@keyframes ak-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 .ak-nav-in {
@@ -284,6 +297,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ak-rise,
   .ak-nav-in {
     animation: none;
   }

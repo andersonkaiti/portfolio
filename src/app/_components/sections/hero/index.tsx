@@ -1,12 +1,31 @@
 import { AsciiField } from '@components/ui/ascii-field'
-import { Reveal } from '@components/ui/reveal'
 import { countWords, WordReveal } from '@components/ui/word-reveal'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
+import type { CSSProperties } from 'react'
 import { ReleaseFigure } from './release-figure'
+
+function Rise({
+  delay,
+  className,
+  children,
+}: {
+  delay: number
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div
+      className={cn('ak-rise', className)}
+      style={{ '--d': delay } as CSSProperties}
+    >
+      {children}
+    </div>
+  )
+}
 
 export async function HeroSection() {
   const t = await getTranslations('hero')
@@ -21,7 +40,7 @@ export async function HeroSection() {
     >
       <AsciiField className="ak-ascii-field absolute inset-0 -z-10 size-full opacity-40 md:opacity-90" />
       <div className="flex min-w-0 max-w-3xl flex-col items-center">
-        <Reveal delay={100}>
+        <Rise delay={100}>
           <div
             className={cn(
               'inline-flex items-center gap-2.5 py-2 text-base text-body',
@@ -31,7 +50,7 @@ export async function HeroSection() {
             <span className="ak-pulse-dot block size-2 rounded-full bg-primary text-primary" />
             {t('available')}
           </div>
-        </Reveal>
+        </Rise>
 
         <h1 className="mt-6 text-balance lg:mt-10 font-bold leading-[0.96] tracking-[-0.04em] text-[clamp(30px,min(4vw,6vh),48px)]">
           <WordReveal text={t('headlinePre')} />{' '}
@@ -49,13 +68,13 @@ export async function HeroSection() {
           </span>
         </h1>
 
-        <Reveal delay={300}>
+        <Rise delay={300}>
           <p className="mx-auto mt-6 max-w-[34em] lg:mt-12 text-[clamp(15px,1.2vw,17px)] leading-[1.45] text-body">
             {t('subtitle')}
           </p>
-        </Reveal>
+        </Rise>
 
-        <Reveal
+        <Rise
           delay={400}
           className="mt-8 flex flex-wrap justify-center gap-3 lg:mt-10"
         >
@@ -79,9 +98,9 @@ export async function HeroSection() {
             {t('linkedin')}
             <ArrowUpRight aria-hidden="true" className="size-4" />
           </Link>
-        </Reveal>
+        </Rise>
 
-        <Reveal delay={500}>
+        <Rise delay={500}>
           <p
             className={cn(
               'mt-6 text-[13px] text-muted-foreground',
@@ -90,7 +109,7 @@ export async function HeroSection() {
           >
             {t('note')}
           </p>
-        </Reveal>
+        </Rise>
       </div>
 
       <div className="w-full min-w-0 max-w-4xl text-left">
