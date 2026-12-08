@@ -18,7 +18,7 @@ async function ready(page: Page) {
     .poll(
       () =>
         page.evaluate(
-          () => document.querySelectorAll('[data-shown]').length > 0,
+          () => document.querySelector('[data-nav-sentinel]') !== null,
         ),
       POLL,
     )

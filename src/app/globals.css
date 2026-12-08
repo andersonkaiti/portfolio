@@ -265,9 +265,28 @@
 }
 
 [data-instant] .ak-fade-word,
-[data-instant] .ak-release-card {
+[data-instant] .ak-release-card,
+[data-instant] .ak-nav-in {
   animation-duration: 0s;
   animation-delay: 0s;
+}
+
+.ak-nav-in {
+  animation: ak-nav-in 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--i, 0) * 60ms) backwards;
+}
+
+@keyframes ak-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-nav-in {
+    animation: none;
+  }
 }
 
 ::view-transition-old(root),

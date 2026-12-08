@@ -26,7 +26,7 @@ export interface NavItem {
 }
 
 const FOLD =
-  'inline-grid grid-cols-[1fr] transition-[grid-template-columns,opacity,filter] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[visible=true]/nav:grid-cols-[0fr] group-data-[visible=true]/nav:opacity-0 group-data-[visible=true]/nav:blur-sm motion-reduce:transition-none'
+  'inline-grid grid-cols-[1fr] transition-[grid-template-columns,opacity] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[visible=true]/nav:grid-cols-[0fr] group-data-[visible=true]/nav:opacity-0 motion-reduce:transition-none'
 
 function Logo() {
   return (

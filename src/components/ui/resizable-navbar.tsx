@@ -4,13 +4,7 @@ import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { useLenis } from '@providers/lenis'
 import { IconMenu2, IconX } from '@tabler/icons-react'
 import { cn } from 'cn'
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-} from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 import React, { useEffect, useRef, useState } from 'react'
 
@@ -69,19 +63,31 @@ export function useNavEntrance() {
 }
 
 export function Navbar({ children, className }: NavbarProps) {
-  const { scrollY } = useScroll()
   const [visible, setVisible] = useState<boolean>(false)
 
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    if (latest > 100) {
-      setVisible(true)
-    } else {
-      setVisible(false)
+  useEffect(() => {
+    const sentinel = document.createElement('div')
+    sentinel.setAttribute('aria-hidden', 'true')
+    sentinel.setAttribute('data-nav-sentinel', '')
+    sentinel.style.cssText =
+      'position:absolute;top:100px;left:0;width:1px;height:1px;pointer-events:none'
+    document.body.append(sentinel)
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) {
+        setVisible(entry.boundingClientRect.top < 0)
+      }
+    })
+    observer.observe(sentinel)
+
+    return () => {
+      observer.disconnect()
+      sentinel.remove()
     }
-  })
+  }, [])
 
   return (
-    <motion.div
+    <div
       className={cn('ak-vt-nav sticky inset-x-0 top-5 z-40 w-full', className)}
     >
       {React.Children.map(children, (child) =>
@@ -92,12 +98,12 @@ export function Navbar({ children, className }: NavbarProps) {
             )
           : child,
       )}
-    </motion.div>
+    </div>
   )
 }
 
 const PILL =
-  'pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 bg-white/80 opacity-0 shadow-[0_0_24px_rgba(34,42,53,0.06),0_1px_1px_rgba(0,0,0,0.05),0_0_0_1px_rgba(34,42,53,0.04),0_0_4px_rgba(34,42,53,0.08),0_16px_68px_rgba(47,48,55,0.05),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-[10px] transition-opacity duration-300 group-data-[visible=true]/nav:opacity-100 motion-reduce:transition-none dark:bg-neutral-950/80'
+  'pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 bg-white opacity-0 shadow-[0_0_0_1px_rgba(34,42,53,0.06),0_10px_36px_rgba(47,48,55,0.08)] transition-opacity duration-300 group-data-[visible=true]/nav:opacity-100 motion-reduce:transition-none dark:bg-neutral-950'
 
 const EASE = 'ease-[cubic-bezier(0.165,0.84,0.44,1)]'
 
@@ -116,7 +122,7 @@ export function NavBody({ children, className, visible }: NavBodyProps) {
       />
       <div
         className={cn(
-          'relative mx-auto flex min-h-17 w-full max-w-7xl flex-row items-center justify-between p-4 transition-[width] duration-500 group-data-[visible=true]/nav:w-[90%] motion-reduce:transition-none',
+          'relative mx-auto flex min-h-17 w-full max-w-7xl contain-layout flex-row items-center justify-between p-4 transition-[width] duration-500 group-data-[visible=true]/nav:w-[90%] motion-reduce:transition-none',
           EASE,
           className,
         )}
@@ -134,7 +140,6 @@ export function NavItems({
   onItemClick,
 }: NavItemsProps) {
   const { handleNavClick } = useLenis()
-  const entrance = useNavEntrance()
 
   const [hovered, setHovered] = useState<number | null>(null)
 
@@ -147,10 +152,10 @@ export function NavItems({
       onMouseLeave={() => setHovered(null)}
     >
       {items.map((item, idx) => (
-        <motion.a
-          className="ak-navlink"
+        <a
+          className="ak-navlink ak-nav-in"
+          style={{ '--i': idx } as React.CSSProperties}
           aria-current={activeLink === item.link ? 'true' : undefined}
-          {...entrance(idx)}
           href={item.link}
           key={`link-${item.name}`}
           onClick={(event) => {
@@ -189,7 +194,7 @@ export function NavItems({
           >
             {item.name}
           </span>
-        </motion.a>
+        </a>
       ))}
     </motion.div>
   )
@@ -208,7 +213,7 @@ export function MobileNav({ children, className, visible }: MobileNavProps) {
       <span aria-hidden="true" className={cn(PILL, 'w-[92%] rounded-[28px]')} />
       <div
         className={cn(
-          'relative mx-auto flex min-h-13 w-full items-center justify-between px-0 py-1.5 transition-[width,padding] duration-500 group-data-[visible=true]/nav:w-[92%] group-data-[visible=true]/nav:pr-1.5 group-data-[visible=true]/nav:pl-4 motion-reduce:transition-none',
+          'relative mx-auto flex min-h-13 w-full contain-layout items-center justify-between px-0 py-1.5 transition-[width,padding] duration-500 group-data-[visible=true]/nav:w-[92%] group-data-[visible=true]/nav:pr-1.5 group-data-[visible=true]/nav:pl-4 motion-reduce:transition-none',
           EASE,
           className,
         )}
@@ -273,7 +278,7 @@ export function MobileNavMenu({
         <motion.div
           animate={{ opacity: 1, y: 0, scale: 1 }}
           className={cn(
-            'absolute inset-x-0 top-[calc(100%+8px)] z-50 flex w-full origin-top flex-col items-stretch gap-1 rounded-3xl border border-border/60 bg-background p-3 shadow-[0_0_24px_rgba(34,42,53,0.06),0_1px_1px_rgba(0,0,0,0.05),0_0_0_1px_rgba(34,42,53,0.04),0_0_4px_rgba(34,42,53,0.08),0_16px_68px_rgba(47,48,55,0.05),0_1px_0_rgba(255,255,255,0.1)_inset] backdrop-blur-md',
+            'absolute inset-x-0 top-[calc(100%+8px)] z-50 flex w-full origin-top flex-col items-stretch gap-1 rounded-3xl border border-border/60 bg-background p-3 shadow-[0_0_0_1px_rgba(34,42,53,0.06),0_10px_36px_rgba(47,48,55,0.08)]',
             className,
           )}
           exit={{ opacity: 0, y: -6, scale: 0.98 }}
