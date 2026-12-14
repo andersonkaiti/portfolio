@@ -1,7 +1,7 @@
-import { env } from '@config/env'
 import dayjs from 'dayjs'
 import { cacheLife } from 'next/cache'
 import z from 'zod'
+import { fetchRepositories } from './fetch-repositories'
 
 const githubOwnerSchema = z.object({
   login: z.string(),
@@ -68,16 +68,7 @@ export async function getProjects() {
   'use cache'
   cacheLife('hours')
 
-  const response = await fetch(
-    'https://api.github.com/users/andersonkaiti/repos?per_page=100&page=1',
-    {
-      headers: {
-        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-      },
-    },
-  )
-
-  const allProjects: IGithubRepository[] = await response.json()
+  const allProjects = await fetchRepositories()
 
   return allProjects
     .filter(isVisibleProject)
