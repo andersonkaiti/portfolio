@@ -68,7 +68,7 @@ export function ProjectList({ projects }: ProjectListProps) {
           {t('count', { count: filteredProjects.length })}
         </span>
 
-        <div className="flex items-center gap-2 sm:max-w-md sm:flex-1">
+        <div className="relative z-20 flex items-center gap-2 sm:max-w-md sm:flex-1">
           <SearchInput value={q} onChange={setQ} />
 
           <TechFilter
