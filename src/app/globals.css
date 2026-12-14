@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@plugin "@tailwindcss/typography";
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -51,37 +49,6 @@
   --color-body: var(--body);
   --color-panel: var(--panel);
   --color-ph: var(--ph);
-
-  --animate-shine: shine 6s linear infinite;
-  --animate-shimmer: shimmer 2s linear infinite;
-  --animate-shimmer-slide: shimmer-slide 2s linear infinite;
-
-  @keyframes shine {
-    from {
-      background-position: 0 0;
-    }
-    to {
-      background-position: -400% 0;
-    }
-  }
-
-  @keyframes shimmer {
-    0% {
-      background-position: -200% 0;
-    }
-    100% {
-      background-position: 200% 0;
-    }
-  }
-
-  @keyframes shimmer-slide {
-    0% {
-      transform: translateX(-200%);
-    }
-    100% {
-      transform: translateX(200%);
-    }
-  }
 }
 
 :root {
@@ -353,149 +320,6 @@ body {
 }
 
 /* ── Design motion ────────────────────────────────────────────── */
-.ak-iso-face {
-  fill: var(--iso-bg, var(--background));
-  stroke: var(--dash);
-  stroke-width: 0.8;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.ak-on-signal .ak-iso-face {
-  fill: var(--signal);
-  stroke: rgb(16 20 18 / 0.6);
-}
-
-.ak-iso-dash {
-  stroke: var(--dash);
-  stroke-width: 1;
-  stroke-dasharray: 3 6;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.ak-iso-drop {
-  animation: iso-drop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.ak-sheen,
-.ak-lit {
-  fill: var(--signal);
-  stroke: none;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.ak-lit-line {
-  fill: none;
-  stroke: var(--primary);
-  stroke-linecap: round;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.ak-sheen {
-  animation: ak-sheen 5.4s ease-in-out calc(var(--sd, 0) * 1s) infinite;
-}
-
-[data-played] .ak-lit {
-  animation: ak-sheen 3.6s ease-in-out calc(var(--sd, 0) * 1s) infinite;
-}
-
-[data-played] .ak-lit-rim {
-  animation: ak-rim 3.2s ease-in-out calc(0.2s + var(--sd, 0) * 1s) infinite;
-}
-
-[data-played] .ak-lit-run {
-  animation: ak-run 3.2s linear 0.6s infinite;
-}
-
-[data-played] .ak-lit-glow {
-  animation: ak-glow 3s ease-in-out 0.8s infinite;
-}
-
-.ak-beacon {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ak-beacon 3s ease-out calc(var(--sd, 0) * 1s) infinite;
-}
-
-@keyframes ak-sheen {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  18% {
-    opacity: 0.55;
-  }
-  40% {
-    opacity: 0;
-  }
-}
-
-@keyframes ak-rim {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  14% {
-    opacity: 1;
-  }
-  34% {
-    opacity: 0;
-  }
-}
-
-@keyframes ak-run {
-  from {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  to {
-    stroke-dashoffset: -1;
-    opacity: 1;
-  }
-}
-
-@keyframes ak-glow {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.28;
-  }
-}
-
-@keyframes ak-beacon {
-  0% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(3.2);
-  }
-}
-
-.ak-iso-fade {
-  animation: iso-fade 0.6s ease-out both;
-}
-
-@keyframes iso-drop {
-  from {
-    opacity: 0;
-    transform: translateY(-28px);
-  }
-}
-
-@keyframes iso-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 .ak-pulse-dot {
   position: relative;
 }
@@ -555,13 +379,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-played] .ak-lit,
-  [data-played] .ak-lit-rim,
-  [data-played] .ak-lit-run,
-  [data-played] .ak-lit-glow {
-    animation: none;
-  }
-
   [data-shown] .ak-tick,
   [data-shown] .ak-tick path {
     animation: none;
@@ -667,39 +484,6 @@ body {
   }
 }
 
-.ak-hero-check {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ak-check-cycle 5.4s ease-in-out calc(var(--d, 0) * 1s) infinite
-    both;
-}
-
-@keyframes ak-check-cycle {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  12% {
-    opacity: 1;
-  }
-  18%,
-  30% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-    transform: scale(1);
-  }
-  40%,
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-    transform: scale(1);
-  }
-}
-
 .ak-live-row {
   position: relative;
 }
@@ -740,20 +524,6 @@ body {
 }
 
 .dark .ak-ring {
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.07),
-    0 1px 2px rgb(0 0 0 / 0.45);
-}
-
-.ak-card {
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow:
-    0 0 0 1px rgb(22 23 28 / 0.05),
-    0 1px 2px rgb(19 20 25 / 0.04);
-}
-
-.dark .ak-card {
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.07),
     0 1px 2px rgb(0 0 0 / 0.45);
@@ -952,56 +722,17 @@ body {
   transform: scale(0.97);
 }
 
-details[open] > summary .ak-plus {
-  transform: rotate(45deg);
-}
-
-.ak-flow-dash {
-  stroke-dasharray: 3 5;
-  animation: ak-flow 1.4s linear infinite;
-}
-
-.ak-hub-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ak-hub 2.4s ease-in-out infinite;
-}
-
-@keyframes ak-flow {
-  to {
-    stroke-dashoffset: -16;
-  }
-}
-
-@keyframes ak-hub {
-  0%,
-  100% {
-    opacity: 0.75;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.15;
-    transform: scale(1.7);
-  }
-}
-
-.ak-cell,
 .ak-flame-body,
 .ak-flame-core,
-.ak-ember,
-.ak-flow-dash,
-.ak-hub-ring {
+.ak-ember {
   animation-play-state: paused;
 }
 
 [data-live]
   :is(
-    .ak-cell,
     .ak-flame-body,
     .ak-flame-core,
-    .ak-ember,
-    .ak-flow-dash,
-    .ak-hub-ring
+    .ak-ember
   ) {
   animation-play-state: running;
 }
@@ -1009,12 +740,9 @@ details[open] > summary .ak-plus {
 [data-title-morphing]
   [data-live]
   :is(
-    .ak-cell,
     .ak-flame-body,
     .ak-flame-core,
-    .ak-ember,
-    .ak-flow-dash,
-    .ak-hub-ring
+    .ak-ember
   ) {
   animation-play-state: paused;
 }
@@ -1090,27 +818,11 @@ details[open] > summary .ak-plus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ak-cell,
   .ak-flame-body,
   .ak-flame-core,
   .ak-ember,
-  .ak-pulse-dot::after,
-  .ak-flow-dash,
-  .ak-hub-ring {
+  .ak-pulse-dot::after {
     animation: none;
-  }
-
-  .ak-iso-drop,
-  .ak-iso-fade,
-  .ak-sheen,
-  .ak-beacon {
-    animation: none;
-  }
-
-  .ak-hero-check {
-    animation: none;
-    stroke-dashoffset: 0;
-    opacity: 1;
   }
 
   .ak-live-row::after {

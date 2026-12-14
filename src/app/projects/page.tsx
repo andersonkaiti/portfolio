@@ -37,10 +37,10 @@ export default async function ProjectsPage() {
   return (
     <PageTransition>
       <NuqsAdapter>
-        <main className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-[72px] pb-28">
+        <main className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-18 pb-28">
           <RiffleDeco
             interactive
-            className="absolute top-6 right-6 z-10 hidden w-[300px] lg:block"
+            className="absolute top-6 right-6 z-10 hidden w-75 lg:block"
           />
 
           <ProjectList projects={projects} />

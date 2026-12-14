@@ -38,8 +38,6 @@ const githubRepoSchema = z.object({
   default_branch: z.string(),
 })
 
-export const githubReposResponseSchema = z.array(githubRepoSchema)
-
 export interface IGithubRepository extends z.infer<typeof githubRepoSchema> {}
 
 function normalizeHomepage(url: string | null): string | null {

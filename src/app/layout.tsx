@@ -1,5 +1,4 @@
 import { Clarity } from '@components/analytics/clarity'
-import { TooltipProvider } from '@components/ui/tooltip'
 import { SITE_URL } from '@lib/agents/site'
 import { bricolage, instrumentSans, jetBrainsMono } from '@lib/fonts'
 import { ArrivalProvider } from '@providers/arrival'
@@ -135,12 +134,10 @@ export default function RootLayout({
                 enableSystem
               >
                 <ArrivalProvider>
-                  <TooltipProvider>
-                    <ScrollProgress />
-                    <NavigationBar />
+                  <ScrollProgress />
+                  <NavigationBar />
 
-                    {children}
-                  </TooltipProvider>
+                  {children}
                 </ArrivalProvider>
               </ThemeProvider>
             </LenisProvider>

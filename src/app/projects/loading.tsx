@@ -8,7 +8,7 @@ export default function LoadingSkeleton() {
     <PageTransition>
       <div
         aria-busy="true"
-        className="mx-auto w-full max-w-6xl px-6 md:px-10 pt-[72px] pb-28"
+        className="mx-auto w-full max-w-6xl px-6 md:px-10 pt-18 pb-28"
       >
         <div className="flex w-full flex-col gap-8">
           <Skeleton className="h-6 w-16 rounded-md bg-skeleton" />
@@ -16,7 +16,7 @@ export default function LoadingSkeleton() {
 
           <div className="flex w-full items-center gap-2">
             <Skeleton className="h-9 w-full rounded-md bg-skeleton" />
-            <Skeleton className="h-9 w-[130px] shrink-0 rounded-md bg-skeleton" />
+            <Skeleton className="h-9 w-32.5 shrink-0 rounded-md bg-skeleton" />
           </div>
 
           <div className="mt-10">

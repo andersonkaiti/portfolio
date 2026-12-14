@@ -86,17 +86,3 @@ export function SectionTitle({
     </h2>
   )
 }
-
-export function SectionSubtitle({
-  children,
-  ...rest
-}: { children: React.ReactNode } & HTMLAttributes<HTMLParagraphElement>) {
-  return (
-    <p
-      className="max-w-[36em] text-balance text-base leading-7 text-body"
-      {...rest}
-    >
-      {children}
-    </p>
-  )
-}

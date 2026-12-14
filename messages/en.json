@@ -4,15 +4,12 @@
     "contributions": "{count, plural, =0 {No contributions} one {# contribution} other {# contributions}}"
   },
   "nav": {
-    "introduction": "Introduction",
-    "about": "About",
     "method": "My method",
     "proof": "Proof",
     "work": "Work with me",
     "solutions": "What I build",
     "experiences": "Experience",
     "projects": "Projects",
-    "technologies": "Technologies",
     "contact": "Contact",
     "faq": "FAQ",
     "cta": "Let's talk"
@@ -26,21 +23,9 @@
     "cta": "Let's talk",
     "linkedin": "LinkedIn",
     "artLabel": "Terminal running a release: lint, type check, Vitest tests and the build pass, then the site deploys to production",
-    "social": {
-      "github": "Visit Anderson Kaiti's GitHub profile",
-      "linkedin": "Connect with Anderson Kaiti on LinkedIn",
-      "whatsapp": "Start a WhatsApp chat with Anderson Kaiti",
-      "resume": "Download Anderson Kaiti's résumé"
-    },
     "note": "Open to remote or hybrid · Brazil & international · Replies within [24h]"
   },
-  "about": {
-    "label": "About",
-    "statement": "Most portfolios show screens. Few show what happens when requirements change.",
-    "body": "I build the parts that break first: authentication, access control, data models and tests."
-  },
   "solutions": {
-    "label": "What I build",
     "title": "What I build",
     "s1": {
       "title": "High-Performance Full-Stack Interfaces",
@@ -90,11 +75,6 @@
       "employmentPeriod": "Nov 2024 – Nov 2025",
       "description": "- Kept internal web systems (**PHP**/**JavaScript** on **PostgreSQL**) maintained, and the network and devices stable and secure."
     }
-  },
-  "technologies": {
-    "label": "Stack",
-    "title": "Technical <accent>skills</accent>",
-    "subtitle": "The tools I use day to day, by layer."
   },
   "projects": {
     "label": "Projects",
@@ -189,7 +169,6 @@
     "projects": "See projects"
   },
   "proof": {
-    "label": "Proof",
     "title": "Proof",
     "consistency": "Consistency",
     "contributionsLabel": "contributions in the last year",
@@ -217,7 +196,6 @@
     "title": "Work with me",
     "openTo": "Open to",
     "openToValue": "Full-stack roles (Node.js + React)",
-    "format": "Format",
     "formatValue": "Remote, hybrid or on-site",
     "languages": "Languages",
     "languagesValue": "Portuguese (native), English (C1, advancing to C2)",

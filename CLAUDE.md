@@ -37,7 +37,6 @@ Validated via `@t3-oss/env-nextjs` in `src/config/env.ts`. `GITHUB_TOKEN` is a *
 | `@lib/*` | `src/lib/*` |
 | `@providers/*` | `src/providers/*` |
 | `@utils/*` | `src/utils/*` |
-| `@assets/*` | `src/assets/*` |
 | `@/*` | `src/*` |
 
 ### Key Directories
@@ -52,7 +51,7 @@ Validated via `@t3-oss/env-nextjs` in `src/config/env.ts`. `GITHUB_TOKEN` is a *
 
 ### Provider Stack (layout.tsx)
 
-`LenisProvider` (native scroll context, inside `<body>`) → `ThemeProvider` (next-themes) → `ArrivalProvider` (instant arrival) → `TooltipProvider` (Radix)
+`LenisProvider` (native scroll context, inside `<body>`) → `ThemeProvider` (next-themes) → `ArrivalProvider` (instant arrival)
 
 ### Data Fetching Pattern
 
