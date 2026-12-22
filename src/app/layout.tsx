@@ -127,12 +127,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <I18nProvider>
             <LenisProvider>
-              <ThemeProvider
-                attribute="class"
-                defaultTheme="dark"
-                disableTransitionOnChange
-                enableSystem
-              >
+              <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
                 <ArrivalProvider>
                   <ScrollProgress />
                   <NavigationBar />

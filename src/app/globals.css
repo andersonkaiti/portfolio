@@ -950,6 +950,12 @@ body {
   view-transition-name: none;
 }
 
+:root[data-theme-switching] *,
+:root[data-theme-switching] *::before,
+:root[data-theme-switching] *::after {
+  transition: none !important;
+}
+
 [data-title-morphing] [data-title-morph] {
   view-transition-class: title-morph;
 }
