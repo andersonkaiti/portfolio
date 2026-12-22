@@ -46,6 +46,7 @@ const nextConfig: NextConfig = {
   experimental: {
     turbopackFileSystemCacheForDev: true,
     turbopackFileSystemCacheForBuild: false,
+    inlineCss: true,
   },
   images: {
     formats: ['image/avif', 'image/webp'],
