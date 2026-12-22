@@ -16,6 +16,19 @@ const STAGGER = 0.07
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)'
 const DIGIT_COUNT = 10
 
+const formatters = new Map<string, Intl.NumberFormat>()
+
+function formatNumber(locale: string, value: number) {
+  let formatter = formatters.get(locale)
+
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale)
+    formatters.set(locale, formatter)
+  }
+
+  return formatter.format(value)
+}
+
 function parseValue(value: string | number, extraSuffix: string) {
   if (typeof value === 'number') {
     return { target: value, suffix: extraSuffix }
@@ -81,7 +94,7 @@ export function CountUp({ value, suffix: extraSuffix = '' }: CountUpProps) {
     return <span ref={ref}>{value}</span>
   }
 
-  const formatted = new Intl.NumberFormat(locale).format(parsed.target)
+  const formatted = formatNumber(locale, parsed.target)
   const final = `${formatted}${parsed.suffix}`
   const active = inView || Boolean(reduce)
   const chars = Array.from(final)
