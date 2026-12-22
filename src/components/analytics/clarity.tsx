@@ -3,7 +3,7 @@
 import { env } from '@config/env'
 import { useEffect } from 'react'
 
-const DELAY = 3000
+const EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const
 
 export function Clarity() {
   useEffect(() => {
@@ -13,26 +13,26 @@ export function Clarity() {
       return
     }
 
-    let idle = 0
-    const load = () => {
+    const id = projectId
+
+    const unsubscribe = () => {
+      for (const event of EVENTS) {
+        window.removeEventListener(event, load)
+      }
+    }
+
+    function load() {
+      unsubscribe()
       import('@microsoft/clarity').then(({ default: clarity }) => {
-        clarity.init(projectId)
+        clarity.init(id)
       })
     }
-    const timer = window.setTimeout(() => {
-      if ('requestIdleCallback' in window) {
-        idle = window.requestIdleCallback(load, { timeout: 2000 })
-      } else {
-        load()
-      }
-    }, DELAY)
 
-    return () => {
-      window.clearTimeout(timer)
-      if (idle) {
-        window.cancelIdleCallback(idle)
-      }
+    for (const event of EVENTS) {
+      window.addEventListener(event, load, { once: true, passive: true })
     }
+
+    return unsubscribe
   }, [])
 
   return null
