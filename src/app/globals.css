@@ -910,6 +910,41 @@ body {
   view-transition-name: scroll-progress;
 }
 
+.ak-scroll-progress {
+  transform: scaleX(0);
+}
+
+@keyframes ak-scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ak-expand {
+  from {
+    clip-path: inset(4% 5% 0% 5% round 48px);
+  }
+
+  to {
+    clip-path: inset(0% 0% 0% 0% round 0px);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .ak-scroll-progress {
+    animation: ak-scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ak-expand {
+      animation: ak-expand linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+  }
+}
+
 :root[data-theme-switching] .ak-vt-nav,
 :root[data-theme-switching] .ak-vt-progress {
   view-transition-name: none;

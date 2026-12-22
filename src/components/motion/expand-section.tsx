@@ -1,13 +1,5 @@
-'use client'
-
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react'
-import { type ReactNode, useRef } from 'react'
+import { cn } from 'cn'
+import type { ReactNode } from 'react'
 
 interface ExpandSectionProps {
   id?: string
@@ -15,35 +7,10 @@ interface ExpandSectionProps {
   children: ReactNode
 }
 
-function inset(progress: number) {
-  const rest = Math.max(0, 1 - progress)
-  const value = (amount: number) => (amount * rest).toFixed(2)
-
-  return `inset(${value(4)}% ${value(5)}% 0% ${value(5)}% round ${value(48)}px)`
-}
-
 export function ExpandSection({ id, className, children }: ExpandSectionProps) {
-  const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end end'],
-  })
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 40,
-    restDelta: 0.0005,
-  })
-  const clipPath = useTransform(progress, inset)
-
   return (
-    <motion.section
-      ref={ref}
-      id={id}
-      className={className}
-      style={reduce ? undefined : { clipPath }}
-    >
+    <section id={id} className={cn('ak-expand', className)}>
       {children}
-    </motion.section>
+    </section>
   )
 }

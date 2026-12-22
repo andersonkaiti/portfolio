@@ -194,8 +194,9 @@ test.describe('Contact block', () => {
   test('expands to full width as it scrolls into view', async ({ page }) => {
     const inset = () =>
       page.evaluate(() => {
-        const clip = (document.querySelector('#contact') as HTMLElement).style
-          .clipPath
+        const clip = getComputedStyle(
+          document.querySelector('#contact') as HTMLElement,
+        ).clipPath
         return Math.max(0, ...(clip.match(/[\d.]+/g) ?? []).map(Number))
       })
     const jumpTo = (offset: number) =>
