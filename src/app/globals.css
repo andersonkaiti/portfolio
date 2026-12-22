@@ -956,6 +956,11 @@ body {
   transition: none !important;
 }
 
+main > .ak-dots-host:has(> #hero) ~ :is(section, .ak-dots-host) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
+
 [data-title-morphing] [data-title-morph] {
   view-transition-class: title-morph;
 }
