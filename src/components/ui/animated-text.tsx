@@ -31,11 +31,8 @@ export function AnimatedText({
   }
 
   return (
-    <Tag
-      ref={ref as React.RefObject<never>}
-      aria-label={children}
-      className={className}
-    >
+    <Tag ref={ref as React.RefObject<never>} className={className}>
+      <span className="sr-only">{children}</span>
       {words.map((word, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: words may repeat
         <Fragment key={`${word}-${index}`}>

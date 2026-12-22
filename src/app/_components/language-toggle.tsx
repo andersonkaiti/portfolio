@@ -39,7 +39,9 @@ export function LanguageToggle() {
           variant="ghost"
           size="icon"
           className="relative"
-          aria-label={locale === 'en' ? 'Select language' : 'Selecionar idioma'}
+          aria-label={
+            locale === 'en' ? 'EN, select language' : 'PT, selecionar idioma'
+          }
           disabled={isPending}
         >
           <AnimatePresence mode="popLayout" initial={false}>

@@ -2,6 +2,7 @@
 
 import { cn } from 'cn'
 import { motion, useMotionValue, useTransform } from 'motion/react'
+import { useLocale } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -14,6 +15,7 @@ export function AnimatedThemeToggler({
   className,
 }: IAnimatedThemeTogglerProps) {
   const { resolvedTheme, setTheme } = useTheme()
+  const locale = useLocale()
   const [mounted, setMounted] = useState(false)
   const buttonRef = useRef<HTMLButtonElement | null>(null)
 
@@ -76,6 +78,7 @@ export function AnimatedThemeToggler({
 
   return (
     <button
+      aria-label={locale === 'pt-BR' ? 'Alternar tema' : 'Toggle theme'}
       className={cn(className)}
       onClick={changeTheme}
       ref={buttonRef}
