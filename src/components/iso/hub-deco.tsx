@@ -8,7 +8,7 @@ interface HubDecoProps {
 export function HubDeco({ className }: HubDecoProps) {
   return (
     <div aria-hidden="true" className={className}>
-      <Hub aria-hidden="true" tabIndex={-1} play style={FIGURE_THEME} />
+      <Hub aria-hidden="true" tabIndex={-1} style={FIGURE_THEME} />
     </div>
   )
 }
