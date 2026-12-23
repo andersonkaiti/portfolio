@@ -32,8 +32,8 @@
       "desc": "React/Next.js front ends over typed Node.js APIs, validated end to end with Zod."
     },
     "s2": {
-      "title": "Smart TV & Digital Signage",
-      "desc": "React Native TVOS apps with real-time WebSockets for signage and medical testing."
+      "title": "Real-Time Apps",
+      "desc": "WebSocket chat with a React front end and a serverless AWS back end."
     },
     "s3": {
       "title": "Gamification & Engagement",
@@ -50,6 +50,45 @@
     "s6": {
       "title": "Authentication & Security",
       "desc": "OAuth social login (Apple, Google, Facebook), RBAC and validation on public-sector systems."
+    },
+    "figures": {
+      "validation": {
+        "email": "Email",
+        "error": "Enter a valid email",
+        "submit": "Create order"
+      },
+      "auth": {
+        "signIn": "Sign in with",
+        "role": "Role",
+        "admin": "Admin",
+        "editor": "Editor",
+        "viewer": "Viewer"
+      },
+      "realtime": {
+        "connected": "Connected",
+        "m1": "Is the deploy done?",
+        "m2": "Done, all green.",
+        "m3": "Testing it now."
+      },
+      "ranking": {
+        "you": "You",
+        "climbed": "Up one place",
+        "cheer": "Ana liked your workout"
+      },
+      "pix": {
+        "paid": "Paid",
+        "amount": "R$ 149.90"
+      },
+      "delivery": {
+        "order": "Order 1042",
+        "customer": "Customer app",
+        "panel": "Control panel",
+        "courier": "Delivery app",
+        "placed": "Order placed",
+        "assigned": "Courier assigned",
+        "onTheWay": "On the way",
+        "delivered": "Delivered"
+      }
     }
   },
   "experiences": {

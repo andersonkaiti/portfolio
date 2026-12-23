@@ -32,8 +32,8 @@
       "desc": "Front-ends em React/Next.js sobre APIs Node.js tipadas, validadas de ponta a ponta com Zod."
     },
     "s2": {
-      "title": "Smart TV e sinalização digital",
-      "desc": "Apps React Native TVOS com WebSockets em tempo real para sinalização e exames médicos."
+      "title": "Apps em tempo real",
+      "desc": "Chat por WebSocket com front-end em React e back-end serverless na AWS."
     },
     "s3": {
       "title": "Gamificação e engajamento",
@@ -50,6 +50,45 @@
     "s6": {
       "title": "Autenticação e segurança",
       "desc": "Login social OAuth (Apple, Google, Facebook), RBAC e validação em sistemas do setor público."
+    },
+    "figures": {
+      "validation": {
+        "email": "E-mail",
+        "error": "Informe um e-mail válido",
+        "submit": "Criar pedido"
+      },
+      "auth": {
+        "signIn": "Entrar com",
+        "role": "Papel",
+        "admin": "Administrador",
+        "editor": "Editor",
+        "viewer": "Leitor"
+      },
+      "realtime": {
+        "connected": "Conectado",
+        "m1": "O deploy terminou?",
+        "m2": "Terminou, tudo verde.",
+        "m3": "Vou testar agora."
+      },
+      "ranking": {
+        "you": "Você",
+        "climbed": "Subiu uma posição",
+        "cheer": "Ana curtiu seu treino"
+      },
+      "pix": {
+        "paid": "Pago",
+        "amount": "R$ 149,90"
+      },
+      "delivery": {
+        "order": "Pedido 1042",
+        "customer": "App do cliente",
+        "panel": "Painel de controle",
+        "courier": "App do entregador",
+        "placed": "Pedido feito",
+        "assigned": "Entregador definido",
+        "onTheWay": "A caminho",
+        "delivered": "Entregue"
+      }
     }
   },
   "experiences": {
