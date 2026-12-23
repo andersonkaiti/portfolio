@@ -35,7 +35,7 @@ export function TechFilter({
         <button
           type="button"
           className={cn(
-            'inline-flex h-9 shrink-0 items-center gap-2 rounded-md border bg-background px-3 text-sm transition-colors hover:bg-accent',
+            'inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-md border bg-background px-3 text-sm transition-colors hover:bg-accent',
             selected.length > 0 && 'border-primary',
           )}
         >
