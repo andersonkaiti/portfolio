@@ -158,6 +158,8 @@ export const topicToLogo: Record<string, TechLogo> = {
   eloquent: '/assets/laravel.svg',
   blade: '/assets/laravel.svg',
   php: '/assets/php.svg',
+  inertia: '/assets/inertia.svg',
+  inertiajs: '/assets/inertia.svg',
   csharp: '/assets/csharp.svg',
   'c#': '/assets/csharp.svg',
   rabbitmq: '/assets/rabbitmq.svg',

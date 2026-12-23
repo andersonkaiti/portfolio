@@ -2,8 +2,10 @@ import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import type React from 'react'
 import ReactMarkdown from 'react-markdown'
+import { TopicLogoImage } from '@/app/_components/sections/projects/topic-logo-image'
 import { getTopicLogo } from '@/app/_components/sections/projects/topic-to-logo'
-import { ExperienceTechs } from './experience-techs'
+import { ExperienceTechs, TONE } from './experience-techs'
+import { Reveal } from './reveal'
 
 export type ExperiencePositionItemType = {
   id: string
@@ -60,22 +62,24 @@ export function WorkExperience({
     >
       <div className="bg-background">
         <div className="flex flex-col gap-6 p-8 md:p-10 lg:sticky lg:top-28">
-          <p
-            aria-hidden="true"
-            className="text-balance text-[clamp(24px,2.8vw,34px)] leading-[1.05] font-bold tracking-[-0.03em]"
-          >
-            {heading}
-          </p>
-          <p className="max-w-[26em] text-base leading-7 text-body">
-            {subtitle}
-          </p>
+          <Reveal className="flex flex-col gap-6">
+            <p
+              aria-hidden="true"
+              className="text-balance text-[clamp(24px,2.8vw,34px)] leading-[1.05] font-bold tracking-[-0.03em]"
+            >
+              {heading}
+            </p>
+            <p className="max-w-[26em] text-base leading-7 text-body">
+              {subtitle}
+            </p>
+          </Reveal>
           <ExperienceTechs groups={groups} />
         </div>
       </div>
 
       <div className="grid gap-px bg-border">
         {rows.map(({ exp, pos }) => {
-          const chips = withLogo(pos.skills ?? [])
+          const stack = withLogo(pos.skills ?? [])
 
           return (
             <div
@@ -85,7 +89,7 @@ export function WorkExperience({
                 exp.isCurrentEmployer && 'ak-live-row',
               )}
             >
-              <div className="relative flex flex-col gap-4">
+              <Reveal className="relative flex flex-col gap-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                   <h3 className="text-[18px] leading-tight font-semibold tracking-[-0.015em]">
                     {pos.title}
@@ -109,21 +113,22 @@ export function WorkExperience({
                 <p className="text-muted-foreground">{exp.companyName}</p>
 
                 {pos.description && (
-                  <div className="text-body [&_li]:leading-relaxed [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:m-0 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2.5 [&_ul]:pl-5">
+                  <div className="ak-prose">
                     <ReactMarkdown>{pos.description}</ReactMarkdown>
                   </div>
                 )}
 
-                {chips.length > 0 && (
-                  <ul className="flex flex-wrap gap-2">
-                    {chips.map(({ skill }) => (
-                      <li key={skill} className="ak-chip">
+                {stack.length > 0 && (
+                  <ul className="ak-stack">
+                    {stack.map(({ skill, logo }) => (
+                      <li key={skill} style={TONE[skill]}>
+                        <TopicLogoImage logo={logo} topic="" size={18} />
                         {skill}
                       </li>
                     ))}
                   </ul>
                 )}
-              </div>
+              </Reveal>
             </div>
           )
         })}

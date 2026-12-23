@@ -1,4 +1,3 @@
-import { Reveal } from '@components/ui/reveal'
 import {
   SectionHeader,
   SectionLabel,
@@ -26,13 +25,11 @@ export async function ExperiencesSection() {
       </div>
 
       <div className="border-y border-border/70">
-        <Reveal>
-          <WorkExperience
-            experiences={experiences}
-            heading={title}
-            subtitle={t('subtitle')}
-          />
-        </Reveal>
+        <WorkExperience
+          experiences={experiences}
+          heading={title}
+          subtitle={t('subtitle')}
+        />
       </div>
     </section>
   )
