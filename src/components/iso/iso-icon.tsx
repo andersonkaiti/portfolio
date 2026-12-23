@@ -6,10 +6,8 @@ import { mountCrates } from './crates-icon'
 import { FIGURE_THEME } from './figure-theme'
 import { mountLock } from './lock-icon'
 import { mountDomains, mountOrgs, mountStack, mountYears } from './solids-icon'
-import { mountTv } from './tv-icon'
 
 const MOUNTS = {
-  tv: mountTv,
   lock: mountLock,
   crates: mountCrates,
   orgs: mountOrgs,

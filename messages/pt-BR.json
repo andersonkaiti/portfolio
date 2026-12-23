@@ -106,7 +106,7 @@
       "title": "Desenvolvedor Full Stack",
       "employmentType": "Freelance",
       "employmentPeriod": "Fev 2026 – Abr 2026",
-      "description": "- Entreguei apps de sinalização digital e testes médicos para **Smart TV** em **React Native TVOS** com WebSockets em tempo real.\n- Entreguei dashboards B2B com checkout **Pix** e apps de logística em **Node.js/Prisma**."
+      "description": "- Entreguei dashboards B2B com checkout **Pix** e apps de logística em **Node.js/Prisma**."
     },
     "funprev": {
       "title": "Estágio em TI",
@@ -328,7 +328,7 @@
         {
           "heading": "Trabalhos recentes",
           "body": [
-            "De fevereiro a abril de 2026 atuei como desenvolvedor full-stack freelancer na Solid Tech, entregando apps de Smart TV para sinalização digital e testes médicos em React Native TVOS com WebSockets em tempo real, além de dashboards B2B com checkout Pix e apps de logística em Node.js e Prisma.",
+            "De fevereiro a abril de 2026 atuei como desenvolvedor full-stack freelancer na Solid Tech, entregando dashboards B2B com checkout Pix e apps de logística em Node.js e Prisma.",
             "Desde abril de 2026 sou estagiário de desenvolvimento full-stack na Prefeitura de Borebi. Unifiquei três dos quatro sistemas internos em Laravel em um único app, com interface em React e TypeScript (Inertia.js), controle de acesso por papéis e validação, e substituí fluxos públicos em papel por fluxos digitais que hoje rodam em produção."
           ]
         },

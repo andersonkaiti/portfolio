@@ -19,7 +19,7 @@ A personal portfolio that presents Anderson Kaiti as a full-stack web developer 
 
 ## Positioning
 
-Breadth of production domains actually shipped — full-stack web interfaces, Smart TV & digital signage, gamification/engagement, fintech & admin dashboards, and logistics/tracking — paired with architectural rigor ("code that survives the next release": scalable, resilient, understanding the *why* behind each choice). The differentiator is concrete, shipped, cross-domain range plus engineering judgment, not a generic list of technologies.
+Breadth of production domains actually shipped — full-stack web interfaces, gamification/engagement, fintech & admin dashboards, and logistics/tracking — paired with architectural rigor ("code that survives the next release": scalable, resilient, understanding the *why* behind each choice). The differentiator is concrete, shipped, cross-domain range plus engineering judgment, not a generic list of technologies.
 
 ## Operating Context
 
@@ -45,7 +45,7 @@ Breadth of production domains actually shipped — full-stack web interfaces, Sm
 
 ## Evidence on Hand
 
-- **Real work history:** Borebi City Hall (current Full Stack internship — Laravel, React/TypeScript via Inertia.js), Solid Tech (freelance full-stack & mobile — React/Next.js, React Native TVOS, WebSockets), Funprev Bauru (IT internship — PHP, JavaScript, PostgreSQL).
+- **Real work history:** Borebi City Hall (current Full Stack internship — Laravel, React/TypeScript via Inertia.js), Solid Tech (freelance full-stack & mobile — React/Next.js, React Native, WebSockets), Funprev Bauru (IT internship — PHP, JavaScript, PostgreSQL).
 - **Real GitHub repositories**, surfaced live via the API, plus a live contribution graph.
 - **Education:** UNISAGRADO — Computer Science bachelor's, 2022–2025 (graduated); English at CNA, C1 advancing to C2.
 - **Asserted stat claims in copy:** 4+ years developing, 2 companies, 20+ projects delivered, 5 domains shipped. Treat as the owner's own claims.

@@ -47,7 +47,6 @@ export async function getWorkExperiences(): Promise<ExperienceItemType[]> {
             'Node.js',
             'Prisma',
             'React Native',
-            'TVOS',
             'WebSockets',
           ],
         },

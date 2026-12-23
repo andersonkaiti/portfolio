@@ -106,7 +106,7 @@
       "title": "Full Stack Developer",
       "employmentType": "Freelance",
       "employmentPeriod": "Feb 2026 – Apr 2026",
-      "description": "- Shipped **Smart TV** signage and medical-testing apps in **React Native TVOS** with real-time WebSockets.\n- Delivered B2B dashboards with **Pix** checkout and logistics apps on **Node.js/Prisma**."
+      "description": "- Delivered B2B dashboards with **Pix** checkout and logistics apps on **Node.js/Prisma**."
     },
     "funprev": {
       "title": "IT Internship",
@@ -328,7 +328,7 @@
         {
           "heading": "Recent work",
           "body": [
-            "From February to April 2026 I worked as a freelance full-stack developer at Solid Tech, shipping Smart TV signage and medical-testing apps in React Native TVOS with real-time WebSockets, plus B2B dashboards with Pix checkout and logistics apps on Node.js and Prisma.",
+            "From February to April 2026 I worked as a freelance full-stack developer at Solid Tech, shipping B2B dashboards with Pix checkout and logistics apps on Node.js and Prisma.",
             "Since April 2026 I have been a full-stack development intern at Borebi City Hall. I unified three of four internal Laravel systems into one app, with a React and TypeScript interface (Inertia.js), role-based access control and validation, and replaced paper-based public workflows with digital ones that now run in production."
           ]
         },
