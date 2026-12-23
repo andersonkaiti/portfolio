@@ -19,6 +19,12 @@ interface NavBodyProps {
   visible?: boolean
 }
 
+interface Spot {
+  left: number
+  right: number
+  center: number
+}
+
 interface NavItemsProps {
   items: {
     name: string
@@ -116,17 +122,16 @@ export function NavBody({ children, className, visible }: NavBodyProps) {
         EASE,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn(PILL, 'w-[90%] max-w-7xl rounded-full')}
-      />
       <div
         className={cn(
-          'relative mx-auto flex min-h-17 w-full max-w-7xl contain-layout flex-row items-center justify-between p-4 transition-[width] duration-500 group-data-[visible=true]/nav:w-[90%] motion-reduce:transition-none',
-          EASE,
+          'relative isolate mx-auto flex w-fit items-center gap-2 py-3.5 pr-3.5 pl-2 xl:gap-6 xl:pl-3.5',
           className,
         )}
       >
+        <span
+          aria-hidden="true"
+          className={cn(PILL, '-z-10 w-full rounded-full')}
+        />
         {children}
       </div>
     </div>
@@ -140,63 +145,95 @@ export function NavItems({
   onItemClick,
 }: NavItemsProps) {
   const { handleNavClick } = useLenis()
-
+  const listRef = useRef<HTMLDivElement>(null)
+  const [spots, setSpots] = useState<Spot[]>([])
   const [hovered, setHovered] = useState<number | null>(null)
 
+  useEffect(() => {
+    const list = listRef.current
+
+    if (!list) {
+      return
+    }
+
+    const observer = new ResizeObserver(() => {
+      setSpots(
+        Array.from(list.querySelectorAll<HTMLElement>('a'), (link) => ({
+          left: link.offsetLeft,
+          right: list.offsetWidth - link.offsetLeft - link.offsetWidth,
+          center: link.offsetLeft + link.offsetWidth / 2,
+        })),
+      )
+    })
+    observer.observe(list)
+
+    return () => observer.disconnect()
+  }, [])
+
+  const hoverSpot = hovered === null ? undefined : spots[hovered]
+  const activeSpot = spots[items.findIndex((item) => item.link === activeLink)]
+
   return (
-    <motion.div
+    <div
       className={cn(
-        'hidden flex-1 flex-row items-center justify-center text-sm font-medium lg:flex',
+        'hidden flex-row items-center text-sm font-medium lg:flex',
         className,
       )}
-      onMouseLeave={() => setHovered(null)}
     >
-      {items.map((item, idx) => (
-        <a
-          className="ak-navlink ak-nav-in"
-          style={{ '--i': idx } as React.CSSProperties}
-          aria-current={activeLink === item.link ? 'true' : undefined}
-          href={item.link}
-          key={`link-${item.name}`}
-          onClick={(event) => {
-            if (item.link.startsWith('/')) {
-              onItemClick?.()
-              return
-            }
-
-            event.preventDefault()
-            onItemClick?.()
-            handleNavClick(item.link)
-          }}
-          onMouseEnter={() => {
-            setHovered(idx)
-          }}
-        >
-          {hovered === idx && (
-            <motion.div
-              className="absolute inset-0 h-full w-full rounded-full bg-accent"
-              layoutId="hovered"
-            />
-          )}
-          {activeLink === item.link && (
-            <motion.span
-              aria-hidden="true"
-              className="absolute bottom-0.5 left-1/2 z-20 size-1 -translate-x-1/2 rounded-full bg-foreground"
-              layoutId="active-dot"
-              transition={{ type: 'spring', stiffness: 380, damping: 34 }}
-            />
-          )}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: decorative hover highlight only */}
+      <div
+        className="relative flex flex-row items-center"
+        onMouseLeave={() => setHovered(null)}
+        ref={listRef}
+      >
+        {hoverSpot && (
           <span
-            className={cn(
-              'relative z-20 transition-colors',
-              activeLink === item.link && 'text-foreground',
-            )}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-accent transition-[clip-path] duration-250 ease-out motion-reduce:transition-none"
+            style={{
+              clipPath: `inset(0 ${hoverSpot.right}px 0 ${hoverSpot.left}px round 999px)`,
+            }}
+          />
+        )}
+        {items.map((item, idx) => (
+          <a
+            className="ak-navlink ak-nav-in"
+            style={{ '--i': idx } as React.CSSProperties}
+            aria-current={activeLink === item.link ? 'true' : undefined}
+            href={item.link}
+            key={`link-${item.name}`}
+            onClick={(event) => {
+              if (item.link.startsWith('/')) {
+                onItemClick?.()
+                return
+              }
+
+              event.preventDefault()
+              onItemClick?.()
+              handleNavClick(item.link)
+            }}
+            onMouseEnter={() => setHovered(idx)}
           >
-            {item.name}
-          </span>
-        </a>
-      ))}
-    </motion.div>
+            <span
+              className={cn(
+                'relative transition-colors',
+                activeLink === item.link && 'text-foreground',
+              )}
+            >
+              {item.name}
+            </span>
+          </a>
+        ))}
+        {activeSpot && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0.5 left-0 size-1 rounded-full bg-foreground transition-transform duration-350 ease-out motion-reduce:transition-none"
+            data-active-dot=""
+            style={{ transform: `translateX(${activeSpot.center - 2}px)` }}
+          />
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -206,15 +243,14 @@ export function MobileNav({ children, className, visible }: MobileNavProps) {
       data-visible={visible ? 'true' : 'false'}
       data-mobile-nav=""
       className={cn(
-        'group/nav relative z-50 mx-auto w-full max-w-[calc(100vw-2rem)] transition-transform duration-500 data-[visible=true]:translate-y-2 lg:hidden motion-reduce:transition-none',
+        'ak-nav-shell group/nav relative z-50 mx-auto w-full max-w-[calc(100vw-2rem)] transition-transform duration-500 data-[visible=true]:translate-y-2 lg:hidden motion-reduce:transition-none',
         EASE,
       )}
     >
       <span aria-hidden="true" className={cn(PILL, 'w-[92%] rounded-[28px]')} />
       <div
         className={cn(
-          'relative mx-auto flex min-h-13 w-full contain-layout items-center justify-between px-0 py-1.5 transition-[width,padding] duration-500 group-data-[visible=true]/nav:w-[92%] group-data-[visible=true]/nav:pr-1.5 group-data-[visible=true]/nav:pl-4 motion-reduce:transition-none',
-          EASE,
+          'relative mx-auto flex min-h-13 w-full contain-layout items-center justify-between px-0 py-1.5',
           className,
         )}
       >
@@ -278,7 +314,7 @@ export function MobileNavMenu({
         <motion.div
           animate={{ opacity: 1, y: 0, scale: 1 }}
           className={cn(
-            'absolute inset-x-0 top-[calc(100%+8px)] z-50 flex w-full origin-top flex-col items-stretch gap-1 rounded-3xl border border-border/60 bg-background p-3 shadow-[0_0_0_1px_rgba(34,42,53,0.06),0_10px_36px_rgba(47,48,55,0.08)]',
+            'absolute inset-x-0 top-[calc(100%+8px)] z-50 flex origin-top group-data-[visible=true]/nav:inset-x-[4%] flex-col items-stretch gap-1 rounded-3xl border border-border/60 bg-background p-3 shadow-[0_0_0_1px_rgba(34,42,53,0.06),0_10px_36px_rgba(47,48,55,0.08)]',
             className,
           )}
           exit={{ opacity: 0, y: -6, scale: 0.98 }}

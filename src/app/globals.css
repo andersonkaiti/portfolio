@@ -1162,3 +1162,29 @@ h3 {
 .ak-ember {
   animation: none !important;
 }
+
+.ak-nav-shell {
+  --nav-start: calc(4cqw + 6px);
+  --nav-end: calc(-4cqw - 6px);
+  container-type: inline-size;
+}
+
+.ak-nav-start,
+.ak-nav-end {
+  transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+[data-visible="true"] .ak-nav-start {
+  transform: translateX(var(--nav-start));
+}
+
+[data-visible="true"] .ak-nav-end {
+  transform: translateX(var(--nav-end));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-nav-start,
+  .ak-nav-end {
+    transition: none;
+  }
+}

@@ -13,7 +13,6 @@ import {
 import { useLenis } from '@providers/lenis'
 import { cn } from 'cn'
 import { motion } from 'motion/react'
-import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -23,31 +22,6 @@ import { LanguageToggle } from './language-toggle'
 export interface NavItem {
   name: string
   link: string
-}
-
-const FOLD =
-  'inline-grid grid-cols-[1fr] transition-[grid-template-columns,opacity] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-data-[visible=true]/nav:grid-cols-[0fr] group-data-[visible=true]/nav:opacity-0 motion-reduce:transition-none'
-
-function Logo() {
-  return (
-    <Link
-      href="/"
-      prefetch
-      aria-label="Anderson Kaiti"
-      className="inline-flex items-baseline font-display text-2xl leading-none font-normal tracking-[-0.035em] whitespace-nowrap text-foreground no-underline"
-    >
-      <span aria-hidden="true" className="inline-flex items-baseline">
-        <span>A</span>
-        <span className={cn(FOLD, 'delay-75')}>
-          <span className="overflow-hidden whitespace-pre">nderson </span>
-        </span>
-        <span>K</span>
-        <span className={FOLD}>
-          <span className="overflow-hidden whitespace-pre">aiti</span>
-        </span>
-      </span>
-    </Link>
-  )
 }
 
 interface CtaButtonProps {
@@ -195,7 +169,6 @@ export function NavigationBar() {
     <Navbar>
       {/* Desktop Navigation */}
       <NavBody>
-        <Logo />
         <NavItems items={navItems} activeLink={activeLink} />
         <div className="flex items-center gap-1">
           <LanguageToggle />
@@ -211,14 +184,15 @@ export function NavigationBar() {
       {/* Mobile Navigation */}
       <MobileNav>
         <MobileNavHeader>
-          <Logo />
-          <div className="flex items-center gap-1">
-            <LanguageToggle />
-            <DarkModeButton />
+          <div className="ak-nav-start">
             <MobileNavToggle
               isOpen={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             />
+          </div>
+          <div className="ak-nav-end flex items-center gap-1">
+            <LanguageToggle />
+            <DarkModeButton />
           </div>
         </MobileNavHeader>
 
