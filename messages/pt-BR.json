@@ -227,9 +227,29 @@
     "stat3Value": "20+",
     "stat3Label": "Projetos entregues",
     "stat3Note": "Sistemas internos, apps e AWS",
-    "stat4Value": "6",
+    "stat4Value": "5",
     "stat4Label": "Domínios entregues",
-    "stat4Note": "Fintech · Logística · Saúde · +3"
+    "stat4Note": "Fintech · Logística · Saúde · +2",
+    "figures": {
+      "organizations": {
+        "funprev": "Funprev Bauru",
+        "solidTech": "Solid Tech",
+        "borebi": "Prefeitura de Borebi"
+      },
+      "years": {
+        "y2026": "Full-stack em produção",
+        "y2025": "Formatura em Computação",
+        "y2024": "Estágio de TI na Funprev",
+        "y2022": "Início da graduação"
+      },
+      "domains": {
+        "fintech": "Fintech",
+        "logistics": "Logística",
+        "health": "Saúde",
+        "engagement": "Engajamento",
+        "publicSector": "Setor público"
+      }
+    }
   },
   "work": {
     "title": "Trabalhe comigo",

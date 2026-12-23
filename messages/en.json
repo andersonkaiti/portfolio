@@ -227,9 +227,29 @@
     "stat3Value": "20+",
     "stat3Label": "Projects delivered",
     "stat3Note": "Internal systems, apps and AWS",
-    "stat4Value": "6",
+    "stat4Value": "5",
     "stat4Label": "Domains shipped",
-    "stat4Note": "Fintech · Logistics · Health · +3"
+    "stat4Note": "Fintech · Logistics · Health · +2",
+    "figures": {
+      "organizations": {
+        "funprev": "Funprev Bauru",
+        "solidTech": "Solid Tech",
+        "borebi": "Borebi City Hall"
+      },
+      "years": {
+        "y2026": "Full-stack work in production",
+        "y2025": "Computer Science degree",
+        "y2024": "IT internship at Funprev",
+        "y2022": "Started Computer Science"
+      },
+      "domains": {
+        "fintech": "Fintech",
+        "logistics": "Logistics",
+        "health": "Health",
+        "engagement": "Engagement",
+        "publicSector": "Public sector"
+      }
+    }
   },
   "work": {
     "title": "Work with me",
