@@ -2,6 +2,7 @@ import { PanelFigure } from '@components/iso/panel-figure'
 import { ExpandSection } from '@components/motion/expand-section'
 import { TitleMorphSource } from '@components/motion/title-morph-source'
 import { AnimatedText } from '@components/ui/animated-text'
+import { Halftone } from '@components/ui/halftone'
 import { Reveal } from '@components/ui/reveal'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
@@ -23,7 +24,7 @@ export async function ContactSection() {
       id="contact"
       className="ak-on-signal relative scroll-mt-[120px] overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal"
     >
-      <span aria-hidden="true" className="ak-halftone" />
+      <Halftone />
       <div className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-20 pb-12">
         <Reveal>
           <AnimatedText

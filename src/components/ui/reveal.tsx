@@ -2,8 +2,13 @@
 
 import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { cn } from 'cn'
-import { motion, useReducedMotion } from 'motion/react'
-import { type ReactNode, useState } from 'react'
+import {
+  type CSSProperties,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+} from 'react'
 
 interface RevealProps {
   delay?: number
@@ -12,27 +17,53 @@ interface RevealProps {
   children?: ReactNode
 }
 
+let shared: IntersectionObserver | null = null
+
+function getObserver() {
+  shared ??= new IntersectionObserver(
+    (entries, observer) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute('data-shown', '')
+          observer.unobserve(entry.target)
+        }
+      }
+    },
+    { rootMargin: '0px 0px -50px 0px', threshold: 0.1 },
+  )
+
+  return shared
+}
+
+function useReveal(ref: RefObject<HTMLElement | null>, instant: boolean) {
+  useEffect(() => {
+    const element = ref.current
+
+    if (!element || instant) {
+      return
+    }
+
+    const observer = getObserver()
+    observer.observe(element)
+
+    return () => observer.unobserve(element)
+  }, [ref, instant])
+}
+
 export function Reveal({ delay = 0, solid, className, children }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null)
   const instant = useInstantArrival()
-  const reduce = useReducedMotion()
-  const [shown, setShown] = useState(false)
+  useReveal(ref, instant)
 
   const content = (
-    <motion.div
-      className={solid ? 'h-full' : className}
-      data-shown={shown || undefined}
-      initial={instant ? false : { opacity: 0, y: reduce ? 0 : 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1, margin: '0px 0px -50px 0px' }}
-      transition={{
-        duration: reduce ? 0.2 : 0.8,
-        ease: [0.165, 0.84, 0.44, 1],
-        delay: delay / 1000,
-      }}
-      onViewportEnter={() => setShown(true)}
+    <div
+      className={cn('ak-reveal', solid ? 'h-full' : className)}
+      data-shown={instant ? 'instant' : undefined}
+      ref={ref}
+      style={{ '--d': delay } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   )
 
   return solid ? (

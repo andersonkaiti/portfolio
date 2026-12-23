@@ -1,4 +1,5 @@
 import { AnimatedText } from '@components/ui/animated-text'
+import { Reveal } from '@components/ui/reveal'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import type { HTMLAttributes } from 'react'
@@ -30,15 +31,16 @@ export function SectionHeader({
   side?: 'center' | 'left'
 } & HTMLAttributes<HTMLDivElement>) {
   return (
-    <header
-      className={cn(
-        side === 'left'
-          ? 'flex flex-col items-start gap-3 text-left'
-          : 'space-y-4 text-center',
-      )}
-      {...rest}
-    >
-      {children}
+    <header {...rest}>
+      <Reveal
+        className={
+          side === 'left'
+            ? 'flex flex-col items-start gap-3 text-left'
+            : 'space-y-4 text-center'
+        }
+      >
+        {children}
+      </Reveal>
     </header>
   )
 }

@@ -32,6 +32,14 @@ function field(x: number, y: number) {
   return smooth(0.18, 0.92, 0.5 + 0.5 * wave)
 }
 
+function fade(x: number, y: number) {
+  const distance = Math.hypot((x - 0.5) / 0.52, (y - 0.34) / 0.5)
+  const hollow = clamp((distance - 0.22) / 0.7)
+  const band = Math.min(clamp(y / 0.16), clamp((0.72 - y) / 0.4))
+
+  return hollow * band
+}
+
 export function AsciiField({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
 
@@ -75,7 +83,16 @@ export function AsciiField({ className }: { className?: string }) {
             continue
           }
 
-          ctx.globalAlpha = 0.22 + level * 0.09
+          const alpha = fade(
+            ((x + 0.3) * CELL_W) / width,
+            ((y + 0.3) * CELL_H) / height,
+          )
+
+          if (alpha < 0.01) {
+            continue
+          }
+
+          ctx.globalAlpha = (0.22 + level * 0.09) * alpha
           ctx.fillText(RAMP.charAt(level), x * CELL_W, y * CELL_H)
         }
       }
@@ -112,20 +129,42 @@ export function AsciiField({ className }: { className?: string }) {
       draw()
     }
 
-    const resizeObserver = new ResizeObserver(resize)
+    let idle = 0
+
+    const schedule = () => {
+      if (
+        idle ||
+        document.documentElement.hasAttribute('data-theme-switching')
+      ) {
+        return
+      }
+
+      const run = () => {
+        idle = 0
+        resize()
+      }
+
+      idle = window.requestIdleCallback
+        ? window.requestIdleCallback(run, { timeout: 800 })
+        : window.setTimeout(run, 100)
+    }
+
+    const resizeObserver = new ResizeObserver(schedule)
     resizeObserver.observe(target)
 
-    const theme = new MutationObserver(() => {
-      readStyle()
-      draw()
-    })
+    const theme = new MutationObserver(schedule)
     theme.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class'],
+      attributeFilter: ['class', 'data-theme-switching'],
     })
 
     return () => {
       pending++
+      if (window.cancelIdleCallback) {
+        window.cancelIdleCallback(idle)
+      } else {
+        window.clearTimeout(idle)
+      }
       resizeObserver.disconnect()
       theme.disconnect()
       if (url) {

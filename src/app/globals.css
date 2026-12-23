@@ -176,8 +176,10 @@
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    scroll-behavior: smooth;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   h1,
   h2,
@@ -533,43 +535,14 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
 }
 
-.ak-halftone::before,
-.ak-halftone::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-repeat: repeat;
-}
-
-.ak-halftone::before {
-  background-image: radial-gradient(
-    circle,
-    rgb(var(--dot-rgb, 42 58 18) / var(--dot-a, 0.5)) 1.1px,
-    transparent 1.5px
-  );
-  background-size: 14px 14px;
-  mask-image:
-    radial-gradient(ellipse 30% 46% at 10% 86%, #000 20%, transparent 72%),
-    radial-gradient(ellipse 24% 34% at 36% 100%, #000 20%, transparent 72%),
-    radial-gradient(ellipse 32% 48% at 68% 94%, #000 20%, transparent 72%),
-    radial-gradient(ellipse 22% 38% at 94% 62%, #000 20%, transparent 72%),
-    radial-gradient(ellipse 18% 24% at 82% 8%, #000 20%, transparent 72%);
-}
-
-.ak-halftone::after {
-  background-image: radial-gradient(
-    circle,
-    rgb(var(--dot-rgb, 42 58 18) / var(--dot-a, 0.55)) 0.8px,
-    transparent 1.2px
-  );
-  background-size: 7px 7px;
-  mask-image:
-    radial-gradient(ellipse 14% 26% at 10% 88%, #000 10%, transparent 70%),
-    radial-gradient(ellipse 12% 20% at 36% 100%, #000 10%, transparent 70%),
-    radial-gradient(ellipse 16% 28% at 68% 96%, #000 10%, transparent 70%),
-    radial-gradient(ellipse 10% 22% at 94% 64%, #000 10%, transparent 70%);
+.ak-halftone[data-ready] {
+  opacity: 1;
 }
 
 .ak-mask {
@@ -653,20 +626,6 @@ body {
   --dot-a: 0.34;
 }
 
-.ak-on-signal .ak-halftone {
-  will-change: transform;
-}
-
-.ak-dots-host > .ak-halftone {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    #000 22%,
-    #000 78%,
-    transparent
-  );
-}
-
 @media (min-width: 1024px) {
   .ak-flip > .ak-halftone {
     transform: scaleX(-1);
@@ -685,16 +644,16 @@ body {
   @apply relative flex h-[5.5rem] items-center justify-center overflow-hidden border-border bg-background;
 }
 
-.ak-tech-logo {
-  @apply relative flex opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0;
-}
-
 .ak-tech:not(:nth-child(4n)) {
   @apply border-r;
 }
 
 .ak-tech:nth-child(n + 5) {
   @apply border-t;
+}
+
+.ak-tech-logo {
+  @apply relative flex opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0;
 }
 
 .ak-chip {
@@ -825,12 +784,12 @@ body {
 .ak-list-row {
   transition:
     color 0.2s ease,
-    padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .group\/row:hover .ak-list-row,
 .ak-list-row:hover {
-  padding-left: 6px;
+  transform: translateX(6px);
   color: var(--primary);
 }
 
@@ -849,6 +808,7 @@ body {
 }
 
 .ak-project-frame {
+  content-visibility: auto;
   transition:
     transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.18s;
@@ -948,8 +908,7 @@ body {
 }
 
 main > .ak-dots-host:has(> #hero) ~ :is(section, .ak-dots-host) {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 1000px;
+  contain: content;
 }
 
 [data-title-morphing] [data-title-morph] {
@@ -1054,44 +1013,46 @@ h3 {
 .ak-dotcell::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 40% 0 0 40%;
   pointer-events: none;
   opacity: 0.4;
   transition: opacity 0.5s ease-out;
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--foreground) var(--dotcell-mix, 58%), transparent)
-      1px,
-    transparent 1.4px
-  );
-  background-size: 12px 12px;
-  mask-image: radial-gradient(
-    ellipse 80% 80% at 100% 100%,
-    #000,
-    transparent 75%
-  );
+  background-image:
+    radial-gradient(
+      ellipse 133% 133% at 100% 100%,
+      transparent,
+      var(--background) 75%
+    ),
+    radial-gradient(
+      color-mix(in srgb, var(--foreground) var(--dotcell-mix, 58%), transparent)
+        1px,
+      transparent 1.4px
+    );
+  background-size:
+    100% 100%,
+    12px 12px;
 }
 
 .dark .ak-dotcell {
   --dotcell-mix: 32%;
 }
 
-.ak-dotcell:hover::before,
-.ak-dotcell[data-active="true"]::before {
+.ak-dotcell[data-still]::before {
   opacity: 1;
+  transition: none;
 }
 
-.ak-ascii-field {
-  mask-image:
-    radial-gradient(ellipse 52% 50% at 50% 34%, transparent 22%, #000 92%),
-    linear-gradient(
-      to bottom,
-      transparent 0,
-      #000 16%,
-      #000 32%,
-      transparent 72%
-    );
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
+.ak-dotcell[data-still] {
+  --dotcell-mix: 23%;
+}
+
+.dark .ak-dotcell[data-still] {
+  --dotcell-mix: 13%;
+}
+
+.ak-dotcell:not([data-still]):hover::before,
+.ak-dotcell[data-active="true"]::before {
+  opacity: 1;
 }
 
 .ak-ascii-field[data-ready] {
@@ -1154,4 +1115,50 @@ h3 {
   .ak-pulse-ring {
     display: none;
   }
+}
+
+*,
+*::before,
+*::after {
+  will-change: auto !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (scripting: enabled) {
+  .ak-reveal:not([data-shown]) {
+    opacity: 0;
+  }
+}
+
+.ak-reveal[data-shown=""] {
+  animation: ak-rise 0.7s cubic-bezier(0.165, 0.84, 0.44, 1)
+    calc(var(--d, 0) * 1ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-reveal[data-shown=""] {
+    animation: none;
+  }
+}
+
+@media (scripting: none) {
+  .ak-tick path {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ak-pulse-dot::after,
+.ak-live-row::after,
+.ak-release-dots {
+  display: none;
+}
+
+.ak-expand,
+.ak-release-card,
+.ak-release-cursor,
+.ak-flame-body,
+.ak-flame-core,
+.ak-ember {
+  animation: none !important;
 }

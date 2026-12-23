@@ -24,7 +24,7 @@ export function Ascii404({ className }: { className?: string }) {
       return
     }
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const reduced = { matches: true }
     const pointer = { x: -100, y: -100, target: 0, strength: 0 }
     let width = 0
     let height = 0

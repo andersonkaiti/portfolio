@@ -1,5 +1,6 @@
 import { cn } from 'cn'
 import type { ReactNode } from 'react'
+import { Halftone } from './halftone'
 
 export function DotsBand({
   flip,
@@ -12,7 +13,7 @@ export function DotsBand({
 }) {
   return (
     <div className={cn('ak-dots-host', flip && 'ak-flip', soft && 'ak-soft')}>
-      <span aria-hidden="true" className="ak-halftone" />
+      <Halftone faded />
       {children}
     </div>
   )

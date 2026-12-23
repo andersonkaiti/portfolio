@@ -11,7 +11,6 @@ import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import { ThemeProvider } from 'next-themes'
 import { Suspense } from 'react'
 import { NavigationBar } from './_components/navigation-bar'
-import { ScrollProgress } from './_components/scroll-progress'
 import './globals.css'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -127,9 +126,13 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <I18nProvider>
             <LenisProvider>
-              <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+              <ThemeProvider
+                attribute="class"
+                defaultTheme="dark"
+                enableSystem
+                disableTransitionOnChange
+              >
                 <ArrivalProvider>
-                  <ScrollProgress />
                   <NavigationBar />
 
                   {children}

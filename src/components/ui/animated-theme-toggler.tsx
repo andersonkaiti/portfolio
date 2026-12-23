@@ -67,7 +67,7 @@ export function AnimatedThemeToggler({
         ],
       },
       {
-        duration: 600,
+        duration: 450,
         easing: 'ease-in-out',
         pseudoElement: '::view-transition-new(root)',
       },
