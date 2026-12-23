@@ -7,10 +7,10 @@ import type { IGithubRepository } from '@http/get-projects'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { ArrowLeft } from 'lucide-react'
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useAvailableTechs } from '../_hooks/use-available-techs'
+import { useGridFlip } from '../_hooks/use-grid-flip'
 import { useProjectFilters } from '../_hooks/use-project-filters'
 import { Project } from './project'
 import { ProjectsEmpty } from './projects-empty'
@@ -34,6 +34,9 @@ export function ProjectList({ projects }: ProjectListProps) {
     hasActiveFilters,
   } = useProjectFilters(projects)
   const availableTechs = useAvailableTechs(projects)
+  const gridRef = useGridFlip(
+    filteredProjects.map((project) => project.id).join(),
+  )
 
   return (
     <div className="flex w-full flex-col gap-8">
@@ -98,30 +101,19 @@ export function ProjectList({ projects }: ProjectListProps) {
           </p>
         )
       ) : (
-        <MotionConfig reducedMotion="user">
-          <div className="mt-10 grid w-full grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-12 gap-y-[72px]">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
-                <motion.div
-                  key={project.id}
-                  layout
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{
-                    layout: { type: 'spring', stiffness: 380, damping: 40 },
-                    opacity: { duration: 0.2 },
-                    scale: { duration: 0.2 },
-                  }}
-                >
-                  <Project
-                    {...project}
-                    demoLabel={t('demo')}
-                    codeLabel={t('code')}
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-        </MotionConfig>
+        <div
+          ref={gridRef}
+          className="mt-10 grid w-full grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] gap-x-12 gap-y-[72px]"
+        >
+          {filteredProjects.map((project) => (
+            <Project
+              {...project}
+              key={project.id}
+              demoLabel={t('demo')}
+              codeLabel={t('code')}
+            />
+          ))}
+        </div>
       )}
     </div>
   )
