@@ -26,20 +26,15 @@ export function FaqItem({ question, answer }: FaqItemProps) {
         onOpenChange={setOpen}
         className="border-b border-dotted border-dash/80 py-[22px]"
       >
-        <CollapsibleTrigger className="group/row -my-[22px] flex w-full cursor-pointer items-center justify-between gap-4 py-[22px] text-left text-[15px] font-semibold">
+        <CollapsibleTrigger className="ak-faq-row">
           <span className="ak-list-row">{question}</span>
-          <span
-            aria-hidden="true"
-            className="relative my-[7px] size-3.5 shrink-0 text-primary transition-transform duration-200 ease-out group-hover/row:scale-120 group-active/row:scale-80 motion-reduce:transition-none"
-          >
+          <span aria-hidden="true" className="ak-faq-icon">
             <motion.span
-              className="absolute inset-x-0 top-1/2 -mt-px h-0.5 rounded-full bg-current"
               initial={false}
               animate={{ rotate: open ? 180 : 0 }}
               transition={ICON_SPRING}
             />
             <motion.span
-              className="absolute inset-x-0 top-1/2 -mt-px h-0.5 rounded-full bg-current"
               initial={false}
               animate={{ rotate: open ? 180 : 90 }}
               transition={ICON_SPRING}

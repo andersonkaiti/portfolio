@@ -1302,3 +1302,25 @@ h3 {
 .ak-prose {
   @apply text-body [&_li]:leading-relaxed [&_strong]:font-medium [&_strong]:text-foreground [&_ul]:m-0 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2.5 [&_ul]:pl-5;
 }
+
+.ak-faq-row {
+  @apply -my-[22px] flex w-full cursor-pointer items-center justify-between gap-4 py-[22px] text-left text-[15px] font-semibold;
+}
+
+.ak-faq-icon {
+  @apply relative my-[7px] size-3.5 shrink-0 text-primary transition-transform duration-200 ease-out motion-reduce:transition-none;
+}
+
+.ak-faq-icon > span {
+  @apply absolute inset-x-0 top-1/2 -mt-px h-0.5 rounded-full bg-current;
+}
+
+@media (hover: hover) {
+  .ak-faq-row:hover > .ak-faq-icon {
+    scale: 1.2;
+  }
+}
+
+.ak-faq-row:active > .ak-faq-icon {
+  scale: 0.8;
+}
