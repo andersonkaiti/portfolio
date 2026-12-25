@@ -1,0 +1,52 @@
+.ak-nav-in {
+  animation: ak-nav-in 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--i, 0) * 60ms) backwards;
+}
+
+@keyframes ak-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-rise,
+  .ak-nav-in {
+    animation: none;
+  }
+}
+
+.ak-navlink {
+  @apply relative px-2 py-2 whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground xl:px-2.5;
+}
+
+.ak-navlink-m {
+  @apply relative flex min-h-11 items-center rounded-2xl px-3 text-[17px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground;
+}
+
+.ak-nav-shell {
+  --nav-start: calc(4cqw + 6px);
+  --nav-end: calc(-4cqw - 6px);
+  container-type: inline-size;
+}
+
+.ak-nav-start,
+.ak-nav-end {
+  transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+[data-visible="true"] .ak-nav-start {
+  transform: translateX(var(--nav-start));
+}
+
+[data-visible="true"] .ak-nav-end {
+  transform: translateX(var(--nav-end));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-nav-start,
+  .ak-nav-end {
+    transition: none;
+  }
+}

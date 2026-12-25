@@ -1,0 +1,91 @@
+[data-instant] .ak-fade-word,
+[data-instant] .ak-rise,
+[data-instant] .ak-nav-in {
+  animation-duration: 0s;
+  animation-delay: 0s;
+}
+
+.ak-rise {
+  animation: ak-rise 0.8s cubic-bezier(0.165, 0.84, 0.44, 1)
+    calc(var(--d, 0) * 1ms) backwards;
+}
+
+@keyframes ak-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@layer components {
+  .ak-digits {
+    @apply absolute inset-x-0 top-0 whitespace-pre text-center;
+    line-height: 1.1em;
+  }
+}
+
+.ak-tick path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+[data-shown] .ak-tick {
+  animation: ak-tick-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.35s + var(--i, 0) * 0.14s) both;
+}
+
+[data-shown] .ak-tick path {
+  animation: ak-draw 0.55s cubic-bezier(0.65, 0, 0.35, 1)
+    calc(0.35s + var(--i, 0) * 0.14s) both;
+}
+
+@keyframes ak-tick-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ak-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-shown] .ak-tick,
+  [data-shown] .ak-tick path {
+    animation: none;
+  }
+
+  .ak-tick path {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (scripting: enabled) {
+  .ak-reveal:not([data-shown]) {
+    opacity: 0;
+  }
+}
+
+.ak-reveal[data-shown=""] {
+  animation: ak-rise 0.7s cubic-bezier(0.165, 0.84, 0.44, 1)
+    calc(var(--d, 0) * 1ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-reveal[data-shown=""] {
+    animation: none;
+  }
+}
+
+@media (scripting: none) {
+  .ak-tick path {
+    stroke-dashoffset: 0;
+  }
+}

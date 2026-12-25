@@ -1,0 +1,19 @@
+.ak-role {
+  @apply flex h-10 items-center gap-4 px-4 lg:h-11 lg:gap-6 lg:px-5;
+}
+
+.ak-bubble {
+  @apply w-fit max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-tight text-foreground;
+}
+
+.ak-elbow::before {
+  content: "";
+  position: absolute;
+  bottom: 50%;
+  left: calc(var(--reach) * -1);
+  width: calc(var(--reach) - 8px);
+  height: 10px;
+  border: solid color-mix(in srgb, var(--foreground) 15%, transparent);
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 8px;
+}

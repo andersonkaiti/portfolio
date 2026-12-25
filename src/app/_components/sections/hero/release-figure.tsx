@@ -19,8 +19,6 @@ export function ReleaseFigure({ label }: { label: string }) {
         jetBrainsMono.className,
       )}
     >
-      <span aria-hidden="true" className="ak-release-dots" />
-
       <div aria-hidden="true" className="ak-release-card relative w-full">
         <div className="ak-release-face overflow-hidden">
           <div className="flex items-center gap-2 border-b border-border px-4 py-3">
@@ -78,7 +76,7 @@ export function ReleaseFigure({ label }: { label: string }) {
               style={{ '--i': CHECKS.length + 2 } as CSSProperties}
             >
               <span className="text-muted-foreground">$</span>{' '}
-              <span className="ak-release-cursor inline-block h-4 w-2 translate-y-[3px] bg-foreground" />
+              <span className="inline-block h-4 w-2 translate-y-[3px] bg-foreground" />
             </p>
           </div>
         </div>

@@ -1,0 +1,86 @@
+@layer components {
+  .ak-skeleton {
+    @apply relative overflow-hidden rounded-md bg-background;
+  }
+
+  .ak-skeleton-figure {
+    @apply pointer-events-none relative isolate overflow-hidden bg-background;
+  }
+
+  .ak-skeleton-figure::after {
+    mix-blend-mode: color-dodge;
+  }
+
+  .ak-skeleton-text {
+    @apply relative overflow-hidden text-transparent select-none;
+  }
+
+  .ak-skeleton-text > span {
+    --cap: radial-gradient(
+      circle closest-side,
+      var(--skeleton) 94%,
+      transparent
+    );
+    background:
+      var(--cap) left / 0.62em 0.62em,
+      var(--cap) right / 0.62em 0.62em,
+      linear-gradient(var(--skeleton) 0 0) center / calc(100% - 0.6em) 0.62em;
+    background-repeat: no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .ak-skeleton-text > span::after {
+    @apply absolute z-1 h-[1lh] w-full bg-background;
+    content: "";
+  }
+
+  .ak-skeleton-text::after {
+    mask:
+      linear-gradient(#000 0.62em, transparent 0) 0 calc(0.5lh - 0.31em) / 100%
+      1lh;
+  }
+
+  .ak-skeleton::after,
+  .ak-skeleton-figure::after,
+  .ak-skeleton-text::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.7) 50%,
+      transparent 65%
+    );
+    animation: ak-skeleton-sweep 2s linear infinite;
+  }
+
+  .dark .ak-skeleton::after,
+  .dark .ak-skeleton-figure::after,
+  .dark .ak-skeleton-text::after {
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgba(255, 255, 255, 0.07) 50%,
+      transparent 65%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ak-skeleton::after,
+    .ak-skeleton-figure::after,
+    .ak-skeleton-text::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes ak-skeleton-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

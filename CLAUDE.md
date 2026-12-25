@@ -43,6 +43,7 @@ Validated via `@t3-oss/env-nextjs` in `src/config/env.ts`. `GITHUB_TOKEN` is a *
 
 - `src/app/_components/sections/` — page sections (Header, About, Technologies, Projects, Experiences, Education), each in its own subfolder with an `index.tsx`
 - `src/app/projects/` — dedicated `/projects` route with its own `_components/`
+- `src/app/styles/` — stylesheets split by topic, imported in order by `src/app/globals.css` (`theme.css` holds the color tokens)
 - `src/components/ui/` — shared UI primitives (Radix UI-based)
 - `src/http/` — GitHub API fetch functions with Zod validation and ISR (`revalidate: 3600`)
 - `src/providers/` — client-side providers: `ArrivalProvider` (instant arrival back on the home page), `LenisProvider` (native scroll)

@@ -1,4 +1,3 @@
-import { cn } from 'cn'
 import type { ReactNode } from 'react'
 
 interface ExpandSectionProps {
@@ -9,7 +8,7 @@ interface ExpandSectionProps {
 
 export function ExpandSection({ id, className, children }: ExpandSectionProps) {
   return (
-    <section id={id} className={cn('ak-expand', className)}>
+    <section id={id} className={className}>
       {children}
     </section>
   )

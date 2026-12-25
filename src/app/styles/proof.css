@@ -1,0 +1,166 @@
+.ak-stat {
+  @apply font-display text-[clamp(40px,4vw,52px)] leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums;
+}
+
+.ak-stat-note {
+  @apply mt-1.5 text-[13px] leading-normal text-muted-foreground;
+}
+
+.ak-domain {
+  @apply w-[28%] shrink-0 origin-left skew-y-[18deg] not-first:-ml-[10%];
+}
+
+.ak-domain > div {
+  --top: 3%;
+  --edge: 16%;
+  --rim: 14%;
+  --cast: rgb(0 0 0 / 0.1);
+  --side: color-mix(in srgb, var(--foreground) var(--edge), var(--background));
+  @apply flex h-72 flex-col items-start gap-4 rounded-xl p-3 text-sm leading-none font-medium whitespace-nowrap text-muted-foreground sm:rounded-2xl sm:p-5;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--foreground) var(--top), var(--background)),
+    var(--background) 75%
+  );
+  box-shadow:
+    inset 0 0 0 1px
+    color-mix(in srgb, var(--foreground) var(--rim), transparent),
+    -1px 1px var(--side),
+    -2px 2px var(--side),
+    -3px 2px var(--side),
+    -4px 3px var(--side),
+    -5px 4px var(--side),
+    -22px 14px 32px var(--cast);
+}
+
+.dark .ak-domain > div {
+  --top: 15%;
+  --edge: 9%;
+  --rim: 11%;
+  --cast: rgb(0 0 0 / 0.75);
+}
+
+.ak-domain svg {
+  @apply size-9 shrink-0 sm:size-12;
+}
+
+.ak-domain span {
+  @apply max-sm:[writing-mode:vertical-rl];
+}
+
+.ak-domain:nth-child(3) {
+  @apply -mt-6;
+}
+
+.ak-domain:nth-child(3) > div {
+  @apply text-foreground;
+}
+
+.dark .ak-domain:nth-child(3) > div {
+  --top: 24%;
+  --edge: 20%;
+  --rim: 22%;
+}
+
+.ak-domain:nth-child(3) svg {
+  @apply text-primary;
+}
+
+.ak-slab-side,
+.ak-slab-side-on,
+stop[class*="ak-slab-"] {
+  --tone: color-mix(in srgb, var(--foreground) var(--light), var(--background));
+}
+
+.dark .ak-slab-side,
+.dark .ak-slab-side-on,
+.dark stop[class*="ak-slab-"] {
+  --tone: color-mix(in srgb, var(--foreground) var(--dark), var(--background));
+}
+
+.ak-slab-face,
+.ak-slab-rim,
+.ak-slab-face-on,
+.ak-slab-rim-on {
+  stop-color: var(--tone);
+}
+
+.ak-slab-side,
+.ak-slab-side-on {
+  fill: var(--tone);
+}
+
+.ak-slab-face {
+  --light: 1%;
+  --dark: 11%;
+}
+
+.ak-slab-rim {
+  --light: 15%;
+  --dark: 20%;
+}
+
+.ak-slab-face-on {
+  --light: 0%;
+  --dark: 20%;
+}
+
+.ak-slab-rim-on {
+  --light: 18%;
+  --dark: 34%;
+}
+
+.ak-slab-face.ak-slab-end {
+  --light: 4%;
+  --dark: 4%;
+}
+
+.ak-slab-rim.ak-slab-end {
+  --light: 10%;
+  --dark: 6%;
+}
+
+.ak-slab-face-on.ak-slab-end {
+  --light: 4%;
+  --dark: 8%;
+}
+
+.ak-slab-rim-on.ak-slab-end {
+  --light: 14%;
+  --dark: 8%;
+}
+
+.ak-slab-side {
+  --light: 10%;
+  --dark: 3%;
+}
+
+.ak-slab-side-on {
+  --light: 14%;
+  --dark: 5%;
+}
+
+.ak-slab-shade {
+  stop-color: rgb(0 0 0 / 0.16);
+}
+
+.dark .ak-slab-shade {
+  stop-color: rgb(0 0 0 / 0.85);
+}
+
+.ak-slab-glyph {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ak-slab-glyph:not(.stroke-primary) {
+  stroke: color-mix(in srgb, var(--muted-foreground) 75%, var(--background));
+}
+
+@keyframes ak-slab {
+  45% {
+    transform: translateY(-12px);
+  }
+}

@@ -1,0 +1,169 @@
+.ak-fade-bottom,
+.ak-fade-edges,
+.ak-fade-right {
+  @apply pointer-events-none absolute;
+}
+
+.ak-fade-bottom {
+  @apply inset-x-0 bottom-0 h-3/5 bg-linear-to-b/srgb from-transparent to-background to-92%;
+}
+
+.ak-fade-edges {
+  inset: 0;
+  background: radial-gradient(
+    ellipse 52% 62%,
+    transparent 20%,
+    var(--background)
+  );
+}
+
+.ak-fade-right {
+  @apply inset-y-0 right-0 w-[30%] bg-linear-to-r/srgb from-transparent to-background to-93%;
+}
+
+.ak-ping,
+.ak-beam {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ak-ping {
+  inset: 0;
+  border: 1px solid var(--c, var(--primary));
+  border-radius: inherit;
+}
+
+.ak-beam {
+  background-color: var(--primary);
+}
+
+.ak-sweep {
+  inset: 0;
+  background: none;
+  border-left: 1.5px solid var(--primary);
+}
+
+.ak-figure {
+  @apply relative flex h-full flex-col overflow-hidden bg-background;
+}
+
+.ak-figure-text {
+  @apply relative max-w-[36em] p-6 text-[17px] leading-7 text-pretty md:p-10 md:pt-6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-play] .ak-ping {
+    animation: ak-ping 0.8s var(--d, 0s) ease-out;
+  }
+
+  [data-play] .ak-beam {
+    animation: ak-beam var(--t, 1s) var(--d, 0s) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-play] .ak-lit {
+    animation: ak-lit 0.9s var(--d, 0s) ease-in-out;
+  }
+
+  [data-play] .ak-hop {
+    animation: ak-hop 0.6s var(--d, 0s) ease-in-out;
+  }
+
+  [data-play] .ak-slab {
+    animation: ak-slab 0.9s var(--d, 0s) cubic-bezier(0.45, 0, 0.55, 1);
+  }
+
+  [data-play] .ak-msg {
+    animation: ak-msg var(--t, 1s) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes ak-ping {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+    transform: scale(var(--s, 1.6));
+  }
+}
+
+@keyframes ak-beam {
+  15%,
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x, 0), var(--y, 0));
+  }
+}
+
+@keyframes ak-lit {
+  35%,
+  60% {
+    color: var(--primary);
+    transform: translateY(var(--h, 0));
+  }
+}
+
+@keyframes ak-hop {
+  45% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ak-msg {
+  15%,
+  45% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.ak-fig-surface {
+  --lit: 3%;
+  --rim: 9%;
+  --side: 7%;
+  background: linear-gradient(
+    color-mix(in srgb, var(--foreground) var(--lit), var(--background)),
+    color-mix(in srgb, var(--foreground) 1%, var(--background))
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) var(--rim), transparent),
+    inset 0 0 0 1px
+    color-mix(in srgb, var(--foreground) var(--side), transparent);
+}
+
+.dark .ak-fig-surface {
+  --lit: 7%;
+  --side: 3%;
+}
+
+.ak-fig-raised {
+  --lit: 1%;
+  --base: 4%;
+  --rim: 4%;
+  --side: 11%;
+  --drop-shadow: 0 14px 30px rgb(0 0 0 / 0.1);
+  background: linear-gradient(
+    color-mix(in srgb, var(--foreground) var(--lit), var(--background)),
+    color-mix(in srgb, var(--foreground) var(--base), var(--background))
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--foreground) var(--rim), transparent),
+    inset 0 0 0 1px
+    color-mix(in srgb, var(--foreground) var(--side), transparent),
+    var(--drop-shadow);
+}
+
+.dark .ak-fig-raised {
+  --lit: 14%;
+  --rim: 20%;
+  --side: 4%;
+  --drop-shadow: 0 16px 32px rgb(0 0 0 / 0.6);
+}
+
+.ak-fig-ghost {
+  @apply absolute border border-foreground/10 bg-background;
+}
