@@ -8,6 +8,14 @@ export const FIGURE_THEME = {
   '--hairline-lo': 'var(--border)',
 } as CSSProperties
 
+export const SKELETON_THEME = {
+  '--hairline-plate': 'var(--skeleton)',
+  '--hairline-hi': 'var(--skeleton)',
+  '--hairline-edge': 'var(--skeleton)',
+  '--hairline-mid': 'var(--skeleton)',
+  '--hairline-lo': 'var(--skeleton)',
+} as CSSProperties
+
 const INK = (share: number) =>
   `color-mix(in srgb, var(--on-signal) ${share}%, var(--signal))`
 

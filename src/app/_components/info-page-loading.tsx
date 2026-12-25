@@ -28,7 +28,10 @@ export function InfoPageLoading({ page }: { page: InfoPageKey }) {
       aria-busy="true"
       className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-[72px] pb-28"
     >
-      <HubDeco className="mx-auto -mb-2 block w-60 lg:absolute lg:top-6 lg:right-6 lg:z-10 lg:mx-0 lg:mb-0 lg:w-[340px]" />
+      <HubDeco
+        skeleton
+        className="mx-auto -mb-2 block w-60 lg:absolute lg:top-6 lg:right-6 lg:z-10 lg:mx-0 lg:mb-0 lg:w-[340px]"
+      />
 
       <div aria-hidden="true" className="flex max-w-3xl flex-col gap-8">
         <div

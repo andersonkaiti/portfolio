@@ -195,6 +195,14 @@
     @apply relative overflow-hidden rounded-md bg-background;
   }
 
+  .ak-skeleton-figure {
+    @apply pointer-events-none relative isolate overflow-hidden bg-background;
+  }
+
+  .ak-skeleton-figure::after {
+    mix-blend-mode: color-dodge;
+  }
+
   .ak-skeleton-text {
     @apply relative overflow-hidden text-transparent select-none;
   }
@@ -226,6 +234,7 @@
   }
 
   .ak-skeleton::after,
+  .ak-skeleton-figure::after,
   .ak-skeleton-text::after {
     content: "";
     position: absolute;
@@ -240,6 +249,7 @@
   }
 
   .dark .ak-skeleton::after,
+  .dark .ak-skeleton-figure::after,
   .dark .ak-skeleton-text::after {
     background: linear-gradient(
       110deg,
@@ -251,6 +261,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ak-skeleton::after,
+    .ak-skeleton-figure::after,
     .ak-skeleton-text::after {
       animation: none;
     }
