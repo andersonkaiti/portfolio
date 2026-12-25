@@ -32,7 +32,7 @@ export async function ValidationFigure() {
 
   return (
     <div className="relative h-[500px] overflow-hidden sm:h-[390px]">
-      <div className="ak-fig-surface absolute inset-x-4 top-10 bottom-0 flex flex-col overflow-hidden rounded-t-xl sm:flex-row md:inset-x-10">
+      <div className="fig-surface absolute inset-x-4 top-10 bottom-0 flex flex-col overflow-hidden rounded-t-xl sm:flex-row md:inset-x-10">
         <Pane
           className="h-32 shrink-0 max-sm:border-b sm:h-auto sm:shrink sm:grow sm:border-r"
           code={CONTROLLER}
@@ -47,12 +47,12 @@ export async function ValidationFigure() {
 
       <span className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-linear-to-b from-transparent to-background to-90%" />
 
-      <div className="ak-fig-raised absolute right-8 bottom-2 w-60 rounded-xl p-4 text-[13px] md:right-14">
+      <div className="fig-raised absolute right-8 bottom-2 w-60 rounded-xl p-4 text-[13px] md:right-14">
         <div className="text-muted-foreground">{t('email')}</div>
         <div className="relative mt-2 rounded-md border border-destructive/45 px-3 py-2 text-foreground">
           ana@
           <i
-            className="ak-ping"
+            className="fig-ping"
             style={
               {
                 '--d': '.75s',
@@ -63,7 +63,7 @@ export async function ValidationFigure() {
           />
         </div>
         <div
-          className="ak-hop mt-1.5 text-destructive"
+          className="fig-hop mt-1.5 text-destructive"
           style={{ '--d': '.8s' } as CSSProperties}
         >
           {t('error')}
@@ -115,7 +115,7 @@ function Pane({
             {after}
             {index === 1 && (
               <i
-                className="ak-beam bottom-0 left-4 h-px w-20"
+                className="fig-beam bottom-0 left-4 h-px w-20"
                 style={{ '--x': '220px', '--t': '.9s' } as CSSProperties}
               />
             )}

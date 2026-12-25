@@ -1,4 +1,4 @@
-.ak-release-card {
+.release-card {
   max-height: 15.5rem;
   overflow: hidden;
   padding: 3px;
@@ -14,7 +14,7 @@
     inset 0 1px 0 rgb(255 255 255 / 0.45);
 }
 
-.ak-release-card::after {
+.release-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -22,7 +22,7 @@
   pointer-events: none;
 }
 
-.ak-release-face {
+.release-face {
   border-radius: 16px 16px 0 0;
   background-color: var(--hub-face-b);
   background-image: linear-gradient(var(--hub-face-a), var(--hub-face-b));
@@ -31,17 +31,17 @@
     inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
-.dark .ak-release-face {
+.dark .release-face {
   background-color: #08080a;
   background-image: linear-gradient(#171719, #08080a);
 }
 
-.ak-release-line {
-  animation: ak-release-in 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+.release-line {
+  animation: release-in 0.45s cubic-bezier(0.22, 1, 0.36, 1)
     calc(0.7s + var(--i, 0) * 0.16s) both;
 }
 
-@keyframes ak-release-in {
+@keyframes release-in {
   from {
     opacity: 0;
     transform: translateY(6px);
@@ -49,13 +49,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ak-fade-word,
-  .ak-release-line {
+  .fade-word,
+  .release-line {
     animation: none;
   }
 }
 
-.ak-mask {
+.word-mask {
   display: inline-block;
   overflow: clip;
   margin: 0 -0.05em -0.14em;
@@ -63,18 +63,18 @@
   vertical-align: bottom;
 }
 
-.ak-fade-word {
+.fade-word {
   display: inline-block;
-  animation: ak-word-in 0.95s cubic-bezier(0.165, 0.84, 0.44, 1)
+  animation: word-in 0.95s cubic-bezier(0.165, 0.84, 0.44, 1)
     calc(0.15s + var(--i, 0) * 70ms) backwards;
 }
 
-@keyframes ak-word-in {
+@keyframes word-in {
   from {
     transform: translateY(115%);
   }
 }
 
-.ak-term-row {
+.term-row {
   @apply grid grid-cols-[1rem_3.5rem_auto] items-center justify-start gap-x-2 sm:grid-cols-[1rem_4.5rem_8rem_auto];
 }

@@ -15,12 +15,12 @@ export function ReleaseFigure({ label }: { label: string }) {
       role="img"
       aria-label={label}
       className={cn(
-        'ak-release relative w-full overflow-x-clip opacity-90 dark:opacity-70',
+        'release-figure relative w-full overflow-x-clip opacity-90 dark:opacity-70',
         jetBrainsMono.className,
       )}
     >
-      <div aria-hidden="true" className="ak-release-card relative w-full">
-        <div className="ak-release-face overflow-hidden">
+      <div aria-hidden="true" className="release-card relative w-full">
+        <div className="release-face overflow-hidden">
           <div className="flex items-center gap-2 border-b border-border px-4 py-3">
             <span className="size-2.5 rounded-full bg-border" />
             <span className="size-2.5 rounded-full bg-border" />
@@ -34,10 +34,7 @@ export function ReleaseFigure({ label }: { label: string }) {
           </div>
 
           <div className="space-y-2.5 px-5 pt-5 pb-6 text-[13px] leading-5">
-            <p
-              className="ak-release-line"
-              style={{ '--i': 0 } as CSSProperties}
-            >
+            <p className="release-line" style={{ '--i': 0 } as CSSProperties}>
               <span className="text-muted-foreground">$</span>{' '}
               <span className="text-foreground">pnpm release</span>
             </p>
@@ -45,7 +42,7 @@ export function ReleaseFigure({ label }: { label: string }) {
             {CHECKS.map(({ step, tool, result }, index) => (
               <p
                 key={step}
-                className="ak-release-line ak-term-row"
+                className="release-line term-row"
                 style={{ '--i': index + 1 } as CSSProperties}
               >
                 <span className="text-primary">✓</span>
@@ -58,11 +55,11 @@ export function ReleaseFigure({ label }: { label: string }) {
             ))}
 
             <p
-              className="ak-release-line ak-term-row"
+              className="release-line term-row"
               style={{ '--i': CHECKS.length + 1 } as CSSProperties}
             >
               <span className="flex justify-center">
-                <span className="ak-pulse-dot block size-2 rounded-full bg-primary text-primary" />
+                <span className="pulse-dot block size-2 rounded-full bg-primary text-primary" />
               </span>
               <span className="text-foreground">deploy</span>
               <span className="hidden truncate text-muted-foreground sm:block">
@@ -72,7 +69,7 @@ export function ReleaseFigure({ label }: { label: string }) {
             </p>
 
             <p
-              className="ak-release-line pt-2"
+              className="release-line pt-2"
               style={{ '--i': CHECKS.length + 2 } as CSSProperties}
             >
               <span className="text-muted-foreground">$</span>{' '}

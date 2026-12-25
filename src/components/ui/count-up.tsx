@@ -67,7 +67,7 @@ function RollingDigit({ digit, active, delay, instant }: RollingDigitProps) {
     >
       <span className="invisible">0</span>
       <span
-        className="ak-digits"
+        className="digits"
         style={{
           transform: `translateY(calc(${active ? -end : 0} * ${CELL}))`,
           transition: instant

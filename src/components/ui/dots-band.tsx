@@ -12,7 +12,7 @@ export function DotsBand({
   children: ReactNode
 }) {
   return (
-    <div className={cn('ak-dots-host', flip && 'ak-flip', soft && 'ak-soft')}>
+    <div className={cn('dots-host', flip && 'dots-flip', soft && 'dots-soft')}>
       <Halftone faded />
       {children}
     </div>

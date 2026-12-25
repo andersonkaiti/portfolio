@@ -13,7 +13,7 @@ export async function RiskSection() {
         </AnimatedText>
         <a
           href="#contact"
-          className="ak-btn inline-flex min-h-12 items-center rounded-full bg-on-signal px-7 text-base font-semibold text-[#f4f4f5] no-underline"
+          className="btn inline-flex min-h-12 items-center rounded-full bg-on-signal px-7 text-base font-semibold text-[#f4f4f5] no-underline"
         >
           {t('cta')}
         </a>

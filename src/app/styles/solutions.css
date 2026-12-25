@@ -1,12 +1,12 @@
-.ak-role {
+.role-row {
   @apply flex h-10 items-center gap-4 px-4 lg:h-11 lg:gap-6 lg:px-5;
 }
 
-.ak-bubble {
+.bubble {
   @apply w-fit max-w-[85%] rounded-2xl px-3.5 py-2.5 leading-tight text-foreground;
 }
 
-.ak-elbow::before {
+.elbow::before {
   content: "";
   position: absolute;
   bottom: 50%;

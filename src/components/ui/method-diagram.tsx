@@ -128,7 +128,7 @@ function Packet({
       fill="none"
       strokeWidth="2.6"
       strokeLinecap="round"
-      className={cn('ak-packet', tone)}
+      className={cn('diagram-packet', tone)}
       style={timing(delay, dur)}
     />
   )
@@ -162,7 +162,7 @@ function Badge({
           fill="none"
           strokeWidth="1.5"
           className={cn(
-            'ak-pulse-ring',
+            'diagram-pulse',
             ok ? 'stroke-primary' : 'stroke-destructive',
           )}
           style={timing(pulse.delay)}
@@ -374,7 +374,11 @@ function Node({
   const frame = 'flex flex-col items-center gap-2 px-3 py-2 text-center'
 
   return onTrace ? (
-    <button type="button" onClick={onTrace} className={cn(frame, 'ak-hit')}>
+    <button
+      type="button"
+      onClick={onTrace}
+      className={cn(frame, 'diagram-hit')}
+    >
       {body}
     </button>
   ) : (
@@ -463,7 +467,7 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
                 onClick={() =>
                   setPin((value) => (value === index ? -1 : index))
                 }
-                className="group ak-dotcell relative cursor-pointer overflow-hidden bg-background text-left"
+                className="group dotcell relative cursor-pointer overflow-hidden bg-background text-left"
                 data-active={active}
               >
                 <span
@@ -659,7 +663,7 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
               onMouseLeave={() => setHover(-1)}
               onFocus={() => setHover(group)}
               onBlur={() => setHover(-1)}
-              className={cn('ak-hit absolute', box)}
+              className={cn('diagram-hit absolute', box)}
             />
           ))}
         </div>
@@ -700,7 +704,7 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
             type="button"
             aria-label={steps[1]?.tag}
             onClick={() => run('hub')}
-            className="ak-hit relative size-36"
+            className="diagram-hit relative size-36"
           >
             <svg
               viewBox="-72 -72 144 144"

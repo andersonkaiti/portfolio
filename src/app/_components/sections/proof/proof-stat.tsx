@@ -23,14 +23,12 @@ export function ProofStat({
         <Figure />
       </div>
       <div className="relative flex items-start gap-5 p-6 md:px-10 md:pb-10">
-        <strong className="ak-stat">
+        <strong className="stat">
           <CountUp value={value} />
         </strong>
         <div className="min-w-0 pt-1">
           <div className="text-[17px] leading-tight font-semibold">{label}</div>
-          <div className={cn('ak-stat-note', jetBrainsMono.className)}>
-            {note}
-          </div>
+          <div className={cn('stat-note', jetBrainsMono.className)}>{note}</div>
         </div>
       </div>
     </FigureCard>

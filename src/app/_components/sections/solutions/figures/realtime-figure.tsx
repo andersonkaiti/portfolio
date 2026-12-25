@@ -18,13 +18,13 @@ export function RealtimeFigure() {
       <div className="relative flex h-28 shrink-0 items-center justify-center lg:h-50">
         <i className="absolute inset-y-0 w-px bg-foreground/15" />
         <i
-          className="ak-beam top-0 h-6 w-0.5 [--y:88px] lg:[--y:176px]"
+          className="fig-beam top-0 h-6 w-0.5 [--y:88px] lg:[--y:176px]"
           style={{ '--t': '.8s', '--d': '.4s' } as CSSProperties}
         />
-        <span className="ak-fig-raised relative grid size-14 place-items-center rounded-2xl text-primary">
+        <span className="fig-raised relative grid size-14 place-items-center rounded-2xl text-primary">
           <Zap className="size-6 fill-current" />
           <i
-            className="ak-ping"
+            className="fig-ping"
             style={{ '--d': '.7s', '--s': '1.35' } as CSSProperties}
           />
         </span>
@@ -58,7 +58,7 @@ async function Client({
   return (
     <div
       className={cn(
-        'ak-fig-raised shrink-0 rounded-xl text-[13px] lg:text-sm',
+        'fig-raised shrink-0 rounded-xl text-[13px] lg:text-sm',
         className,
       )}
     >
@@ -71,9 +71,9 @@ async function Client({
         {MESSAGES.map(({ key, from }, index) => (
           <div
             className={cn(
-              'ak-bubble',
+              'bubble',
               from === name ? 'ml-auto bg-primary/15' : 'bg-foreground/8',
-              index === MESSAGES.length - 1 && 'ak-msg',
+              index === MESSAGES.length - 1 && 'fig-msg',
             )}
             key={key}
             style={

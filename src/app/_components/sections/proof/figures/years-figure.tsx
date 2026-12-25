@@ -15,7 +15,7 @@ export async function YearsFigure() {
           className={cn(
             'flex items-center gap-4 px-4',
             index === 0
-              ? 'ak-fig-raised relative z-10 h-16 rounded-xl'
+              ? 'fig-raised relative z-10 h-16 rounded-xl'
               : 'h-11 text-muted-foreground',
             TONES[index],
           )}
@@ -23,7 +23,7 @@ export async function YearsFigure() {
         >
           <span
             className={cn(
-              'ak-lit w-14 font-display text-[22px] leading-none font-bold tracking-[-0.03em] tabular-nums',
+              'fig-lit w-14 font-display text-[22px] leading-none font-bold tracking-[-0.03em] tabular-nums',
               index === 0 && 'text-primary',
             )}
             style={
@@ -44,7 +44,7 @@ export async function YearsFigure() {
           </span>
           {index === 0 && (
             <i
-              className="ak-ping"
+              className="fig-ping"
               style={{ '--d': '.85s', '--s': '1.08' } as CSSProperties}
             />
           )}

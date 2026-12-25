@@ -25,7 +25,7 @@ export function ProjectPlaceholder() {
       style={DOTS}
     >
       {CORNERS.map((corner) => (
-        <span key={corner} className={`ak-cross ${corner}`} />
+        <span key={corner} className={`cross ${corner}`} />
       ))}
 
       <span className="absolute inset-x-0 top-1/2 h-px bg-border" />

@@ -10,7 +10,7 @@ import { getTopicLogo } from './topic-to-logo'
 const VISIBLE_TOPICS = 6
 
 const BUTTON =
-  'ak-btn inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold no-underline'
+  'btn inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold no-underline'
 
 interface ProjectDetailsProps {
   name: string
@@ -75,7 +75,7 @@ export function ProjectDetails({
       {techs.length > 0 && (
         <ul className="mt-5 flex list-none flex-wrap gap-1.5 p-0">
           {visible.map(({ topic, logo }) => (
-            <li key={topic} className="ak-chip">
+            <li key={topic} className="chip">
               <TopicLogoImage logo={logo} topic={topic} size={14} />
               {formatTopic(topic)}
             </li>

@@ -35,7 +35,7 @@ export async function OrganizationsFigure() {
         ))}
 
         <i
-          className="ak-beam ak-sweep"
+          className="fig-beam fig-sweep"
           style={{ '--x': '100%', '--t': '1.8s' } as CSSProperties}
         />
         <div className="relative space-y-3.5 pt-7">

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const COMPONENT_CLASSES = ['ak-skeleton', 'ak-digits']
+const COMPONENT_CLASSES = ['skeleton', 'digits']
 
 test.describe('Stylesheets', () => {
   test('define every component class the homepage markup uses', async ({
@@ -29,6 +29,6 @@ test.describe('Stylesheets', () => {
       expect(html).toContain(`class="${name}`)
       expect(css.includes(`.${name}{`), `.${name} rule`).toBe(true)
     }
-    expect(css.includes('.ak-digit{'), 'stale .ak-digit rule').toBe(false)
+    expect(css.includes('.digit{'), 'stale .digit rule').toBe(false)
   })
 })

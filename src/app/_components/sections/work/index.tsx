@@ -43,7 +43,7 @@ export async function WorkSection() {
                   <li key={item} className="flex gap-2.5">
                     <svg
                       aria-hidden="true"
-                      className="ak-tick mt-[5px] size-[18px] shrink-0 text-primary"
+                      className="tick mt-[5px] size-[18px] shrink-0 text-primary"
                       fill="none"
                       stroke="currentColor"
                       strokeLinecap="round"

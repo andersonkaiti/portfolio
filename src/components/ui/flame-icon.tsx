@@ -32,7 +32,7 @@ export function FlameIcon({ className }: { className?: string }) {
       />
       {EMBERS.map(({ x, y, delay }) => (
         <circle
-          className="ak-ember fill-signal stroke-primary"
+          className="ember fill-signal stroke-primary"
           cx={x}
           cy={y}
           key={x}

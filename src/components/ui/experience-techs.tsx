@@ -48,22 +48,22 @@ export function ExperienceTechs({ groups }: { groups: ExperienceTechGroup[] }) {
     .sort((a, b) => rank(a.skill) - rank(b.skill))
 
   return (
-    <Reveal className="ak-tech-grid">
+    <Reveal className="tech-grid">
       <ul className="grid grid-cols-4 border border-border">
         {items.map(({ skill, logo }, index) => (
           <li
             key={skill}
-            className="ak-tech group ak-dotcell"
+            className="tech group dotcell"
             style={
               {
                 '--i': (index % COLUMNS) + Math.floor(index / COLUMNS),
               } as CSSProperties
             }
           >
-            <span className="ak-tech-logo" style={TONE[skill]}>
+            <span className="tech-logo" style={TONE[skill]}>
               <TopicLogoImage logo={logo} topic={skill} size={32} />
             </span>
-            <span aria-hidden="true" className="ak-tech-name">
+            <span aria-hidden="true" className="tech-name">
               {skill}
             </span>
           </li>

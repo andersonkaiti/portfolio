@@ -3,7 +3,7 @@ import { cn } from 'cn'
 function Skeleton({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
-      className={cn('ak-skeleton', className)}
+      className={cn('skeleton', className)}
       data-slot="skeleton"
       {...props}
     />

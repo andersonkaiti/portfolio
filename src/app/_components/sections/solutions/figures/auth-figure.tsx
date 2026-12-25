@@ -35,15 +35,15 @@ export async function AuthFigure() {
         <i className="absolute top-[88px] right-27 left-44 h-px bg-foreground/20 lg:top-20 lg:right-35 lg:left-56" />
         <i className="absolute top-[88px] right-27 h-16 w-px bg-foreground/20 lg:top-20 lg:right-35" />
         <i
-          className="ak-beam top-[87px] left-44 h-0.5 w-5 [--x:24px] lg:top-[79px] lg:left-56 lg:[--x:110px]"
+          className="fig-beam top-[87px] left-44 h-0.5 w-5 [--x:24px] lg:top-[79px] lg:left-56 lg:[--x:110px]"
           style={{ '--t': '.6s', '--d': '.3s' } as CSSProperties}
         />
         <i
-          className="ak-beam top-[100px] right-27 h-5 w-0.5 [--y:36px] lg:top-[92px] lg:right-35"
+          className="fig-beam top-[100px] right-27 h-5 w-0.5 [--y:36px] lg:top-[92px] lg:right-35"
           style={{ '--t': '.6s', '--d': '.95s' } as CSSProperties}
         />
 
-        <div className="ak-fig-surface absolute top-7 left-0 w-44 rounded-xl p-4 lg:top-10 lg:w-56 lg:p-5">
+        <div className="fig-surface absolute top-7 left-0 w-44 rounded-xl p-4 lg:top-10 lg:w-56 lg:p-5">
           <div className="text-muted-foreground">{t('signIn')}</div>
           <div className="mt-3.5 space-y-2">
             {PROVIDERS.map(({ name, icon: Icon, active }) => (
@@ -63,16 +63,16 @@ export async function AuthFigure() {
           </div>
         </div>
 
-        <span className="ak-fig-raised absolute top-15 right-20 grid size-14 place-items-center rounded-2xl text-primary lg:top-[52px] lg:right-28">
+        <span className="fig-raised absolute top-15 right-20 grid size-14 place-items-center rounded-2xl text-primary lg:top-[52px] lg:right-28">
           <IconShieldCheckFilled className="size-7" />
           <i
-            className="ak-ping"
+            className="fig-ping"
             style={{ '--d': '.75s', '--s': '1.4' } as CSSProperties}
           />
         </span>
 
-        <div className="ak-fig-raised absolute top-[150px] right-0 w-56 rounded-xl lg:top-36 lg:w-72">
-          <div className="ak-role text-muted-foreground">
+        <div className="fig-raised absolute top-[150px] right-0 w-56 rounded-xl lg:top-36 lg:w-72">
+          <div className="role-row text-muted-foreground">
             <span className="mr-auto">{t('role')}</span>
             {ACTIONS.map((Icon, index) => (
               <Icon className="size-4" key={index.toString()} />
@@ -84,7 +84,7 @@ export async function AuthFigure() {
             return (
               <div
                 className={cn(
-                  'ak-role border-t border-foreground/8',
+                  'role-row border-t border-foreground/8',
                   active
                     ? 'bg-primary/8 text-foreground shadow-[inset_2px_0_0_var(--primary)]'
                     : 'text-muted-foreground',
@@ -95,7 +95,7 @@ export async function AuthFigure() {
                 {ACTIONS.map((_, index) =>
                   index < role.grants ? (
                     <IconCheck
-                      className={cn('size-4', active && 'ak-hop text-primary')}
+                      className={cn('size-4', active && 'fig-hop text-primary')}
                       key={index.toString()}
                       style={
                         active

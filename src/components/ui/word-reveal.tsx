@@ -9,9 +9,9 @@ export function WordReveal({ text, offset = 0 }: WordRevealProps) {
   return text.split(' ').map((word, index) => (
     <span key={`${offset + index}-${word}`}>
       {index > 0 && ' '}
-      <span className="ak-mask">
+      <span className="word-mask">
         <span
-          className="ak-fade-word"
+          className="fade-word"
           style={{ '--i': offset + index } as CSSProperties}
         >
           {word}

@@ -90,7 +90,7 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
                     link.href.startsWith('mailto:') ? undefined : '_blank'
                   }
                   rel="noopener noreferrer"
-                  className="ak-btn inline-flex min-h-12 items-center rounded-full border-[1.5px] border-foreground px-6 text-base font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
+                  className="btn inline-flex min-h-12 items-center rounded-full border-[1.5px] border-foreground px-6 text-base font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
                 >
                   {link.label}
                 </a>

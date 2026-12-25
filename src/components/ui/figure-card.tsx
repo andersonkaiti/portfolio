@@ -58,7 +58,7 @@ export function FigureCard({
 
   return (
     <div
-      className={cn('ak-dotcell ak-figure', className)}
+      className={cn('dotcell fig', className)}
       data-still
       onPointerMove={(event) => {
         const moved = event.movementX !== 0 || event.movementY !== 0

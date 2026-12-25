@@ -39,18 +39,18 @@ export async function PixFigure() {
     <div className="relative h-[270px] overflow-hidden">
       {['-rotate-9', '-rotate-5', 'rotate-4'].map((tilt) => (
         <div
-          className={`ak-fig-ghost top-9 left-1/2 h-72 w-52 -translate-x-1/2 origin-bottom rounded-xl ${tilt}`}
+          className={`fig-ghost top-9 left-1/2 h-72 w-52 -translate-x-1/2 origin-bottom rounded-xl ${tilt}`}
           key={tilt}
         />
       ))}
-      <div className="ak-fig-raised absolute top-9 left-1/2 h-72 w-52 -translate-x-1/2 rounded-xl p-5">
+      <div className="fig-raised absolute top-9 left-1/2 h-72 w-52 -translate-x-1/2 rounded-xl p-5">
         <div className="flex items-center justify-between text-[13px]">
           <span className="text-muted-foreground">Pix</span>
           <span className="flex items-center gap-1.5 text-primary">
             <span className="relative rounded-full">
               <Check className="size-3.5" />
               <i
-                className="ak-ping"
+                className="fig-ping"
                 style={{ '--d': '.95s', '--s': '2.2' } as CSSProperties}
               />
             </span>
@@ -77,7 +77,7 @@ export async function PixFigure() {
             ))}
           </svg>
           <i
-            className="ak-beam inset-x-0 top-0 h-0.5"
+            className="fig-beam inset-x-0 top-0 h-0.5"
             style={{ '--y': '130px', '--t': '1s' } as CSSProperties}
           />
         </div>

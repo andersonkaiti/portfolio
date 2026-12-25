@@ -27,12 +27,12 @@ export function Project({
   return (
     <ProjectReveal
       imageRadius={16}
-      className="ak-project flex flex-col gap-5"
+      className="project flex flex-col gap-5"
       image={
         <div
           className={cn(
-            'ak-project-frame group/card relative aspect-16/10 overflow-hidden rounded-2xl bg-background',
-            'ak-ring',
+            'project-frame group/card relative aspect-16/10 overflow-hidden rounded-2xl bg-background',
+            'card-ring',
           )}
         >
           {previewSrc && homepage ? (

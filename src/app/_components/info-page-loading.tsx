@@ -13,7 +13,7 @@ const CONTACT_LINKS = ['email', 'whatsapp', 'linkedin', 'github'] as const
 
 function TextBars({ text, className }: { text: string; className?: string }) {
   return (
-    <p className={cn('ak-skeleton-text', className)}>
+    <p className={cn('skeleton-text', className)}>
       <span>{text}</span>
     </p>
   )

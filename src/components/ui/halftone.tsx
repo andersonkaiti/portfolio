@@ -186,5 +186,5 @@ export function Halftone({ faded = false }: { faded?: boolean }) {
     }
   }, [faded])
 
-  return <span aria-hidden="true" className="ak-halftone" ref={ref} />
+  return <span aria-hidden="true" className="halftone" ref={ref} />
 }

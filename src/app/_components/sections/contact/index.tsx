@@ -17,12 +17,12 @@ export async function ContactSection() {
   const whatsappUrl = `https://wa.me/${t('values.whatsapp').replace(/\D/g, '')}`
 
   const outlined =
-    'ak-btn inline-flex min-h-12 items-center rounded-full border-[1.5px] border-on-signal px-7 text-base font-semibold text-on-signal no-underline hover:bg-on-signal hover:text-[#f4f4f5]'
+    'btn inline-flex min-h-12 items-center rounded-full border-[1.5px] border-on-signal px-7 text-base font-semibold text-on-signal no-underline hover:bg-on-signal hover:text-[#f4f4f5]'
 
   return (
     <ExpandSection
       id="contact"
-      className="ak-on-signal relative scroll-mt-[120px] overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal"
+      className="on-signal relative scroll-mt-[120px] overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal"
     >
       <Halftone />
       <div className="relative mx-auto w-full max-w-6xl px-6 md:px-10 pt-20 pb-12">
@@ -44,7 +44,7 @@ export async function ContactSection() {
         <Reveal delay={160} className="mt-10 flex flex-wrap gap-4">
           <a
             href={`mailto:${email}`}
-            className="ak-btn inline-flex min-h-12 items-center rounded-full bg-on-signal px-7 text-base font-semibold text-[#f4f4f5] no-underline"
+            className="btn inline-flex min-h-12 items-center rounded-full bg-on-signal px-7 text-base font-semibold text-[#f4f4f5] no-underline"
           >
             {t('emailCta')}
           </a>

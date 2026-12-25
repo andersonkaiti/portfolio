@@ -26,9 +26,9 @@ export function FaqItem({ question, answer }: FaqItemProps) {
         onOpenChange={setOpen}
         className="border-b border-dotted border-dash/80 py-[22px]"
       >
-        <CollapsibleTrigger className="ak-faq-row">
-          <span className="ak-list-row">{question}</span>
-          <span aria-hidden="true" className="ak-faq-icon">
+        <CollapsibleTrigger className="faq-row">
+          <span className="list-row">{question}</span>
+          <span aria-hidden="true" className="faq-icon">
             <motion.span
               initial={false}
               animate={{ rotate: open ? 180 : 0 }}

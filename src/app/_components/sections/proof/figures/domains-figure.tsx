@@ -17,9 +17,9 @@ export async function DomainsFigure() {
     <div className="relative h-72 overflow-hidden px-6 pt-14 md:px-10">
       <div className="flex">
         {DOMAINS.map(({ key, icon: Icon }, index) => (
-          <div className="ak-domain" key={key}>
+          <div className="domain" key={key}>
             <div
-              className="ak-slab"
+              className="slab"
               style={{ '--d': `${index * 0.12}s` } as CSSProperties}
             >
               <Icon strokeWidth={1.25} />

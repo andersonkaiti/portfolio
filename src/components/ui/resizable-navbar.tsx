@@ -93,9 +93,7 @@ export function Navbar({ children, className }: NavbarProps) {
   }, [])
 
   return (
-    <div
-      className={cn('ak-vt-nav sticky inset-x-0 top-5 z-40 w-full', className)}
-    >
+    <div className={cn('vt-nav sticky inset-x-0 top-5 z-40 w-full', className)}>
       {React.Children.map(children, (child) =>
         React.isValidElement(child)
           ? React.cloneElement(
@@ -197,7 +195,7 @@ export function NavItems({
         )}
         {items.map((item, idx) => (
           <a
-            className="ak-navlink ak-nav-in"
+            className="navlink nav-in"
             style={{ '--i': idx } as React.CSSProperties}
             aria-current={activeLink === item.link ? 'true' : undefined}
             href={item.link}
@@ -243,7 +241,7 @@ export function MobileNav({ children, className, visible }: MobileNavProps) {
       data-visible={visible ? 'true' : 'false'}
       data-mobile-nav=""
       className={cn(
-        'ak-nav-shell group/nav relative z-50 mx-auto w-full max-w-[calc(100vw-2rem)] transition-transform duration-500 data-[visible=true]:translate-y-2 lg:hidden motion-reduce:transition-none',
+        'nav-shell group/nav relative z-50 mx-auto w-full max-w-[calc(100vw-2rem)] transition-transform duration-500 data-[visible=true]:translate-y-2 lg:hidden motion-reduce:transition-none',
         EASE,
       )}
     >

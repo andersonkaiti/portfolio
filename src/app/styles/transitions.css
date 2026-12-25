@@ -30,33 +30,33 @@
   pointer-events: none;
 }
 
-.ak-vt-nav {
+.vt-nav {
   view-transition-name: site-nav;
 }
 
-.ak-vt-progress {
+.vt-progress {
   view-transition-name: scroll-progress;
 }
 
-.ak-scroll-progress {
+.scroll-progress {
   transform: scaleX(0);
 }
 
-@keyframes ak-scroll-progress {
+@keyframes scroll-progress {
   to {
     transform: scaleX(1);
   }
 }
 
 @supports (animation-timeline: scroll()) {
-  .ak-scroll-progress {
-    animation: ak-scroll-progress linear both;
+  .scroll-progress {
+    animation: scroll-progress linear both;
     animation-timeline: scroll(root);
   }
 }
 
-:root[data-theme-switching] .ak-vt-nav,
-:root[data-theme-switching] .ak-vt-progress {
+:root[data-theme-switching] .vt-nav,
+:root[data-theme-switching] .vt-progress {
   view-transition-name: none;
 }
 

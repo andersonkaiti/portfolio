@@ -67,7 +67,7 @@ export async function SolutionsSection() {
               >
                 <Figure />
               </div>
-              <div className="ak-figure-text">
+              <div className="fig-text">
                 <h3 className="inline font-sans font-semibold text-foreground">
                   {t(`${key}.title`)}.
                 </h3>{' '}

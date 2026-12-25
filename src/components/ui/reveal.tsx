@@ -57,7 +57,7 @@ export function Reveal({ delay = 0, solid, className, children }: RevealProps) {
 
   const content = (
     <div
-      className={cn('ak-reveal', solid ? 'h-full' : className)}
+      className={cn('reveal', solid ? 'h-full' : className)}
       data-shown={instant ? 'instant' : undefined}
       ref={ref}
       style={{ '--d': delay } as CSSProperties}

@@ -19,7 +19,7 @@ function Rise({
 }) {
   return (
     <div
-      className={cn('ak-rise', className)}
+      className={cn('rise', className)}
       style={{ '--d': delay } as CSSProperties}
     >
       {children}
@@ -38,7 +38,7 @@ export async function HeroSection() {
       className="relative mx-auto flex w-full max-w-6xl scroll-mt-[150px] flex-col items-center gap-y-8 px-6 md:px-10 pt-16 pb-0 text-center lg:pt-32"
       id="hero"
     >
-      <AsciiField className="ak-ascii-field absolute inset-0 -z-10 size-full opacity-40 md:opacity-90" />
+      <AsciiField className="ascii-field absolute inset-0 -z-10 size-full opacity-40 md:opacity-90" />
       <div className="flex min-w-0 max-w-3xl flex-col items-center">
         <Rise delay={100}>
           <div
@@ -47,7 +47,7 @@ export async function HeroSection() {
               jetBrainsMono.className,
             )}
           >
-            <span className="ak-pulse-dot block size-2 rounded-full bg-primary text-primary" />
+            <span className="pulse-dot block size-2 rounded-full bg-primary text-primary" />
             {t('available')}
           </div>
         </Rise>
@@ -80,7 +80,7 @@ export async function HeroSection() {
         >
           <a
             href="#contact"
-            className="ak-btn group inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-[15px] font-semibold text-on-signal no-underline"
+            className="btn group inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 text-[15px] font-semibold text-on-signal no-underline"
           >
             {t('cta')}
             <ArrowRight
@@ -93,7 +93,7 @@ export async function HeroSection() {
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ak-btn inline-flex h-12 items-center gap-2 rounded-full border border-foreground/25 px-6 text-[15px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
+            className="btn inline-flex h-12 items-center gap-2 rounded-full border border-foreground/25 px-6 text-[15px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
           >
             {t('linkedin')}
             <ArrowUpRight aria-hidden="true" className="size-4" />

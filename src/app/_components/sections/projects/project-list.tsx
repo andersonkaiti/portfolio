@@ -32,7 +32,7 @@ export async function ProjectList({ projects }: ProjectListProps) {
           <Link
             href="/projects"
             prefetch
-            className="ak-btn inline-flex min-h-16 items-center gap-3.5 rounded-full border-[1.5px] border-foreground px-8 text-[17px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
+            className="btn inline-flex min-h-16 items-center gap-3.5 rounded-full border-[1.5px] border-foreground px-8 text-[17px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
           >
             {t('viewAll')}
             <ArrowRight aria-hidden="true" className="size-5" />

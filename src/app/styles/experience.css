@@ -1,9 +1,9 @@
-.ak-live-row {
+.live-row {
   position: relative;
   overflow-x: clip;
 }
 
-.ak-tech {
+.tech {
   --spring: linear(
     0,
     0.0794,
@@ -30,15 +30,15 @@
   @apply relative flex h-[5.5rem] items-center justify-center overflow-hidden border-border bg-background;
 }
 
-.ak-tech:not(:nth-child(4n)) {
+.tech:not(:nth-child(4n)) {
   @apply border-r;
 }
 
-.ak-tech:nth-child(n + 5) {
+.tech:nth-child(n + 5) {
   @apply border-t;
 }
 
-.ak-tech-logo {
+.tech-logo {
   position: relative;
   display: flex;
   opacity: 0.6;
@@ -46,31 +46,31 @@
   transition-property: transform, opacity, filter;
 }
 
-.ak-tech-name {
+.tech-name {
   @apply absolute inset-x-0 top-[55px] text-center text-[13px] leading-4 font-semibold;
   opacity: 0;
   transition: opacity 0.4s var(--spring);
 }
 
 @media (hover: hover) {
-  .ak-tech:hover > .ak-tech-logo {
+  .tech:hover > .tech-logo {
     opacity: 1;
     transform: translateY(-11px);
   }
 
-  .ak-tech:hover > .ak-tech-name {
+  .tech:hover > .tech-name {
     opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ak-tech-logo,
-  .ak-tech-name {
+  .tech-logo,
+  .tech-name {
     transition: none;
   }
 }
 
-@keyframes ak-tech-in {
+@keyframes tech-in {
   from {
     opacity: 0;
     transform: translateY(10px) scale(0.5);
@@ -78,50 +78,50 @@
 }
 
 @media (scripting: enabled) {
-  .ak-tech-grid.ak-reveal:not([data-shown]) {
+  .tech-grid.reveal:not([data-shown]) {
     opacity: 1;
   }
 
-  .ak-tech-grid:not([data-shown]) img {
+  .tech-grid:not([data-shown]) img {
     opacity: 0;
   }
 }
 
-.ak-tech-grid.ak-reveal[data-shown=""] {
+.tech-grid.reveal[data-shown=""] {
   animation: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ak-tech-grid[data-shown=""] img {
-    animation: ak-tech-in 0.55s cubic-bezier(0.34, 1.4, 0.64, 1)
+  .tech-grid[data-shown=""] img {
+    animation: tech-in 0.55s cubic-bezier(0.34, 1.4, 0.64, 1)
       calc(120ms + var(--i, 0) * 80ms) backwards;
   }
 }
 
-.ak-stack {
+.tech-stack {
   @apply flex flex-wrap gap-x-6 gap-y-3 pt-1 text-[14px] leading-none text-body;
 }
 
-.ak-stack li {
+.tech-stack li {
   @apply flex items-center gap-2 transition-colors duration-400 ease-out;
 }
 
-.ak-stack img {
+.tech-stack img {
   transition: filter 0.4s ease-out;
 }
 
-.group:hover .ak-stack li {
+.group:hover .tech-stack li {
   @apply text-foreground;
 }
 
 @media (hover: hover) {
-  .ak-tech:not(:hover) > .ak-tech-logo,
-  .group:not(:hover) .ak-stack img {
+  .tech:not(:hover) > .tech-logo,
+  .group:not(:hover) .tech-stack img {
     filter: grayscale(1) brightness(var(--tone-light, 1)) !important;
   }
 
-  .dark .ak-tech:not(:hover) > .ak-tech-logo,
-  .dark .group:not(:hover) .ak-stack img {
+  .dark .tech:not(:hover) > .tech-logo,
+  .dark .group:not(:hover) .tech-stack img {
     filter: grayscale(1) brightness(var(--tone-dark, 1.5)) !important;
   }
 }

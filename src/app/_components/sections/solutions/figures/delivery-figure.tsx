@@ -44,19 +44,19 @@ export async function DeliveryFigure() {
     <div className="relative h-[330px] overflow-hidden px-6 pt-10 text-sm">
       <div className="mx-auto w-fit">
         <div className="flex items-center gap-3 font-medium text-foreground">
-          <span className="ak-fig-raised grid size-8 place-items-center rounded-full">
+          <span className="fig-raised grid size-8 place-items-center rounded-full">
             <Package className="size-4" />
           </span>
           {t('order')}
         </div>
         <div className="relative ml-4 border-l border-foreground/15 pl-6">
           <i
-            className="ak-beam top-0 -left-[1.5px] h-8 w-0.5"
+            className="fig-beam top-0 -left-[1.5px] h-8 w-0.5"
             style={{ '--y': '190px', '--t': '1.3s' } as CSSProperties}
           />
           {APPS.map(({ key, icon: Icon, steps }) => (
             <div className="pt-4" key={key}>
-              <div className="ak-elbow relative flex items-center gap-2.5 text-foreground [--reach:25px]">
+              <div className="elbow relative flex items-center gap-2.5 text-foreground [--reach:25px]">
                 <Icon className="size-4 text-muted-foreground" />
                 {t(key)}
               </div>
@@ -64,7 +64,7 @@ export async function DeliveryFigure() {
                 {steps.map((step) => (
                   <div
                     className={cn(
-                      'ak-elbow relative mt-2.5 flex items-center gap-2.5 [--reach:21px]',
+                      'elbow relative mt-2.5 flex items-center gap-2.5 [--reach:21px]',
                       step.state === 'active'
                         ? 'text-foreground'
                         : 'text-muted-foreground',
@@ -97,7 +97,7 @@ function Status({ state, at }: { state: State; at?: string }) {
     >
       {at && (
         <i
-          className="ak-ping"
+          className="fig-ping"
           style={{ '--d': at, '--s': '2.2' } as CSSProperties}
         />
       )}

@@ -11,7 +11,7 @@ export function HubDeco({ className, skeleton = false }: HubDecoProps) {
   return (
     <div
       aria-hidden="true"
-      className={cn(skeleton && 'ak-skeleton-figure', className)}
+      className={cn(skeleton && 'skeleton-figure', className)}
     >
       <Hub
         aria-hidden="true"

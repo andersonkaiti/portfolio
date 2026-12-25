@@ -85,8 +85,8 @@ export function WorkExperience({
             <div
               key={pos.id}
               className={cn(
-                'group ak-dotcell relative overflow-hidden bg-background p-8 md:p-10',
-                exp.isCurrentEmployer && 'ak-live-row',
+                'group dotcell relative overflow-hidden bg-background p-8 md:p-10',
+                exp.isCurrentEmployer && 'live-row',
               )}
             >
               <Reveal className="relative flex flex-col gap-4">
@@ -104,7 +104,7 @@ export function WorkExperience({
                     {exp.isCurrentEmployer && (
                       <span
                         aria-hidden="true"
-                        className="ak-pulse-dot block size-2 shrink-0 rounded-full bg-primary text-primary"
+                        className="pulse-dot block size-2 shrink-0 rounded-full bg-primary text-primary"
                       />
                     )}
                     {pos.employmentPeriod}
@@ -113,13 +113,13 @@ export function WorkExperience({
                 <p className="text-muted-foreground">{exp.companyName}</p>
 
                 {pos.description && (
-                  <div className="ak-prose">
+                  <div className="rich-text">
                     <ReactMarkdown>{pos.description}</ReactMarkdown>
                   </div>
                 )}
 
                 {stack.length > 0 && (
-                  <ul className="ak-stack">
+                  <ul className="tech-stack">
                     {stack.map(({ skill, logo }) => (
                       <li key={skill} style={TONE[skill]}>
                         <TopicLogoImage logo={logo} topic="" size={18} />

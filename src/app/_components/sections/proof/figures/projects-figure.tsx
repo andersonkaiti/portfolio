@@ -82,17 +82,17 @@ export function ProjectsFigure() {
         <defs>
           {['face', 'rim', 'face-on', 'rim-on'].map((tone) => (
             <linearGradient id={`pj-${tone}`} key={tone} x2="1" y2="1">
-              <stop className={`ak-slab-${tone}`} />
-              <stop className={`ak-slab-${tone} ak-slab-end`} offset="1" />
+              <stop className={`slab-${tone}`} />
+              <stop className={`slab-${tone} slab-end`} offset="1" />
             </linearGradient>
           ))}
           <radialGradient id="pj-shade">
-            <stop className="ak-slab-shade" />
-            <stop className="ak-slab-shade" offset="1" stopOpacity="0" />
+            <stop className="slab-shade" />
+            <stop className="slab-shade" offset="1" stopOpacity="0" />
           </radialGradient>
           {['', '-on'].map((tone) => (
             <g id={`pj${tone}`} key={tone}>
-              <g className={`ak-slab-side${tone}`}>
+              <g className={`slab-side${tone}`}>
                 <rect {...TOP} transform={`translate(0 ${DEPTH}) ${ISO}`} />
                 <path d={`M-${SPAN} 0h${SPAN * 2}v${DEPTH}h-${SPAN * 2}z`} />
               </g>
@@ -121,15 +121,13 @@ export function ProjectsFigure() {
               transform={`translate(0 -${lift})${id === LIT ? ' scale(1.22)' : ''}`}
             >
               <g
-                className="ak-slab"
+                className="slab"
                 style={{ '--d': `${order * 0.09}s` } as CSSProperties}
               >
                 <use href={id === LIT ? '#pj-on' : '#pj'} />
                 <use
                   className={
-                    id === LIT
-                      ? 'ak-slab-glyph stroke-primary'
-                      : 'ak-slab-glyph'
+                    id === LIT ? 'slab-glyph stroke-primary' : 'slab-glyph'
                   }
                   href={`#pj-${kind}`}
                 />

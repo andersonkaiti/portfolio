@@ -18,7 +18,7 @@ export async function RankingFigure() {
   return (
     <div className="relative h-[270px] overflow-hidden">
       <div className="relative mx-auto h-full max-w-sm text-sm">
-        <div className="ak-fig-surface absolute inset-x-10 top-7 bottom-0 rounded-t-xl px-4 pt-2 md:inset-x-12">
+        <div className="fig-surface absolute inset-x-10 top-7 bottom-0 rounded-t-xl px-4 pt-2 md:inset-x-12">
           {ABOVE.map((row) => (
             <Row key={row.rank} {...row} />
           ))}
@@ -29,7 +29,7 @@ export async function RankingFigure() {
 
         <Buzz className="left-1 md:left-3" />
         <Buzz className="right-1 -scale-x-100 md:right-3" />
-        <div className="ak-fig-raised absolute inset-x-6 top-[122px] flex h-17 items-center gap-3 rounded-2xl px-4 md:inset-x-8">
+        <div className="fig-raised absolute inset-x-6 top-[122px] flex h-17 items-center gap-3 rounded-2xl px-4 md:inset-x-8">
           <span className="relative grid size-10 shrink-0 place-items-center font-display text-base font-bold text-foreground">
             <svg
               className="absolute inset-0 -rotate-90 fill-none stroke-3"
@@ -52,7 +52,7 @@ export async function RankingFigure() {
             <div className="font-medium text-foreground">{t('you')}</div>
             <div className="mt-2 flex items-center gap-1 text-xs leading-none whitespace-nowrap text-primary">
               <ArrowUp
-                className="ak-hop size-3"
+                className="fig-hop size-3"
                 strokeWidth={2.5}
                 style={{ '--d': '.5s' } as CSSProperties}
               />
@@ -63,13 +63,13 @@ export async function RankingFigure() {
             840
           </span>
           <i
-            className="ak-ping"
+            className="fig-ping"
             style={{ '--d': '.4s', '--s': '1.05' } as CSSProperties}
           />
         </div>
 
         <div
-          className="ak-fig-raised ak-msg absolute right-6 bottom-4 flex items-center gap-2 rounded-full py-2.5 pr-4 pl-3 text-xs leading-none text-foreground md:right-8"
+          className="fig-raised fig-msg absolute right-6 bottom-4 flex items-center gap-2 rounded-full py-2.5 pr-4 pl-3 text-xs leading-none text-foreground md:right-8"
           style={{ '--t': '1.8s' } as CSSProperties}
         >
           <Heart className="size-3.5 fill-primary text-primary" />
@@ -113,12 +113,12 @@ function Buzz({ className }: { className: string }) {
       viewBox="0 0 16 36"
     >
       <path
-        className="ak-lit"
+        className="fig-lit"
         d="M13 8q-4 10 0 20"
         style={{ '--d': '.4s' } as CSSProperties}
       />
       <path
-        className="ak-lit"
+        className="fig-lit"
         d="M6 4q-6 14 0 28"
         opacity=".6"
         style={{ '--d': '.55s' } as CSSProperties}

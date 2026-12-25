@@ -184,13 +184,13 @@ export function NavigationBar() {
       {/* Mobile Navigation */}
       <MobileNav>
         <MobileNavHeader>
-          <div className="ak-nav-start">
+          <div className="nav-start">
             <MobileNavToggle
               isOpen={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             />
           </div>
-          <div className="ak-nav-end flex items-center gap-1">
+          <div className="nav-end flex items-center gap-1">
             <LanguageToggle />
             <DarkModeButton />
           </div>
@@ -202,7 +202,7 @@ export function NavigationBar() {
         >
           {navItems.map((item: NavItem, index: number) => (
             <motion.a
-              className="ak-navlink-m"
+              className="navlink-m"
               aria-current={activeLink === item.link ? 'true' : undefined}
               {...entrance(index)}
               href={item.link}
