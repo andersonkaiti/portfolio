@@ -12,10 +12,11 @@ const ACRONYMS = new Set([
 ])
 
 const SPECIAL: Record<string, string> = {
+  csharp: 'C#',
   dynamodb: 'DynamoDB',
   javascript: 'JavaScript',
   nextjs: 'Next.js',
-  nodejs: 'NodeJS',
+  nodejs: 'Node.js',
   postgresql: 'PostgreSQL',
   tailwindcss: 'Tailwind CSS',
   typescript: 'TypeScript',
