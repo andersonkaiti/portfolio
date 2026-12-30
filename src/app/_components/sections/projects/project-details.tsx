@@ -3,7 +3,9 @@ import { formatTitle } from '@utils/format-title'
 import { formatTopic } from '@utils/format-topic'
 import { cn } from 'cn'
 import dayjs from 'dayjs'
+import 'dayjs/locale/pt-br'
 import { ArrowUpRight } from 'lucide-react'
+import { useLocale } from 'next-intl'
 import { TopicLogoImage } from './topic-logo-image'
 import { getTopicLogo } from './topic-to-logo'
 
@@ -37,6 +39,7 @@ export function ProjectDetails({
   as: Heading = 'h3',
   size = 'md',
 }: ProjectDetailsProps) {
+  const isPortuguese = useLocale() === 'pt-BR'
   const title = formatTitle(name)
   const updated = dayjs(updatedAt)
   const techs = topics.flatMap((topic) => {
@@ -54,7 +57,9 @@ export function ProjectDetails({
         dateTime={updated.format('YYYY-MM')}
         className="text-sm text-muted-foreground"
       >
-        {updated.format('MMM YYYY')}
+        {isPortuguese
+          ? updated.locale('pt-br').format('MMM[.] YYYY')
+          : updated.format('MMM YYYY')}
       </time>
 
       <Heading
