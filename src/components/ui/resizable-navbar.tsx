@@ -174,7 +174,7 @@ export function NavItems({
   return (
     <div
       className={cn(
-        'hidden flex-row items-center text-sm font-medium lg:flex',
+        'hidden flex-row items-center text-[13px] font-medium lg:flex xl:text-sm',
         className,
       )}
     >
