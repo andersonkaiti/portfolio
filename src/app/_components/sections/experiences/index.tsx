@@ -25,11 +25,7 @@ export async function ExperiencesSection() {
       </div>
 
       <div className="border-y border-border/70">
-        <WorkExperience
-          experiences={experiences}
-          heading={title}
-          subtitle={t('subtitle')}
-        />
+        <WorkExperience experiences={experiences} heading={title} />
       </div>
     </section>
   )

@@ -67,15 +67,11 @@ async function homeMarkdown(): Promise<string> {
     .join('\n\n')
 
   const proof = ['1', '2', '3', '4']
-    .map(
-      (n) =>
-        `- **${t(`proof.stat${n}Value`)} ${t(`proof.stat${n}Label`)}**: ${t(`proof.stat${n}Note`)}`,
-    )
+    .map((n) => {
+      const value = n === '2' ? '' : `${t(`proof.stat${n}Value`)} `
+      return `- **${value}${t(`proof.stat${n}Label`)}**: ${t(`proof.stat${n}Note`)}`
+    })
     .join('\n')
-
-  const objections = ['1', '2', '3', '4']
-    .map((n) => `**${t(`objections.q${n}`)}** ${t(`objections.a${n}`)}`)
-    .join('\n\n')
 
   const faq = ['1', '2', '3', '4', '5', '6']
     .map((n) => `**${t(`faq.q${n}`)}** ${t(`faq.a${n}`)}`)
@@ -106,12 +102,6 @@ ${proof}
 ## ${t('work.title')}
 
 ${list('work', ['i1', 'i2', 'i3', 'i4', 'i5', 'i6'])}
-
-- ${t('work.bonus')}: ${t('work.bonusValue')}
-
-## ${t('objections.title')}
-
-${objections}
 
 ## ${t('faq.title')}
 

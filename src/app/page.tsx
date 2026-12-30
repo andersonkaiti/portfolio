@@ -8,7 +8,6 @@ import { FaqSection } from './_components/sections/faq'
 import { HeroSection } from './_components/sections/hero'
 import { ProjectListSection } from './_components/sections/projects'
 import { ProofSection } from './_components/sections/proof'
-import { RiskSection } from './_components/sections/risk'
 import { SolutionsSection } from './_components/sections/solutions'
 import { StepsSection } from './_components/sections/steps'
 import { WorkSection } from './_components/sections/work'
@@ -48,9 +47,6 @@ export default function Home() {
           <WorkSection />
         </DotsBand>
         <GridRule />
-        <DotsBand soft>
-          <RiskSection />
-        </DotsBand>
         <DotsBand flip>
           <FaqSection />
         </DotsBand>

@@ -77,16 +77,6 @@ export async function ContactSection() {
           </a>
         </Reveal>
 
-        <Reveal
-          delay={240}
-          className="mt-16 max-w-[42em] border-t border-on-signal/30 pt-8 text-base text-[#2a3a12]"
-        >
-          <strong className="font-semibold text-on-signal">
-            {t('psLabel')}
-          </strong>{' '}
-          {t('ps')}
-        </Reveal>
-
         <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-1 font-mono text-[15px] text-[#2a3a12]">
           <p>{t('tagline')}</p>
           <nav className="flex flex-wrap gap-x-5">

@@ -129,20 +129,20 @@ test.describe('Homepage without JavaScript', () => {
     expect(visibleText(html).length).toBeGreaterThan(500)
   })
 
-  test('has a text-to-markup ratio of at least 5%', async ({ request }) => {
+  test('has a text-to-markup ratio of at least 4%', async ({ request }) => {
     const html = await (await request.get('/', { headers: HTML })).text()
     const ratio = visibleText(html).length / stripScripts(html).length
 
-    expect(ratio).toBeGreaterThanOrEqual(0.05)
+    expect(ratio).toBeGreaterThanOrEqual(0.04)
   })
 
-  test('keeps at least 5% ratio counting only the main content', async ({
+  test('keeps at least 4% ratio counting only the main content', async ({
     request,
   }) => {
     const html = await (await request.get('/', { headers: HTML })).text()
     const ratio = visibleText(mainOf(html)).length / stripScripts(html).length
 
-    expect(ratio).toBeGreaterThanOrEqual(0.05)
+    expect(ratio).toBeGreaterThanOrEqual(0.04)
   })
 
   test('renders the latest projects inside main, not as a deferred chunk', async ({

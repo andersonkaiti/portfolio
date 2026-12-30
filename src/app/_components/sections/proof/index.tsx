@@ -53,7 +53,7 @@ export async function ProofSection() {
             <Reveal key={key} solid delay={(index % 3) * 80} className={span}>
               <ProofStat
                 figure={figure}
-                value={t(`${key}Value`)}
+                value={key === 'stat2' ? undefined : t(`${key}Value`)}
                 label={t(`${key}Label`)}
                 note={t(`${key}Note`)}
               />

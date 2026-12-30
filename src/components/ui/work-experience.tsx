@@ -27,7 +27,6 @@ export type ExperienceItemType = {
 export type WorkExperienceProps = React.HTMLAttributes<HTMLDivElement> & {
   experiences: ExperienceItemType[]
   heading: React.ReactNode
-  subtitle: string
 }
 
 const toTopic = (skill: string) =>
@@ -42,7 +41,6 @@ const withLogo = (skills: string[]) =>
 export function WorkExperience({
   experiences,
   heading,
-  subtitle,
   className,
 }: WorkExperienceProps) {
   const rows = experiences.flatMap((exp) =>
@@ -68,9 +66,6 @@ export function WorkExperience({
               className="text-balance text-[clamp(24px,2.8vw,34px)] leading-[1.05] font-bold tracking-[-0.03em]"
             >
               {heading}
-            </p>
-            <p className="max-w-[26em] text-base leading-7 text-body">
-              {subtitle}
             </p>
           </Reveal>
           <ExperienceTechs groups={groups} />

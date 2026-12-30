@@ -94,7 +94,6 @@
   "experiences": {
     "label": "Experiência",
     "title": "Experiência <accent>profissional</accent>",
-    "subtitle": "Minha trajetória construindo tecnologia de ponta",
     "borebi": {
       "companyName": "Prefeitura Municipal de Borebi",
       "title": "Estagiário de Desenvolvimento Full Stack",
@@ -157,9 +156,7 @@
       "github": "andersonkaiti"
     },
     "emailCta": "Me envie um e-mail",
-    "whatsappCta": "WhatsApp",
-    "psLabel": "P.S.",
-    "ps": "857 requisições viraram 77. O LCP foi de 2,4 s para 0,6 s. Posso fazer o mesmo tipo de trabalho no seu produto, e estou disponível agora."
+    "whatsappCta": "WhatsApp"
   },
   "metadata": {
     "home": {
@@ -221,9 +218,8 @@
     "stat1Value": "3",
     "stat1Label": "Organizações",
     "stat1Note": "Funprev Bauru · Prefeitura de Borebi · Solid Tech",
-    "stat2Value": "4+",
-    "stat2Label": "Anos desenvolvendo",
-    "stat2Note": "Web e mobile",
+    "stat2Label": "Trajetória",
+    "stat2Note": "De 2022 até hoje",
     "stat3Value": "20+",
     "stat3Label": "Projetos entregues",
     "stat3Note": "Sistemas internos, apps e AWS",
@@ -263,27 +259,8 @@
     "i2": "Autenticação e controle de acesso bem feitos",
     "i3": "Testes e desempenho mensurável",
     "i4": "Experiência em AWS serverless, com repositórios públicos para provar",
-    "bonus": "Bônus",
-    "bonusValue": "Uma tarefa pequena ou 30 min de pair antes de você decidir",
-    "cost": "Custo para testar",
-    "costValue": "R$ 0",
     "i5": "Comunicação pronta para o inglês",
     "i6": "Disponível agora, remoto ou híbrido"
-  },
-  "objections": {
-    "title": "Respostas diretas",
-    "q1": "“Mas você é júnior.”",
-    "a1": "Verdade, e por isso mostro números em vez de adjetivos. Em menos de dois anos entreguei em três organizações, e um projeto reduziu o LCP em 75%.",
-    "q2": "“Estágio no setor público não é produção ‘de verdade’.”",
-    "a2": "São usuários reais, deploys reais e manutenção real. Conduzo deploy e manutenção evolutiva em produção, com mais de 50 rotas e RBAC.",
-    "q3": "“Você consegue trabalhar com uma equipe internacional?”",
-    "a3": "Inglês C1, evoluindo para C2, e confortável com trabalho remoto.",
-    "q4": "“Você só faz front-end?”",
-    "a4": "Não. Back-ends em Fastify e Node, PostgreSQL com Prisma/Drizzle e pipelines em AWS Lambda estão todos no meu GitHub."
-  },
-  "risk": {
-    "text": "Ainda em dúvida? Eu apresento qualquer projeto do meu GitHub, ao vivo. Arquitetura, trade-offs e o que eu mudaria. Peça uma sessão de 30 minutos.",
-    "cta": "Vamos conversar"
   },
   "faq": {
     "title": "FAQ",
