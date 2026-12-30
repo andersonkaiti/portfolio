@@ -4,7 +4,7 @@
     "contributions": "{count, plural, =0 {No contributions} one {# contribution} other {# contributions}}"
   },
   "nav": {
-    "method": "My method",
+    "method": "Performance",
     "proof": "Proof",
     "work": "Work with me",
     "solutions": "What I build",
@@ -18,8 +18,8 @@
     "available": "Available for work",
     "title": "Anderson Kaiti",
     "headlinePre": "Full-Stack Developer.",
-    "headlineAccent": "Code that survives the next release.",
-    "subtitle": "React, Next.js and Node.js in TypeScript, with authentication, AWS serverless and automated tests from day one.",
+    "headlineAccent": "From front end to deploy, in TypeScript.",
+    "subtitle": "I work with React, Next.js, Node.js, AWS serverless and automated tests.",
     "cta": "Let's talk",
     "linkedin": "LinkedIn",
     "artLabel": "Terminal running a release: lint, type check, Vitest tests and the build pass, then the site deploys to production",
@@ -28,15 +28,15 @@
   "solutions": {
     "title": "What I build",
     "s1": {
-      "title": "High-Performance Full-Stack Interfaces",
-      "desc": "React/Next.js front ends over typed Node.js APIs, validated end to end with Zod."
+      "title": "Full-stack web apps",
+      "desc": "React and Next.js front ends with typed Node.js APIs and Zod validation."
     },
     "s2": {
-      "title": "Real-Time Apps",
+      "title": "Real-time chat",
       "desc": "WebSocket chat with a React front end and a serverless AWS back end."
     },
     "s3": {
-      "title": "Gamification & Engagement",
+      "title": "Gamification",
       "desc": "Haptics, feeds and rankings in a health and fitness platform."
     },
     "s4": {
@@ -45,7 +45,7 @@
     },
     "s5": {
       "title": "Logistics & Tracking",
-      "desc": "The full logistics flow: customer app, control panel and delivery-person interface."
+      "desc": "Customer app, control panel and courier interface."
     },
     "s6": {
       "title": "Authentication & Security",
@@ -99,25 +99,25 @@
       "title": "Full Stack Development Intern",
       "employmentType": "Internship",
       "employmentPeriod": "Apr 2026 – Present",
-      "description": "- Cut duplicated code and maintenance by unifying 3 of 4 internal **Laravel** systems into one app.\n- Gave staff one **React + TypeScript** (**Inertia.js**) interface over **13 entities** and **50+ routes**, with auth, RBAC and validation.\n- Replaced paper-based public workflows with digital ones, now running in production."
+      "description": "- Unified 3 of 4 internal **Laravel** systems into one app, with less duplicated code and maintenance.\n- Built a single **React + TypeScript** (**Inertia.js**) interface for **13 entities** and **50+ routes**, with auth, RBAC and validation.\n- Digitized public processes that used to run on paper. They are now in production."
     },
     "solidTech": {
       "title": "Full Stack Developer",
       "employmentType": "Freelance",
       "employmentPeriod": "Feb 2026 – Apr 2026",
-      "description": "- Delivered B2B dashboards with **Pix** checkout and logistics apps on **Node.js/Prisma**."
+      "description": "- Built B2B dashboards with **Pix** checkout and logistics apps on **Node.js/Prisma**."
     },
     "funprev": {
       "title": "IT Internship",
       "employmentType": "Internship",
       "employmentPeriod": "Nov 2024 – Nov 2025",
-      "description": "- Kept internal web systems (**PHP**/**JavaScript** on **PostgreSQL**) maintained, and the network and devices stable and secure."
+      "description": "- Maintained internal web systems (**PHP** and **JavaScript**, with **PostgreSQL**) and looked after the network and devices."
     }
   },
   "projects": {
     "label": "Projects",
     "title": "Projects",
-    "subtitle": "Some of the projects I have developed along my journey",
+    "subtitle": "Public projects from my GitHub, newest first.",
     "count": "{count} projects",
     "viewAll": "View all projects",
     "search": "Search projects...",
@@ -140,8 +140,8 @@
   },
   "footer": {
     "label": "Contact",
-    "title": "Picture your next release shipping without the 2 a.m. surprises.",
-    "subtitle": "Let's work together.",
+    "title": "Shall we talk?",
+    "subtitle": "Write to me about the role or project.",
     "tagline": "© Anderson Kaiti · Bauru, Brazil",
     "rows": {
       "email": "E-mail",
@@ -161,35 +161,34 @@
   "metadata": {
     "home": {
       "title": "Anderson Kaiti | Full-Stack Developer",
-      "description": "Anderson Kaiti is a Full-Stack Developer with a degree in Computer Science, specializing in React, Next.js, Node.js, and TypeScript. Available for new opportunities."
+      "description": "Portfolio of Anderson Kaiti, a full-stack developer with a Computer Science degree. Works with React, Next.js, Node.js and TypeScript."
     },
     "projects": {
       "title": "Anderson Kaiti | Projects",
-      "description": "Explore Anderson Kaiti's open-source projects built with React, Next.js, Node.js, TypeScript, and more."
+      "description": "Anderson Kaiti's public GitHub projects, built with React, Next.js, Node.js and TypeScript."
     }
   },
   "steps": {
-    "title": "My method: baseline, build, prove.",
-    "label": "My method",
-    "headline": "Baseline, build, prove.",
+    "title": "I cut 780 requests from an old site",
+    "label": "I cut 780 requests from an old site",
     "s1": {
-      "tag": "Baseline",
-      "title": "Measure the starting point",
-      "desc": "Where the page starts, in numbers."
+      "tag": "Measure",
+      "title": "Before",
+      "desc": "LCP of 2.4 s"
     },
     "s2": {
-      "tag": "Build",
-      "title": "Build the fix",
-      "desc": "The change itself, shipped."
+      "tag": "Fix",
+      "title": "Fix",
+      "desc": "From 857 to 77 requests"
     },
     "s3": {
-      "tag": "Prove",
-      "title": "Show the numbers",
-      "desc": "Before and after, no “it feels faster”."
+      "tag": "Compare",
+      "title": "After",
+      "desc": "LCP of 0.6 s"
     },
-    "note": "I measure the starting point, build the fix, then show the numbers. That's how a legacy Joomla site went from 2.4 s to 0.6 s LCP. No guesswork and no “it feels faster”.",
-    "diagram": "Method diagram: measure the baseline, build the fix, prove it with before and after numbers.",
-    "guesswork": "Guesswork",
+    "note": "LCP is how long the main content takes to show up.",
+    "diagram": "Diagram of the fix: LCP was 2.4 s, requests went from 857 to 77 and LCP ended at 0.6 s.",
+    "guesswork": "Guess",
     "guessworkNote": "no numbers",
     "measuring": "measuring",
     "before": "before",
@@ -206,7 +205,7 @@
   },
   "proof": {
     "title": "Proof",
-    "consistency": "Consistency",
+    "consistency": "GitHub contributions",
     "contributionsLabel": "contributions in the last year",
     "weeksLabel": "weeks with activity",
     "weeksValue": "{active} of {total}",
@@ -221,10 +220,10 @@
     "stat2Label": "Timeline",
     "stat2Note": "2022 to today",
     "stat3Value": "20+",
-    "stat3Label": "Projects delivered",
-    "stat3Note": "Internal systems, apps and AWS",
+    "stat3Label": "Projects built",
+    "stat3Note": "Work and courses",
     "stat4Value": "5",
-    "stat4Label": "Domains shipped",
+    "stat4Label": "Areas I've worked in",
     "stat4Note": "Fintech · Logistics · Health · +2",
     "figures": {
       "organizations": {
@@ -253,27 +252,27 @@
     "openToValue": "Full-stack roles (Node.js + React)",
     "formatValue": "Remote, hybrid or on-site",
     "languages": "Languages",
-    "languagesValue": "Portuguese (native), English (C1, advancing to C2)",
-    "includes": "You get",
-    "i1": "A TypeScript full-stack developer (front, back, database, deploy)",
-    "i2": "Auth and access control done right",
-    "i3": "Tests and measurable performance",
-    "i4": "AWS serverless experience, with public repos to prove it",
-    "i5": "English-ready communication",
-    "i6": "Available now, remote or hybrid"
+    "languagesValue": "Portuguese (native) and English (C1)",
+    "includes": "What I do",
+    "i1": "Front end, back end, database and deploy, in TypeScript",
+    "i2": "Authentication and access control",
+    "i3": "Automated tests and performance measurement",
+    "i4": "AWS serverless, with public projects on my GitHub",
+    "i5": "English (C1)",
+    "i6": "Available now"
   },
   "faq": {
     "title": "FAQ",
-    "q1": "Remote or hybrid?",
-    "a1": "Both. Based in Bauru, Brazil, open to Brazilian and international teams.",
-    "q2": "Seniority?",
-    "a2": "Junior, with production experience in 3 organizations.",
-    "q3": "Main stack?",
+    "q1": "Remote, hybrid or on-site?",
+    "a1": "Any of the three. I live in Bauru, Brazil, and I'm open to Brazilian and international teams.",
+    "q2": "What's your level?",
+    "a2": "Junior. I've worked at 3 organizations, on systems in production.",
+    "q3": "What's your main stack?",
     "a3": "TypeScript, React/Next.js, Node.js (Fastify), PostgreSQL, AWS serverless.",
     "q4": "Do you write tests?",
-    "a4": "Yes: Vitest and Cypress.",
-    "q5": "Languages?",
-    "a5": "Portuguese (native), English C1.",
+    "a4": "Yes, with Vitest and Cypress.",
+    "q5": "Which languages do you speak?",
+    "a5": "Portuguese (native) and English (C1).",
     "q6": "How do I reach you?",
     "a6": "Email, LinkedIn or WhatsApp."
   },
@@ -306,19 +305,20 @@
           "heading": "Recent work",
           "body": [
             "From February to April 2026 I worked as a freelance full-stack developer at Solid Tech, shipping B2B dashboards with Pix checkout and logistics apps on Node.js and Prisma.",
-            "Since April 2026 I have been a full-stack development intern at Borebi City Hall. I unified three of four internal Laravel systems into one app, with a React and TypeScript interface (Inertia.js), role-based access control and validation, and replaced paper-based public workflows with digital ones that now run in production."
+            "Since April 2026 I have been a full-stack development intern at Borebi City Hall. I unified three of four internal Laravel systems into one app, with a React and TypeScript interface (Inertia.js), role-based access control and validation, and replaced paper-based public workflows with digital ones that now run in production.",
+            "Much of the work was understanding and fixing code that was hard to maintain, which made the internship harder than I expected."
           ]
         },
         {
           "heading": "How I work",
           "body": [
-            "I measure the starting point, build the fix, then show the numbers. That is how a legacy Joomla site went from 2.4 s to 0.6 s LCP. I care most about the parts that break first: authentication, access control, data models and tests."
+            "On an old site I optimized, LCP dropped from 2.4 s to 0.6 s. I'm most careful with authentication, access control, data models and tests."
           ]
         },
         {
           "heading": "Stack and languages",
           "body": [
-            "TypeScript, React, Next.js, Node.js (Fastify), PostgreSQL with Prisma or Drizzle, and AWS serverless. I write tests with Vitest and Cypress. Portuguese is my native language and my English is C1, advancing to C2."
+            "TypeScript, React, Next.js, Node.js (Fastify), PostgreSQL with Prisma or Drizzle, and AWS serverless. I write tests with Vitest and Cypress. Portuguese is my native language and my English is C1."
           ]
         },
         {
@@ -345,7 +345,7 @@
           "heading": "What to include in a message",
           "body": [
             "A short description of the role or project, the stack, the team size and your timeline is enough for a useful first reply.",
-            "If you would like to evaluate my work first, I am happy to walk through any project on my GitHub live, or to do a small task or a 30-minute pair session before you decide."
+            "If you'd like to see my work first, I can walk you through any project on my GitHub."
           ]
         },
         {

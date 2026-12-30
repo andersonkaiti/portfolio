@@ -2,7 +2,7 @@
 
 # Anderson Kaiti · Portfólio
 
-### Desenvolvedor Full-Stack Júnior. Código que sobrevive ao próximo release
+### Desenvolvedor Full-Stack Júnior. Do front ao deploy, em TypeScript
 
 Portfólio bilíngue (pt-BR e en) que mostra projetos, resultados e experiência, com figuras isométricas de linha fina que reagem ao mouse.
 
@@ -15,9 +15,9 @@ Portfólio bilíngue (pt-BR e en) que mostra projetos, resultados e experiência
 
 ## Sobre
 
-Site pessoal feito com Next.js (App Router) que lê a API do GitHub no servidor para listar os repositórios, com revalidação a cada hora. A home conta uma história curta: o problema, o método (medir, construir, provar), os resultados, o formato de trabalho e o contato.
+Site pessoal feito com Next.js (App Router) que lê a API do GitHub no servidor para listar os repositórios, com revalidação a cada hora. A home conta uma história curta: o que eu construo, um site antigo que otimizei (antes, correção, depois), os resultados, o formato de trabalho e o contato.
 
-Seções da home: Hero, Dor, Soluções, Método, Resultados, Trabalhe comigo, Experiências, Projetos, Risco, FAQ e Contato. Há também a página `/projects` (com busca e filtro por tecnologia) e as páginas de texto Sobre, Contato e Privacidade.
+Seções da home: Hero, Performance, O que eu construo, Resultados, Experiências, Projetos, Trabalhe comigo, FAQ e Contato. Há também a página `/projects` (com busca e filtro por tecnologia) e as páginas de texto Sobre, Contato e Privacidade.
 
 ## Destaques
 

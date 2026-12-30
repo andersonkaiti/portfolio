@@ -21,14 +21,7 @@ export async function StepsSection() {
     >
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
         <SectionHeader side="left">
-          <div
-            aria-hidden="true"
-            className="flex flex-wrap items-center gap-x-4 gap-y-1"
-          >
-            <SectionLabel>{t('label')}</SectionLabel>
-            <span className="h-4 w-px bg-border" />
-            <SectionLabel>{t('headline')}</SectionLabel>
-          </div>
+          <SectionLabel aria-hidden="true">{t('label')}</SectionLabel>
           <SectionTitle className="sr-only">{t('title')}</SectionTitle>
         </SectionHeader>
       </div>

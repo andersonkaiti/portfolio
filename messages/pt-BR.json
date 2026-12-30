@@ -4,7 +4,7 @@
     "contributions": "{count, plural, =0 {Nenhuma contribuição} one {# contribuição} other {# contribuições}}"
   },
   "nav": {
-    "method": "Meu método",
+    "method": "Performance",
     "proof": "Resultados",
     "work": "Trabalhe comigo",
     "solutions": "O que eu construo",
@@ -18,8 +18,8 @@
     "available": "Disponível para trabalhar",
     "title": "Anderson Kaiti",
     "headlinePre": "Desenvolvedor Full-Stack.",
-    "headlineAccent": "Código que sobrevive ao próximo release.",
-    "subtitle": "React, Next.js e Node.js em TypeScript, com autenticação, AWS serverless e testes automatizados desde o primeiro dia.",
+    "headlineAccent": "Do front ao deploy, em TypeScript.",
+    "subtitle": "Trabalho com React, Next.js, Node.js, AWS serverless e testes automatizados.",
     "cta": "Vamos conversar",
     "linkedin": "LinkedIn",
     "artLabel": "Terminal rodando um release: lint, checagem de tipos, testes do Vitest e o build passam, e o site vai para produção",
@@ -28,15 +28,15 @@
   "solutions": {
     "title": "O que eu construo",
     "s1": {
-      "title": "Interfaces full-stack de alta performance",
-      "desc": "Front-ends em React/Next.js sobre APIs Node.js tipadas, validadas de ponta a ponta com Zod."
+      "title": "Aplicações web full-stack",
+      "desc": "Front-end em React e Next.js com APIs Node.js tipadas e validação com Zod."
     },
     "s2": {
-      "title": "Apps em tempo real",
+      "title": "Chat em tempo real",
       "desc": "Chat por WebSocket com front-end em React e back-end serverless na AWS."
     },
     "s3": {
-      "title": "Gamificação e engajamento",
+      "title": "Gamificação",
       "desc": "Haptics, feeds e rankings em uma plataforma de saúde e fitness."
     },
     "s4": {
@@ -45,7 +45,7 @@
     },
     "s5": {
       "title": "Logística e rastreamento",
-      "desc": "O fluxo logístico completo: app do cliente, painel de controle e interface do entregador."
+      "desc": "App do cliente, painel de controle e interface do entregador."
     },
     "s6": {
       "title": "Autenticação e segurança",
@@ -98,26 +98,26 @@
       "companyName": "Prefeitura Municipal de Borebi",
       "title": "Estagiário de Desenvolvimento Full Stack",
       "employmentType": "Estágio",
-      "employmentPeriod": "Abr 2026 – o momento",
-      "description": "- Reduzi código duplicado e manutenção ao unificar 3 de 4 sistemas internos em **Laravel** em uma única aplicação.\n- Dei à equipe uma interface única em **React + TypeScript** (**Inertia.js**) sobre **13 entidades** e **mais de 50 rotas**, com autenticação, RBAC e validação.\n- Troquei fluxos públicos em papel por fluxos digitais, hoje rodando em produção."
+      "employmentPeriod": "abr. 2026 – hoje",
+      "description": "- Unifiquei 3 dos 4 sistemas internos em **Laravel** em uma única aplicação, com menos código duplicado e menos manutenção.\n- Criei uma interface única em **React + TypeScript** (**Inertia.js**) para **13 entidades** e **mais de 50 rotas**, com autenticação, RBAC e validação.\n- Digitalizei processos públicos que eram feitos em papel. Já estão em produção."
     },
     "solidTech": {
       "title": "Desenvolvedor Full Stack",
       "employmentType": "Freelance",
-      "employmentPeriod": "Fev 2026 – Abr 2026",
-      "description": "- Entreguei dashboards B2B com checkout **Pix** e apps de logística em **Node.js/Prisma**."
+      "employmentPeriod": "fev. 2026 – abr. 2026",
+      "description": "- Desenvolvi dashboards B2B com checkout **Pix** e apps de logística em **Node.js/Prisma**."
     },
     "funprev": {
       "title": "Estágio em TI",
       "employmentType": "Estágio",
-      "employmentPeriod": "Nov 2024 – Nov 2025",
-      "description": "- Mantive sistemas web internos (**PHP**/**JavaScript** sobre **PostgreSQL**) em funcionamento, e a rede e os dispositivos estáveis e seguros."
+      "employmentPeriod": "nov. 2024 – nov. 2025",
+      "description": "- Dei manutenção em sistemas web internos (**PHP** e **JavaScript**, com **PostgreSQL**) e cuidei da rede e dos dispositivos."
     }
   },
   "projects": {
     "label": "Projetos",
-    "title": "Projetos em destaque",
-    "subtitle": "Uma amostra do que ando construindo recentemente",
+    "title": "Projetos",
+    "subtitle": "Projetos públicos do meu GitHub, dos mais recentes aos mais antigos.",
     "count": "{count} projetos encontrados",
     "viewAll": "Ver todos os projetos",
     "search": "Pesquisar projetos...",
@@ -140,8 +140,8 @@
   },
   "footer": {
     "label": "Contato",
-    "title": "Imagine seu próximo release no ar sem as surpresas das 2 da manhã.",
-    "subtitle": "Vamos trabalhar juntos.",
+    "title": "Vamos conversar?",
+    "subtitle": "Me escreva sobre a vaga ou o projeto.",
     "tagline": "© Anderson Kaiti · Bauru, Brasil",
     "rows": {
       "email": "E-mail",
@@ -161,35 +161,34 @@
   "metadata": {
     "home": {
       "title": "Anderson Kaiti | Desenvolvedor Full-Stack",
-      "description": "Anderson Kaiti é um Desenvolvedor Full-Stack com graduação em Ciência da Computação, especializado em React, Next.js, Node.js e TypeScript. Disponível para novas oportunidades."
+      "description": "Portfólio de Anderson Kaiti, desenvolvedor full-stack formado em Ciência da Computação. Trabalha com React, Next.js, Node.js e TypeScript."
     },
     "projects": {
       "title": "Projetos | Anderson Kaiti",
-      "description": "Explore os projetos open-source de Anderson Kaiti, desenvolvidos com React, Next.js, Node.js, TypeScript e muito mais."
+      "description": "Projetos públicos de Anderson Kaiti no GitHub, feitos com React, Next.js, Node.js e TypeScript."
     }
   },
   "steps": {
-    "title": "Meu método: medir, construir, provar.",
-    "label": "Meu método",
-    "headline": "Medir, construir, provar.",
+    "title": "Cortei 780 requisições de um site antigo",
+    "label": "Cortei 780 requisições de um site antigo",
     "s1": {
       "tag": "Medir",
-      "title": "Medir o ponto de partida",
-      "desc": "De onde a página parte, em números."
+      "title": "Antes",
+      "desc": "LCP de 2,4 s"
     },
     "s2": {
-      "tag": "Construir",
-      "title": "Construir a correção",
-      "desc": "A mudança em si, entregue."
+      "tag": "Corrigir",
+      "title": "Correção",
+      "desc": "De 857 para 77 requisições"
     },
     "s3": {
-      "tag": "Provar",
-      "title": "Mostrar os números",
-      "desc": "Antes e depois, sem “parece mais rápido”."
+      "tag": "Comparar",
+      "title": "Depois",
+      "desc": "LCP de 0,6 s"
     },
-    "note": "Eu meço o ponto de partida, construo a correção e depois mostro os números. Foi assim que um site legado em Joomla foi de 2,4 s para 0,6 s de LCP. Sem achismo e sem “parece mais rápido”.",
-    "diagram": "Diagrama do método: medir o ponto de partida, construir a correção e provar com números de antes e depois.",
-    "guesswork": "Achismo",
+    "note": "LCP é o tempo que o conteúdo principal demora para aparecer.",
+    "diagram": "Diagrama da otimização: o LCP era de 2,4 s, as requisições caíram de 857 para 77 e o LCP ficou em 0,6 s.",
+    "guesswork": "Palpite",
     "guessworkNote": "sem números",
     "measuring": "medindo",
     "before": "antes",
@@ -206,7 +205,7 @@
   },
   "proof": {
     "title": "Resultados",
-    "consistency": "Constância",
+    "consistency": "Contribuições no GitHub",
     "contributionsLabel": "contribuições no último ano",
     "weeksLabel": "semanas com atividade",
     "weeksValue": "{active} de {total}",
@@ -221,10 +220,10 @@
     "stat2Label": "Trajetória",
     "stat2Note": "De 2022 até hoje",
     "stat3Value": "20+",
-    "stat3Label": "Projetos entregues",
-    "stat3Note": "Sistemas internos, apps e AWS",
+    "stat3Label": "Projetos desenvolvidos",
+    "stat3Note": "Trabalho e cursos",
     "stat4Value": "5",
-    "stat4Label": "Domínios entregues",
+    "stat4Label": "Áreas em que já trabalhei",
     "stat4Note": "Fintech · Logística · Saúde · +2",
     "figures": {
       "organizations": {
@@ -253,27 +252,27 @@
     "openToValue": "Vagas full-stack (Node.js + React)",
     "formatValue": "Remoto, híbrido ou presencial",
     "languages": "Idiomas",
-    "languagesValue": "Português (nativo), inglês (C1, evoluindo para C2)",
-    "includes": "Você leva",
-    "i1": "Um desenvolvedor full-stack em TypeScript (front, back, banco de dados, deploy)",
-    "i2": "Autenticação e controle de acesso bem feitos",
-    "i3": "Testes e desempenho mensurável",
-    "i4": "Experiência em AWS serverless, com repositórios públicos para provar",
-    "i5": "Comunicação pronta para o inglês",
-    "i6": "Disponível agora, remoto ou híbrido"
+    "languagesValue": "Português (nativo) e inglês (C1)",
+    "includes": "O que eu faço",
+    "i1": "Front-end, back-end, banco de dados e deploy, em TypeScript",
+    "i2": "Autenticação e controle de acesso",
+    "i3": "Testes automatizados e medição de desempenho",
+    "i4": "AWS serverless, com projetos públicos no meu GitHub",
+    "i5": "Inglês C1",
+    "i6": "Disponível agora"
   },
   "faq": {
     "title": "FAQ",
-    "q1": "Remoto ou híbrido?",
-    "a1": "Os dois. Moro em Bauru, no Brasil, e estou aberto a equipes brasileiras e internacionais.",
-    "q2": "Senioridade?",
-    "a2": "Júnior, com experiência em produção em 3 organizações.",
-    "q3": "Stack principal?",
+    "q1": "Remoto, híbrido ou presencial?",
+    "a1": "Qualquer um dos três. Moro em Bauru e aceito vagas em equipes brasileiras e internacionais.",
+    "q2": "Qual é a sua senioridade?",
+    "a2": "Júnior. Já trabalhei em 3 organizações, com sistemas em produção.",
+    "q3": "Qual é a sua stack principal?",
     "a3": "TypeScript, React/Next.js, Node.js (Fastify), PostgreSQL, AWS serverless.",
     "q4": "Você escreve testes?",
-    "a4": "Sim: Vitest e Cypress.",
-    "q5": "Idiomas?",
-    "a5": "Português (nativo), inglês C1.",
+    "a4": "Sim, com Vitest e Cypress.",
+    "q5": "Quais idiomas você fala?",
+    "a5": "Português (nativo) e inglês (C1).",
     "q6": "Como falo com você?",
     "a6": "E-mail, LinkedIn ou WhatsApp."
   },
@@ -306,19 +305,20 @@
           "heading": "Trabalhos recentes",
           "body": [
             "De fevereiro a abril de 2026 atuei como desenvolvedor full-stack freelancer na Solid Tech, entregando dashboards B2B com checkout Pix e apps de logística em Node.js e Prisma.",
-            "Desde abril de 2026 sou estagiário de desenvolvimento full-stack na Prefeitura de Borebi. Unifiquei três dos quatro sistemas internos em Laravel em um único app, com interface em React e TypeScript (Inertia.js), controle de acesso por papéis e validação, e substituí fluxos públicos em papel por fluxos digitais que hoje rodam em produção."
+            "Desde abril de 2026 sou estagiário de desenvolvimento full-stack na Prefeitura de Borebi. Unifiquei três dos quatro sistemas internos em Laravel em um único app, com interface em React e TypeScript (Inertia.js), controle de acesso por papéis e validação, e substituí fluxos públicos em papel por fluxos digitais que hoje rodam em produção.",
+            "Boa parte do trabalho foi entender e arrumar um código difícil de manter, o que deixou o estágio mais difícil do que eu esperava."
           ]
         },
         {
           "heading": "Como eu trabalho",
           "body": [
-            "Eu meço o ponto de partida, construo a correção e depois mostro os números. Foi assim que um site legado em Joomla foi de 2,4 s para 0,6 s de LCP. Me importo mais com o que quebra primeiro: autenticação, controle de acesso, modelagem de dados e testes."
+            "Num site antigo que otimizei, o LCP caiu de 2,4 s para 0,6 s. Tomo mais cuidado com autenticação, controle de acesso, modelagem de dados e testes."
           ]
         },
         {
           "heading": "Stack e idiomas",
           "body": [
-            "TypeScript, React, Next.js, Node.js (Fastify), PostgreSQL com Prisma ou Drizzle e AWS serverless. Escrevo testes com Vitest e Cypress. Português é minha língua nativa e meu inglês é C1, evoluindo para C2."
+            "TypeScript, React, Next.js, Node.js (Fastify), PostgreSQL com Prisma ou Drizzle e AWS serverless. Escrevo testes com Vitest e Cypress. Português é minha língua nativa e meu inglês é C1."
           ]
         },
         {
@@ -345,7 +345,7 @@
           "heading": "O que incluir na mensagem",
           "body": [
             "Uma breve descrição da vaga ou do projeto, a stack, o tamanho do time e o seu prazo já bastam para uma primeira resposta útil.",
-            "Se quiser avaliar meu trabalho antes, apresento qualquer projeto do meu GitHub ao vivo, ou faço uma pequena tarefa ou uma sessão de pair de 30 minutos antes de você decidir."
+            "Se quiser conhecer meu trabalho antes, posso apresentar qualquer projeto do meu GitHub."
           ]
         },
         {

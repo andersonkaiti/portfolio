@@ -85,6 +85,8 @@ ${t('hero.available')}. ${t('work.openToValue')} · ${t('work.formatValue')} · 
 
 ## ${t('steps.title')}
 
+${[1, 2, 3].map((n) => `- ${t(`steps.s${n}.title`)}: ${t(`steps.s${n}.desc`)}`).join('\n')}
+
 ${t('steps.note')}
 
 ## ${t('solutions.title')}
