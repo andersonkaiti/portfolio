@@ -77,7 +77,7 @@ async function homeMarkdown(): Promise<string> {
     .map((n) => `**${t(`faq.q${n}`)}** ${t(`faq.a${n}`)}`)
     .join('\n\n')
 
-  return `# ${t('hero.title')}: ${t('hero.headlinePre')} ${t('hero.headlineAccent')}
+  return `# ${t('hero.title')}. ${t('hero.headline')} ${t('hero.headlineAccent')}
 
 > ${t('hero.subtitle')}
 

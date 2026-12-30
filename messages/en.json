@@ -17,13 +17,12 @@
   "hero": {
     "available": "Available for work",
     "title": "Anderson Kaiti",
-    "headlinePre": "Full-Stack Developer.",
-    "headlineAccent": "From front end to deploy, in TypeScript.",
-    "subtitle": "I work with React, Next.js, Node.js, AWS serverless and automated tests.",
+    "headline": "From front end to deploy, in",
+    "headlineAccent": "TypeScript",
+    "subtitle": "I'm a full-stack developer working with React, Next.js, Node.js, AWS serverless and automated tests.",
     "cta": "Let's talk",
     "linkedin": "LinkedIn",
-    "artLabel": "Terminal running a release: lint, type check, Vitest tests and the build pass, then the site deploys to production",
-    "note": "Open to remote or hybrid · Brazil & international · Replies within [24h]"
+    "artLabel": "Terminal running a release: lint, type check, Vitest tests and the build pass, then the site deploys to production"
   },
   "solutions": {
     "title": "What I build",

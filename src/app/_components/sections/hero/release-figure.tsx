@@ -22,12 +22,7 @@ export function ReleaseFigure({ label }: { label: string }) {
       <div aria-hidden="true" className="release-card relative w-full">
         <div className="release-face overflow-hidden">
           <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-            <span className="size-2.5 rounded-full bg-border" />
-            <span className="size-2.5 rounded-full bg-border" />
-            <span className="size-2.5 rounded-full bg-border" />
-            <span className="ml-3 text-xs text-muted-foreground">
-              ~/portfolio
-            </span>
+            <span className="text-xs text-muted-foreground">~/portfolio</span>
             <span className="ml-auto rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">
               main
             </span>

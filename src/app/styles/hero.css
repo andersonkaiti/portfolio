@@ -76,5 +76,5 @@
 }
 
 .term-row {
-  @apply grid grid-cols-[1rem_3.5rem_auto] items-center justify-start gap-x-2 sm:grid-cols-[1rem_4.5rem_8rem_auto];
+  @apply grid grid-cols-[1rem_1fr_auto] items-center gap-x-2 sm:grid-cols-[1rem_7rem_1fr_auto];
 }
