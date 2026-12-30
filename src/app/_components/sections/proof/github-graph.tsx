@@ -3,7 +3,6 @@ import { CountUp } from '@components/ui/count-up'
 import { FlameIcon } from '@components/ui/flame-icon'
 import { LinkPreview } from '@components/ui/link-preview'
 import { getContributionData, type IContributionData } from '@http/github-graph'
-import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { getLocale, getTranslations } from 'next-intl/server'
 
@@ -93,12 +92,7 @@ export async function GithubGraph() {
           <div className="font-display text-[clamp(28px,3vw,38px)] leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums">
             <CountUp value={stats.total} />
           </div>
-          <div
-            className={cn(
-              'mt-3 text-[13px] text-muted-foreground',
-              jetBrainsMono.className,
-            )}
-          >
+          <div className={cn('mt-3 text-[13px] text-muted-foreground')}>
             {t('contributionsLabel')}
           </div>
         </div>
@@ -110,12 +104,7 @@ export async function GithubGraph() {
                 {item.flame && <FlameIcon className="size-8 shrink-0" />}
                 <CountUp value={item.value} />
               </div>
-              <div
-                className={cn(
-                  'mt-2 text-[13px] text-muted-foreground',
-                  jetBrainsMono.className,
-                )}
-              >
+              <div className={cn('mt-2 text-[13px] text-muted-foreground')}>
                 {item.label}
               </div>
             </div>

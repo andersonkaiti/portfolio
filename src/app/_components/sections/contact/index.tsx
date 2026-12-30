@@ -77,7 +77,7 @@ export async function ContactSection() {
           </a>
         </Reveal>
 
-        <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-1 font-mono text-[15px] text-[#2a3a12]">
+        <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px] text-[#2a3a12]">
           <p>{t('tagline')}</p>
           <nav className="flex flex-wrap gap-x-5">
             {(['about', 'contact', 'privacy'] as const).map((page) => (

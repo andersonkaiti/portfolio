@@ -5,8 +5,6 @@ import {
   SectionLabel,
   SectionTitle,
 } from '@components/ui/section'
-import { jetBrainsMono } from '@lib/fonts'
-import { cn } from 'cn'
 import { getTranslations } from 'next-intl/server'
 import { Suspense } from 'react'
 import { DomainsFigure } from './figures/domains-figure'
@@ -64,12 +62,7 @@ export async function ProofSection() {
 
       <div className="mx-auto w-full max-w-6xl px-6 pt-8 md:px-10">
         <Reveal>
-          <h3
-            className={cn(
-              'text-sm font-medium uppercase tracking-[0.04em] text-muted-foreground',
-              jetBrainsMono.className,
-            )}
-          >
+          <h3 className="text-[18px] font-semibold tracking-[-0.015em]">
             {t('consistency')}
           </h3>
         </Reveal>

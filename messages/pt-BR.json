@@ -142,7 +142,7 @@
     "label": "Contato",
     "title": "Vamos conversar?",
     "subtitle": "Me escreva sobre a vaga ou o projeto.",
-    "tagline": "© Anderson Kaiti · Bauru, Brasil",
+    "tagline": "© Anderson Kaiti, Bauru, Brasil",
     "rows": {
       "email": "E-mail",
       "whatsapp": "WhatsApp",
@@ -213,10 +213,10 @@
     "streakLabel": "maior sequência",
     "streakValue": "{days} dias",
     "bestLabel": "melhor dia",
-    "source": "Fonte: <github>GitHub</github> · atualizado em {date}",
+    "source": "Fonte: <github>GitHub</github>, atualizado em {date}",
     "stat1Value": "3",
     "stat1Label": "Organizações",
-    "stat1Note": "Funprev Bauru · Prefeitura de Borebi · Solid Tech",
+    "stat1Note": "Funprev Bauru, Prefeitura de Borebi e Solid Tech",
     "stat2Label": "Trajetória",
     "stat2Note": "De 2022 até hoje",
     "stat3Value": "20+",
@@ -224,7 +224,7 @@
     "stat3Note": "Trabalho e cursos",
     "stat4Value": "5",
     "stat4Label": "Áreas em que já trabalhei",
-    "stat4Note": "Fintech · Logística · Saúde · +2",
+    "stat4Note": "Fintech, logística, saúde, engajamento e setor público",
     "figures": {
       "organizations": {
         "funprev": "Funprev Bauru",

@@ -1,5 +1,4 @@
 import { PageTransition } from '@components/motion/page-transition'
-import { DotsBand } from '@components/ui/dots-band'
 import { GridRule } from '@components/ui/grid-rule'
 import { buildSiteJsonLd, serializeJsonLd } from '@lib/agents/structured-data'
 import { ContactSection } from './_components/sections/contact'
@@ -25,31 +24,21 @@ export default function Home() {
             __html: serializeJsonLd(buildSiteJsonLd()),
           }}
         />
-        <DotsBand soft>
-          <HeroSection />
-        </DotsBand>
+        <HeroSection />
         <GridRule />
-        <DotsBand>
-          <StepsSection />
-        </DotsBand>
+        <StepsSection />
         <GridRule />
         <SolutionsSection />
         <GridRule />
         <ProofSection />
         <GridRule />
-        <DotsBand flip soft>
-          <ExperiencesSection />
-        </DotsBand>
+        <ExperiencesSection />
         <GridRule />
         <ProjectListSection />
         <GridRule />
-        <DotsBand>
-          <WorkSection />
-        </DotsBand>
+        <WorkSection />
         <GridRule />
-        <DotsBand flip>
-          <FaqSection />
-        </DotsBand>
+        <FaqSection />
         <GridRule />
         <ContactSection />
       </main>

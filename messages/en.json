@@ -142,7 +142,7 @@
     "label": "Contact",
     "title": "Shall we talk?",
     "subtitle": "Write to me about the role or project.",
-    "tagline": "© Anderson Kaiti · Bauru, Brazil",
+    "tagline": "© Anderson Kaiti, Bauru, Brazil",
     "rows": {
       "email": "E-mail",
       "whatsapp": "WhatsApp",
@@ -213,10 +213,10 @@
     "streakLabel": "longest streak",
     "streakValue": "{days} days",
     "bestLabel": "best day",
-    "source": "Source: <github>GitHub</github> · updated {date}",
+    "source": "Source: <github>GitHub</github>, updated {date}",
     "stat1Value": "3",
     "stat1Label": "Organizations",
-    "stat1Note": "Funprev Bauru · Borebi City Hall · Solid Tech",
+    "stat1Note": "Funprev Bauru, Borebi City Hall and Solid Tech",
     "stat2Label": "Timeline",
     "stat2Note": "2022 to today",
     "stat3Value": "20+",
@@ -224,7 +224,7 @@
     "stat3Note": "Work and courses",
     "stat4Value": "5",
     "stat4Label": "Areas I've worked in",
-    "stat4Note": "Fintech · Logistics · Health · +2",
+    "stat4Note": "Fintech, logistics, health, engagement and public sector",
     "figures": {
       "organizations": {
         "funprev": "Funprev Bauru",

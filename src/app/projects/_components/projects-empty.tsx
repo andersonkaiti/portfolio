@@ -3,7 +3,6 @@
 import { CactusFigure } from '@components/iso/cactus-figure'
 import { Button } from '@components/ui/button'
 import type { IGithubRepository } from '@http/get-projects'
-import { jetBrainsMono } from '@lib/fonts'
 import { getTopicDisplayName } from '@utils/get-topic-display-name'
 import { cn } from 'cn'
 import { X } from 'lucide-react'
@@ -74,7 +73,7 @@ export function ProjectsEmpty({
             type="button"
             onClick={onClearQuery}
             aria-label={t('removeFilter', { name: query })}
-            className={cn(CHIP, jetBrainsMono.className)}
+            className={CHIP}
           >
             “{query}”
             <X aria-hidden="true" className="size-3.5" />
@@ -102,12 +101,7 @@ export function ProjectsEmpty({
 
       {suggestions.length > 0 && (
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          <span
-            className={cn(
-              'mr-1 text-xs uppercase tracking-[0.14em] text-muted-foreground',
-              jetBrainsMono.className,
-            )}
-          >
+          <span className={cn('mr-1 text-sm text-muted-foreground')}>
             {t('emptyTry')}
           </span>
           {suggestions.map((topic) => {

@@ -6,7 +6,6 @@ import { TitleMorphSource } from '@components/motion/title-morph-source'
 import { Reveal } from '@components/ui/reveal'
 import { getInfoPage, type InfoPageKey } from '@lib/agents/content'
 import { CONTACT, SITE_URL } from '@lib/agents/site'
-import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
@@ -62,7 +61,6 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
                 scroll={false}
                 className={cn(
                   'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',
-                  jetBrainsMono.className,
                 )}
               >
                 <ArrowLeft className="size-[18px]" /> {t('home')}
@@ -119,7 +117,6 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
             aria-label="Site"
             className={cn(
               'flex flex-wrap gap-x-6 gap-y-2 border-t border-dash/35 pt-8 text-sm',
-              jetBrainsMono.className,
             )}
           >
             {OTHER_PAGES[pageKey].map((other) => (

@@ -3,7 +3,6 @@
 import { HubDeco } from '@components/iso/hub-deco'
 import { Skeleton } from '@components/ui/skeleton'
 import type { InfoPageKey, InfoPageSection } from '@lib/agents/content'
-import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { useTranslations } from 'next-intl'
 import { LoadingTitle } from './loading-title'
@@ -34,12 +33,7 @@ export function InfoPageLoading({ page }: { page: InfoPageKey }) {
       />
 
       <div aria-hidden="true" className="flex max-w-3xl flex-col gap-8">
-        <div
-          className={cn(
-            'flex min-h-11 items-center gap-2.5 text-sm',
-            jetBrainsMono.className,
-          )}
-        >
+        <div className={cn('flex min-h-11 items-center gap-2.5 text-sm')}>
           <Skeleton className="size-[18px] rounded-full bg-skeleton" />
           <TextBars text={t('home')} />
         </div>
@@ -86,7 +80,6 @@ export function InfoPageLoading({ page }: { page: InfoPageKey }) {
         <div
           className={cn(
             'flex flex-wrap gap-x-6 gap-y-2 border-t border-dash/35 pt-8 text-sm',
-            jetBrainsMono.className,
           )}
         >
           {PAGES.filter((other) => other !== page).map((other) => (

@@ -4,7 +4,6 @@ import { TitleMorph } from '@components/motion/title-morph'
 import { TitleMorphReturn } from '@components/motion/title-morph-return'
 import { Reveal } from '@components/ui/reveal'
 import type { IGithubRepository } from '@http/get-projects'
-import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
@@ -48,7 +47,6 @@ export function ProjectList({ projects }: ProjectListProps) {
             scroll={false}
             className={cn(
               'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',
-              jetBrainsMono.className,
             )}
           >
             <ArrowLeft className="size-[18px]" /> {t('backToHome')}
@@ -63,10 +61,7 @@ export function ProjectList({ projects }: ProjectListProps) {
       </TitleMorph>
       <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <span
-          className={cn(
-            'shrink-0 text-xs uppercase tracking-[0.14em] text-muted-foreground tabular-nums',
-            jetBrainsMono.className,
-          )}
+          className={cn('shrink-0 text-sm text-muted-foreground tabular-nums')}
         >
           {t('count', { count: filteredProjects.length })}
         </span>

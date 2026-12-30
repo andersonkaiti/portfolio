@@ -12,58 +12,11 @@
   opacity: 1;
 }
 
-.dots-host {
-  --dot-rgb: 42 58 18;
-  --dot-a: 0.5;
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-}
-
-.dark .dots-host {
-  --dot-rgb: 255 255 255;
-  --dot-a: 0.18;
-}
-
-@media (max-width: 767px) {
-  .dots-host {
-    --dot-a: 0.28;
-  }
-
-  .dark .dots-host {
-    --dot-a: 0.09;
-  }
-}
-
-.dots-host.dots-soft {
-  --dot-a: 0.38;
-}
-
-.dark .dots-host.dots-soft {
-  --dot-a: 0.12;
-}
-
-@media (max-width: 767px) {
-  .dots-host.dots-soft {
-    --dot-a: 0.1;
-  }
-
-  .dark .dots-host.dots-soft {
-    --dot-a: 0.06;
-  }
-}
-
 .on-signal {
   --dot-a: 0.34;
 }
 
-@media (min-width: 1024px) {
-  .dots-flip > .halftone {
-    transform: scaleX(-1);
-  }
-}
-
-main > .dots-host:has(> #hero) ~ :is(section, .dots-host) {
+main > #hero ~ section {
   contain: content;
 }
 

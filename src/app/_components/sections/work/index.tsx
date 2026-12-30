@@ -1,6 +1,5 @@
 import { Reveal } from '@components/ui/reveal'
 import { SectionContainer, SectionTitle } from '@components/ui/section'
-import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
@@ -25,10 +24,7 @@ export async function WorkSection() {
         <div className="mt-9">
           <Reveal className="flex flex-wrap gap-x-6 gap-y-1 border-b border-dotted border-dash/80 py-5 last:border-b-0">
             <span
-              className={cn(
-                'w-[110px] pt-1 text-sm text-muted-foreground',
-                jetBrainsMono.className,
-              )}
+              className={cn('w-[110px] pt-1 text-sm text-muted-foreground')}
             >
               {t('includes')}
             </span>
@@ -60,10 +56,7 @@ export async function WorkSection() {
               className="flex flex-wrap gap-x-6 gap-y-1 border-b border-dotted border-dash/80 py-5 last:border-b-0"
             >
               <span
-                className={cn(
-                  'w-[110px] pt-1 text-sm text-muted-foreground',
-                  jetBrainsMono.className,
-                )}
+                className={cn('w-[110px] pt-1 text-sm text-muted-foreground')}
               >
                 {t(label)}
               </span>

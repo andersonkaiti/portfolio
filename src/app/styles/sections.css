@@ -92,17 +92,6 @@
   }
 }
 
-.cross {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  background:
-    linear-gradient(color-mix(in srgb, var(--foreground) 45%, transparent) 0 0)
-    center / 100% 1px no-repeat,
-    linear-gradient(color-mix(in srgb, var(--foreground) 45%, transparent) 0 0)
-    center / 1px 100% no-repeat;
-}
-
 .diagram-hit {
   @apply cursor-pointer rounded-xl outline-primary focus-visible:outline-2;
 }

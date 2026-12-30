@@ -1,6 +1,5 @@
 import { AnimatedText } from '@components/ui/animated-text'
 import { Reveal } from '@components/ui/reveal'
-import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import type { HTMLAttributes } from 'react'
 
@@ -53,8 +52,7 @@ export function SectionLabel({
   return (
     <p
       className={cn(
-        'text-balance text-sm font-medium uppercase tracking-[0.04em] text-muted-foreground',
-        jetBrainsMono.className,
+        'text-balance font-display text-[clamp(22px,2.4vw,30px)] leading-[1.04] font-bold tracking-[-0.03em]',
         className,
       )}
       {...rest}

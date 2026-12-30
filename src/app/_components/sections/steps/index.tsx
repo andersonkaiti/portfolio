@@ -1,4 +1,3 @@
-import { GridRule } from '@components/ui/grid-rule'
 import { LiveScope } from '@components/ui/live-scope'
 import { MethodDiagram } from '@components/ui/method-diagram'
 import { Reveal } from '@components/ui/reveal'
@@ -17,7 +16,7 @@ export async function StepsSection() {
   return (
     <section
       id="method"
-      className="scroll-mt-[120px] space-y-8 pt-14 pb-14 md:space-y-10 md:pt-20 md:pb-20"
+      className="scroll-mt-[120px] space-y-4 pt-14 pb-14 md:space-y-5 md:pt-20 md:pb-20"
     >
       <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
         <SectionHeader side="left">
@@ -25,8 +24,6 @@ export async function StepsSection() {
           <SectionTitle className="sr-only">{t('title')}</SectionTitle>
         </SectionHeader>
       </div>
-
-      <GridRule />
 
       <Reveal>
         <LiveScope>

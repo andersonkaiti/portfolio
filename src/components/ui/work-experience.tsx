@@ -1,4 +1,3 @@
-import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import type React from 'react'
 import ReactMarkdown from 'react-markdown'
@@ -93,7 +92,6 @@ export function WorkExperience({
                     className={cn(
                       'flex items-center gap-2.5 text-[14px] text-muted-foreground',
                       exp.isCurrentEmployer && 'text-foreground',
-                      jetBrainsMono.className,
                     )}
                   >
                     {exp.isCurrentEmployer && (

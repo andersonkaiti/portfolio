@@ -81,8 +81,6 @@ const CENTERED = {
   transformOrigin: 'center',
 } as const
 
-const pad = (value: number) => String(value).padStart(2, '0')
-
 function Connector({
   d,
   lit,
@@ -446,9 +444,11 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
 
   return (
     <div>
-      <p className="mx-auto max-w-4xl text-pretty px-6 text-center text-base leading-7 text-body">
-        {note}
-      </p>
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <p className="max-w-[38em] text-pretty text-[17px] leading-7 text-body">
+          {note}
+        </p>
+      </div>
 
       <div className="mt-8 mb-12 border-y border-border/70 md:mb-16">
         <div className="mx-auto grid max-w-6xl gap-px bg-border max-md:border-x max-md:border-border md:grid-cols-3">
@@ -476,9 +476,6 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
                     faded(index) ? 'opacity-55' : 'opacity-100',
                   )}
                 >
-                  <span className="text-[13px] font-semibold text-primary tabular-nums">
-                    {pad(index + 1)} {step.tag}
-                  </span>
                   <span className="text-[18px] leading-tight font-semibold tracking-[-0.015em] text-foreground">
                     {step.title}
                   </span>

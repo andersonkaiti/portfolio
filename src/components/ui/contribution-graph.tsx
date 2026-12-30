@@ -221,7 +221,7 @@ export function ContributionGraph({
         <div className="grid grid-cols-1">
           <div
             aria-hidden="true"
-            className="relative h-5 font-mono text-xs text-muted-foreground [--off:0] [--tot:var(--w)] max-sm:[--off:var(--h)] max-sm:[--tot:26]"
+            className="relative h-5 text-xs text-muted-foreground [--off:0] [--tot:var(--w)] max-sm:[--off:var(--h)] max-sm:[--tot:26]"
             style={
               {
                 '--w': weeks,
@@ -331,9 +331,7 @@ export function ContributionGraph({
         )}
 
       {caption && (
-        <p className="mt-5 font-mono text-sm text-muted-foreground">
-          {caption}
-        </p>
+        <p className="mt-5 text-sm text-muted-foreground">{caption}</p>
       )}
     </div>
   )

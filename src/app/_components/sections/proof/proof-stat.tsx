@@ -1,7 +1,5 @@
 import { CountUp } from '@components/ui/count-up'
 import { FigureCard } from '@components/ui/figure-card'
-import { jetBrainsMono } from '@lib/fonts'
-import { cn } from 'cn'
 import type { ComponentType } from 'react'
 
 interface ProofStatProps {
@@ -30,7 +28,7 @@ export function ProofStat({
         )}
         <div className="min-w-0 pt-1">
           <div className="text-[17px] leading-tight font-semibold">{label}</div>
-          <div className={cn('stat-note', jetBrainsMono.className)}>{note}</div>
+          <div className="stat-note">{note}</div>
         </div>
       </div>
     </FigureCard>
