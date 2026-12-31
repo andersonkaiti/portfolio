@@ -62,9 +62,7 @@ export async function ProofSection() {
 
       <div className="mx-auto w-full max-w-6xl px-6 pt-8 md:px-10">
         <Reveal>
-          <h3 className="text-[18px] font-semibold tracking-[-0.015em]">
-            {t('consistency')}
-          </h3>
+          <h3 className="text-[18px] font-semibold">{t('consistency')}</h3>
         </Reveal>
 
         <Reveal className="mt-6">

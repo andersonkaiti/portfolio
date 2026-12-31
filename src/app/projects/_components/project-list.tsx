@@ -55,7 +55,7 @@ export function ProjectList({ projects }: ProjectListProps) {
       </Reveal>
 
       <TitleMorph page="projects">
-        <h1 className="font-display text-[clamp(28px,3.6vw,42px)] leading-[0.98] font-bold tracking-[-0.035em]">
+        <h1 className="font-display text-[clamp(28px,3.6vw,42px)] leading-[0.98] font-bold tracking-[-0.015em]">
           {t('title')}
         </h1>
       </TitleMorph>

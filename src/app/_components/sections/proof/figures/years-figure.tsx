@@ -23,7 +23,7 @@ export async function YearsFigure() {
         >
           <span
             className={cn(
-              'fig-lit w-14 font-display text-[22px] leading-none font-bold tracking-[-0.03em] tabular-nums',
+              'fig-lit w-14 font-display text-[22px] leading-none font-bold tabular-nums',
               index === 0 && 'text-primary',
             )}
             style={

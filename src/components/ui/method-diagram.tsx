@@ -476,7 +476,7 @@ export function MethodDiagram({ note, steps, labels }: MethodDiagramProps) {
                     faded(index) ? 'opacity-55' : 'opacity-100',
                   )}
                 >
-                  <span className="text-[18px] leading-tight font-semibold tracking-[-0.015em] text-foreground">
+                  <span className="text-[18px] leading-tight font-semibold text-foreground">
                     {step.title}
                   </span>
                   <span className="text-[15px] leading-snug text-body">

@@ -65,7 +65,7 @@ export function InfoPageLoading({ page }: { page: InfoPageKey }) {
           >
             <TextBars
               text={heading}
-              className="font-display text-lg leading-tight font-bold tracking-[-0.02em]"
+              className="font-display text-lg leading-tight font-bold"
             />
             {body.map((paragraph) => (
               <TextBars

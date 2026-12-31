@@ -49,7 +49,7 @@ export default async function ProjectsPage() {
         <section className="relative overflow-hidden bg-signal text-on-signal selection:bg-on-signal selection:text-signal">
           <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-12 gap-y-8 px-6 md:px-10 py-22">
             <Reveal>
-              <h2 className="max-w-[12em] text-balance font-display text-[clamp(22px,2.4vw,30px)] leading-none font-bold tracking-[-0.035em]">
+              <h2 className="max-w-[12em] text-balance font-display text-[clamp(22px,2.4vw,30px)] leading-none font-bold tracking-[-0.015em]">
                 {t('ctaTitle')}
               </h2>
             </Reveal>

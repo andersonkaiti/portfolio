@@ -29,7 +29,7 @@ export async function ContactSection() {
         <Reveal>
           <AnimatedText
             as="h2"
-            className="max-w-[11em] text-balance font-display text-[clamp(24px,2.8vw,36px)] leading-none font-bold tracking-[-0.035em]"
+            className="max-w-[11em] text-balance font-display text-[clamp(24px,2.8vw,36px)] leading-none font-bold tracking-[-0.015em]"
           >
             {t('title')}
           </AnimatedText>

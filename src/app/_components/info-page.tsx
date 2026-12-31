@@ -69,7 +69,7 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
           </Reveal>
 
           <TitleMorph page={pageKey}>
-            <h1 className="font-display text-[clamp(28px,3.6vw,42px)] leading-[0.98] font-bold tracking-[-0.035em]">
+            <h1 className="font-display text-[clamp(28px,3.6vw,42px)] leading-[0.98] font-bold tracking-[-0.015em]">
               {page.title}
             </h1>
           </TitleMorph>
@@ -100,7 +100,7 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
               key={section.heading}
               className="flex flex-col gap-4 border-t border-dash/35 pt-8"
             >
-              <h2 className="font-display text-lg leading-tight font-bold tracking-[-0.02em]">
+              <h2 className="font-display text-lg leading-tight font-bold">
                 {section.heading}
               </h2>
               {section.body.map((paragraph) => (

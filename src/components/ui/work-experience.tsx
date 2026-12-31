@@ -62,7 +62,7 @@ export function WorkExperience({
           <Reveal className="flex flex-col gap-6">
             <p
               aria-hidden="true"
-              className="text-balance text-[clamp(24px,2.8vw,34px)] leading-[1.05] font-bold tracking-[-0.03em]"
+              className="text-balance text-[clamp(24px,2.8vw,34px)] leading-[1.05] font-bold tracking-[-0.01em]"
             >
               {heading}
             </p>
@@ -85,7 +85,7 @@ export function WorkExperience({
             >
               <Reveal className="relative flex flex-col gap-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                  <h3 className="text-[18px] leading-tight font-semibold tracking-[-0.015em]">
+                  <h3 className="text-[18px] leading-tight font-semibold">
                     {pos.title}
                   </h3>
                   <p

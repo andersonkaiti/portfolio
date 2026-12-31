@@ -37,7 +37,7 @@ export async function HeroSection() {
       id="hero"
     >
       <AsciiField className="ascii-field absolute inset-0 -z-10 size-full opacity-40 md:opacity-90" />
-      <h1 className="max-w-[13em] text-balance font-display text-[clamp(36px,min(5vw,9vh),64px)] leading-[1.08] font-semibold tracking-[-0.035em]">
+      <h1 className="max-w-[13em] text-balance font-display text-[clamp(36px,min(5vw,9vh),64px)] leading-[1.08] font-semibold tracking-[-0.02em]">
         <WordReveal text={t('headline')} />{' '}
         <span className="whitespace-nowrap text-primary">
           <span aria-hidden="true" className="text-primary/55">

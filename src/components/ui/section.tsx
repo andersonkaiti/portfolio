@@ -52,7 +52,7 @@ export function SectionLabel({
   return (
     <p
       className={cn(
-        'text-balance font-display text-[clamp(22px,2.4vw,30px)] leading-[1.04] font-bold tracking-[-0.03em]',
+        'text-balance font-display text-[clamp(22px,2.4vw,30px)] leading-[1.04] font-bold tracking-[-0.01em]',
         className,
       )}
       {...rest}
@@ -68,7 +68,7 @@ export function SectionTitle({
   ...rest
 }: { children: React.ReactNode } & HTMLAttributes<HTMLHeadingElement>) {
   const titleClass = cn(
-    'text-balance font-bold leading-[1.04] tracking-[-0.03em] text-[clamp(22px,2.4vw,30px)]',
+    'text-balance font-bold leading-[1.04] tracking-[-0.01em] text-[clamp(22px,2.4vw,30px)]',
     className,
   )
 

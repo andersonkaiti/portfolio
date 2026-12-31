@@ -89,7 +89,7 @@ export async function GithubGraph() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
         <div>
-          <div className="font-display text-[clamp(28px,3vw,38px)] leading-[0.9] font-bold tracking-[-0.05em] text-primary tabular-nums">
+          <div className="font-display text-[clamp(28px,3vw,38px)] leading-[0.9] font-bold tracking-[-0.02em] text-primary tabular-nums">
             <CountUp value={stats.total} />
           </div>
           <div className={cn('mt-3 text-[13px] text-muted-foreground')}>
@@ -100,7 +100,7 @@ export async function GithubGraph() {
         <div className="flex flex-wrap gap-x-12 gap-y-6">
           {summary.map((item) => (
             <div key={item.label}>
-              <div className="flex items-center gap-2 font-display text-[22px] leading-none font-bold tracking-[-0.03em]">
+              <div className="flex items-center gap-2 font-display text-[22px] leading-none font-bold">
                 {item.flame && <FlameIcon className="size-8 shrink-0" />}
                 <CountUp value={item.value} />
               </div>

@@ -57,7 +57,7 @@ export async function PixFigure() {
             {t('paid')}
           </span>
         </div>
-        <div className="mt-2 text-[22px] leading-none font-semibold tracking-[-0.02em] text-foreground tabular-nums">
+        <div className="mt-2 text-[22px] leading-none font-semibold text-foreground tabular-nums">
           {t('amount')}
         </div>
         <div className="relative mt-5">
