@@ -94,7 +94,7 @@ flowchart TB
 | --------- | ----------- |
 | **Core** | Next.js 16, React 19, TypeScript 5 |
 | **Estilo** | Tailwind CSS 4, Tailwind Typography, tw-animate-css |
-| **Interface e animação** | Radix UI, Motion, cmdk, Lucide e Tabler Icons |
+| **Interface e animação** | Radix UI, Motion, cmdk, ícones próprios e Tabler Icons |
 | **Figuras** | @lucasmarkes/hairline |
 | **Dados e estado** | Zod, nuqs (estado na URL), Day.js |
 | **Idiomas e tema** | next-intl, next-themes, cookies-next |

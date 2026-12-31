@@ -8,10 +8,10 @@ import {
   CommandItem,
   CommandList,
 } from '@components/ui/command'
+import { CheckIcon, ChevronDownIcon } from '@components/ui/icons'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { getTopicDisplayName } from '@utils/get-topic-display-name'
 import { cn } from 'cn'
-import { Check, ChevronDown } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { TopicLogoImage } from './topic-logo-image'
 import { getTopicLogo } from './topic-to-logo'
@@ -45,7 +45,7 @@ export function TechFilter({
               {selected.length}
             </span>
           )}
-          <ChevronDown className="size-4 text-muted-foreground" />
+          <ChevronDownIcon className="size-4 text-muted-foreground" />
         </button>
       </PopoverTrigger>
 
@@ -69,7 +69,7 @@ export function TechFilter({
                     <TopicLogoImage logo={logo} topic={topic} size={16} />
                     {getTopicDisplayName(topic)}
                     {isSelected && (
-                      <Check className="ml-auto size-4 text-primary" />
+                      <CheckIcon className="ml-auto size-4 text-primary" />
                     )}
                   </CommandItem>
                 )

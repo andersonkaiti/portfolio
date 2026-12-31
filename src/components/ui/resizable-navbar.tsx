@@ -1,8 +1,8 @@
 'use client'
 
+import { CloseIcon, MenuIcon } from '@components/ui/icons'
 import { useInstantArrival } from '@hooks/use-instant-arrival'
 import { useLenis } from '@providers/lenis'
-import { IconMenu2, IconX } from '@tabler/icons-react'
 import { cn } from 'cn'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
@@ -341,7 +341,11 @@ export function MobileNavToggle({
       aria-label={isOpen ? 'Close menu' : 'Open menu'}
       aria-expanded={isOpen}
     >
-      {isOpen ? <IconX className="size-5" /> : <IconMenu2 className="size-5" />}
+      {isOpen ? (
+        <CloseIcon className="size-5" />
+      ) : (
+        <MenuIcon className="size-5" />
+      )}
     </button>
   )
 }

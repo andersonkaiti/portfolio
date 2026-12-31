@@ -1,12 +1,14 @@
 import {
+  BinIcon,
+  CheckIcon,
+  EyeIcon,
+  PencilIcon,
+  ShieldIcon,
+} from '@components/ui/icons'
+import {
   IconBrandAppleFilled,
   IconBrandFacebookFilled,
   IconBrandGoogleFilled,
-  IconCheck,
-  IconEye,
-  IconPencil,
-  IconShieldCheckFilled,
-  IconTrash,
 } from '@tabler/icons-react'
 import { cn } from 'cn'
 import { getTranslations } from 'next-intl/server'
@@ -18,7 +20,7 @@ const PROVIDERS = [
   { name: 'Facebook', icon: IconBrandFacebookFilled },
 ]
 
-const ACTIONS = [IconEye, IconPencil, IconTrash]
+const ACTIONS = [EyeIcon, PencilIcon, BinIcon]
 
 const ROLES = [
   { key: 'admin', grants: 3 },
@@ -64,7 +66,7 @@ export async function AuthFigure() {
         </div>
 
         <span className="fig-raised absolute top-15 right-20 grid size-14 place-items-center rounded-2xl text-primary lg:top-[52px] lg:right-28">
-          <IconShieldCheckFilled className="size-7" />
+          <ShieldIcon className="size-7" />
           <i
             className="fig-ping"
             style={{ '--d': '.75s', '--s': '1.4' } as CSSProperties}
@@ -94,7 +96,7 @@ export async function AuthFigure() {
                 <span className="mr-auto">{t(role.key)}</span>
                 {ACTIONS.map((_, index) =>
                   index < role.grants ? (
-                    <IconCheck
+                    <CheckIcon
                       className={cn('size-4', active && 'fig-hop text-primary')}
                       key={index.toString()}
                       style={

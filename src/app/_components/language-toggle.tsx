@@ -1,11 +1,11 @@
 'use client'
 
 import { Button } from '@components/ui/button'
+import { CheckIcon, SpinnerIcon } from '@components/ui/icons'
 import { Popover, PopoverContent, PopoverTrigger } from '@components/ui/popover'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
 import { setCookie } from 'cookies-next'
-import { Check, Loader2 } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useRouter } from 'next/navigation'
 import { useLocale } from 'next-intl'
@@ -54,7 +54,7 @@ export function LanguageToggle() {
                 transition={{ duration: 0.2, ease: 'easeOut' }}
                 className="flex"
               >
-                <Loader2 className="size-4 animate-spin" />
+                <SpinnerIcon className="size-4 animate-spin" />
               </motion.span>
             ) : (
               <motion.span
@@ -116,7 +116,7 @@ function CheckMark() {
       transition={{ duration: 0.2, ease: 'easeOut' }}
       className="flex"
     >
-      <Check className="size-4" />
+      <CheckIcon className="size-4" />
     </motion.span>
   )
 }

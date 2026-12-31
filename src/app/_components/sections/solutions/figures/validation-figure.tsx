@@ -1,6 +1,6 @@
+import { CodeFileIcon } from '@components/ui/icons'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
-import { FileCode2 } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
 
@@ -90,7 +90,7 @@ function Pane({
       className={cn('min-w-0 overflow-hidden border-foreground/8', className)}
     >
       <div className="flex items-center gap-2 border-b border-foreground/8 px-4 py-3 text-[13px] leading-none whitespace-nowrap text-foreground">
-        <FileCode2 className="size-3.5 shrink-0 text-muted-foreground" />
+        <CodeFileIcon className="size-3.5 shrink-0 text-muted-foreground" />
         {path}
       </div>
       <div

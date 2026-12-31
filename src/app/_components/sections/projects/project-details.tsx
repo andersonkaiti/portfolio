@@ -1,10 +1,10 @@
+import { ExternalIcon } from '@components/ui/icons'
 import { IconBrandGithub } from '@tabler/icons-react'
 import { formatTitle } from '@utils/format-title'
 import { formatTopic } from '@utils/format-topic'
 import { cn } from 'cn'
 import dayjs from 'dayjs'
 import 'dayjs/locale/pt-br'
-import { ArrowUpRight } from 'lucide-react'
 import { useLocale } from 'next-intl'
 import { TopicLogoImage } from './topic-logo-image'
 import { getTopicLogo } from './topic-to-logo'
@@ -107,7 +107,7 @@ export function ProjectDetails({
             className={cn(BUTTON, 'bg-foreground text-background')}
           >
             {demoLabel}
-            <ArrowUpRight aria-hidden="true" className="size-4" />
+            <ExternalIcon aria-hidden="true" className="size-4" />
           </a>
         )}
         <a

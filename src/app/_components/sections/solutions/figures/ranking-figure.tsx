@@ -1,5 +1,5 @@
+import { HeartIcon, RiseIcon } from '@components/ui/icons'
 import { cn } from 'cn'
-import { ArrowUp, Heart } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
 
@@ -51,7 +51,7 @@ export async function RankingFigure() {
           <div className="min-w-0 leading-none">
             <div className="font-medium text-foreground">{t('you')}</div>
             <div className="mt-2 flex items-center gap-1 text-xs leading-none whitespace-nowrap text-primary">
-              <ArrowUp
+              <RiseIcon
                 className="fig-hop size-3"
                 strokeWidth={2.5}
                 style={{ '--d': '.5s' } as CSSProperties}
@@ -72,7 +72,7 @@ export async function RankingFigure() {
           className="fig-raised fig-msg absolute right-6 bottom-4 flex items-center gap-2 rounded-full py-2.5 pr-4 pl-3 text-xs leading-none text-foreground md:right-8"
           style={{ '--t': '1.8s' } as CSSProperties}
         >
-          <Heart className="size-3.5 fill-primary text-primary" />
+          <HeartIcon className="size-3.5 fill-primary text-primary" />
           {t('cheer')}
         </div>
       </div>

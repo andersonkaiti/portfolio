@@ -2,10 +2,10 @@
 
 import { CactusFigure } from '@components/iso/cactus-figure'
 import { Button } from '@components/ui/button'
+import { CloseIcon } from '@components/ui/icons'
 import type { IGithubRepository } from '@http/get-projects'
 import { getTopicDisplayName } from '@utils/get-topic-display-name'
 import { cn } from 'cn'
-import { X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 import { TopicLogoImage } from './topic-logo-image'
@@ -76,7 +76,7 @@ export function ProjectsEmpty({
             className={CHIP}
           >
             “{query}”
-            <X aria-hidden="true" className="size-3.5" />
+            <CloseIcon aria-hidden="true" className="size-3.5" />
           </button>
         )}
         {techs.map((topic) => {
@@ -93,7 +93,7 @@ export function ProjectsEmpty({
             >
               {logo && <TopicLogoImage logo={logo} topic={topic} size={14} />}
               {name}
-              <X aria-hidden="true" className="size-3.5" />
+              <CloseIcon aria-hidden="true" className="size-3.5" />
             </button>
           )
         })}

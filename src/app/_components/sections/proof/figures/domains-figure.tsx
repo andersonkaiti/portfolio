@@ -1,13 +1,19 @@
-import { HeartPulse, Landmark, Trophy, Truck, Wallet } from 'lucide-react'
+import {
+  CivicIcon,
+  HealthIcon,
+  TrophyIcon,
+  TruckIcon,
+  WalletIcon,
+} from '@components/ui/icons'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
 
 const DOMAINS = [
-  { key: 'fintech', icon: Wallet },
-  { key: 'logistics', icon: Truck },
-  { key: 'health', icon: HeartPulse },
-  { key: 'engagement', icon: Trophy },
-  { key: 'publicSector', icon: Landmark },
+  { key: 'fintech', icon: WalletIcon },
+  { key: 'logistics', icon: TruckIcon },
+  { key: 'health', icon: HealthIcon },
+  { key: 'engagement', icon: TrophyIcon },
+  { key: 'publicSector', icon: CivicIcon },
 ] as const
 
 export async function DomainsFigure() {

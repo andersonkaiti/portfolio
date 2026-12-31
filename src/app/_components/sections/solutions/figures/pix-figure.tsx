@@ -1,5 +1,5 @@
 import { Fade } from '@components/ui/fade'
-import { Check } from 'lucide-react'
+import { CheckIcon } from '@components/ui/icons'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
 
@@ -48,7 +48,7 @@ export async function PixFigure() {
           <span className="text-muted-foreground">Pix</span>
           <span className="flex items-center gap-1.5 text-primary">
             <span className="relative rounded-full">
-              <Check className="size-3.5" />
+              <CheckIcon className="size-3.5" />
               <i
                 className="fig-ping"
                 style={{ '--d': '.95s', '--s': '2.2' } as CSSProperties}

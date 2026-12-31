@@ -1,7 +1,7 @@
 import { PageTransition } from '@components/motion/page-transition'
 import { Ascii404 } from '@components/ui/ascii-404'
 import { Button } from '@components/ui/button'
-import { ChevronLeft } from 'lucide-react'
+import { BackIcon } from '@components/ui/icons'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 
@@ -27,7 +27,7 @@ export default async function NotFound() {
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Button asChild>
             <Link href="/">
-              <ChevronLeft className="size-4" /> {t('home')}
+              <BackIcon className="size-4" /> {t('home')}
             </Link>
           </Button>
           <Button asChild variant="ghost">

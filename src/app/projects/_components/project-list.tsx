@@ -2,10 +2,10 @@
 
 import { TitleMorph } from '@components/motion/title-morph'
 import { TitleMorphReturn } from '@components/motion/title-morph-return'
+import { BackIcon } from '@components/ui/icons'
 import { Reveal } from '@components/ui/reveal'
 import type { IGithubRepository } from '@http/get-projects'
 import { cn } from 'cn'
-import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useAvailableTechs } from '../_hooks/use-available-techs'
@@ -49,7 +49,7 @@ export function ProjectList({ projects }: ProjectListProps) {
               'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',
             )}
           >
-            <ArrowLeft className="size-[18px]" /> {t('backToHome')}
+            <BackIcon className="size-[18px]" /> {t('backToHome')}
           </Link>
         </TitleMorphReturn>
       </Reveal>

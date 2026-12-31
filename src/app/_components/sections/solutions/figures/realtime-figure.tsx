@@ -1,6 +1,6 @@
+import { BoltIcon } from '@components/ui/icons'
 import { jetBrainsMono } from '@lib/fonts'
 import { cn } from 'cn'
-import { Zap } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
 
@@ -22,7 +22,7 @@ export function RealtimeFigure() {
           style={{ '--t': '.8s', '--d': '.4s' } as CSSProperties}
         />
         <span className="fig-raised relative grid size-14 place-items-center rounded-2xl text-primary">
-          <Zap className="size-6 fill-current" />
+          <BoltIcon className="size-6 fill-current" />
           <i
             className="fig-ping"
             style={{ '--d': '.7s', '--s': '1.35' } as CSSProperties}

@@ -3,11 +3,11 @@ import { PageTransition } from '@components/motion/page-transition'
 import { TitleMorph } from '@components/motion/title-morph'
 import { TitleMorphReturn } from '@components/motion/title-morph-return'
 import { TitleMorphSource } from '@components/motion/title-morph-source'
+import { BackIcon } from '@components/ui/icons'
 import { Reveal } from '@components/ui/reveal'
 import { getInfoPage, type InfoPageKey } from '@lib/agents/content'
 import { CONTACT, SITE_URL } from '@lib/agents/site'
 import { cn } from 'cn'
-import { ArrowLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
@@ -63,7 +63,7 @@ export async function InfoPage({ pageKey }: { pageKey: InfoPageKey }) {
                   'inline-flex min-h-11 items-center gap-2.5 text-sm text-muted-foreground no-underline transition-colors hover:text-foreground',
                 )}
               >
-                <ArrowLeft className="size-[18px]" /> {t('home')}
+                <BackIcon className="size-[18px]" /> {t('home')}
               </Link>
             </TitleMorphReturn>
           </Reveal>

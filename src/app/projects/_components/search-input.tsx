@@ -1,7 +1,7 @@
 'use client'
 
+import { CloseIcon, SearchIcon } from '@components/ui/icons'
 import { Input } from '@components/ui/input'
-import { Search, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 interface SearchInputProps {
@@ -14,7 +14,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
 
   return (
     <div className="relative w-full">
-      <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
 
       <Input
         type="text"
@@ -32,7 +32,7 @@ export function SearchInput({ value, onChange }: SearchInputProps) {
           aria-label={t('clearSearch')}
           type="button"
         >
-          <X className="size-4" />
+          <CloseIcon className="size-4" />
         </button>
       )}
     </div>

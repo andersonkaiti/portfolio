@@ -1,12 +1,12 @@
-import { cn } from 'cn'
 import {
-  Bike,
-  Check,
-  LayoutDashboard,
-  type LucideIcon,
-  Package,
-  Smartphone,
-} from 'lucide-react'
+  BikeIcon,
+  CheckIcon,
+  type Icon as DrawnIcon,
+  PanelIcon,
+  ParcelIcon,
+  PhoneIcon,
+} from '@components/ui/icons'
+import { cn } from 'cn'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
 
@@ -14,22 +14,22 @@ type State = 'done' | 'active' | 'next'
 
 const APPS: {
   key: 'customer' | 'panel' | 'courier'
-  icon: LucideIcon
+  icon: DrawnIcon
   steps: { key: string; state: State; at?: string }[]
 }[] = [
   {
     key: 'customer',
-    icon: Smartphone,
+    icon: PhoneIcon,
     steps: [{ key: 'placed', state: 'done', at: '.45s' }],
   },
   {
     key: 'panel',
-    icon: LayoutDashboard,
+    icon: PanelIcon,
     steps: [{ key: 'assigned', state: 'done', at: '.7s' }],
   },
   {
     key: 'courier',
-    icon: Bike,
+    icon: BikeIcon,
     steps: [
       { key: 'onTheWay', state: 'active', at: '1.05s' },
       { key: 'delivered', state: 'next' },
@@ -45,7 +45,7 @@ export async function DeliveryFigure() {
       <div className="mx-auto w-fit">
         <div className="flex items-center gap-3 font-medium text-foreground">
           <span className="fig-raised grid size-8 place-items-center rounded-full">
-            <Package className="size-4" />
+            <ParcelIcon className="size-4" />
           </span>
           {t('order')}
         </div>
@@ -101,7 +101,7 @@ function Status({ state, at }: { state: State; at?: string }) {
           style={{ '--d': at, '--s': '2.2' } as CSSProperties}
         />
       )}
-      {state === 'done' && <Check className="size-2.5" strokeWidth={3} />}
+      {state === 'done' && <CheckIcon className="size-2.5" strokeWidth={3} />}
       {state === 'active' && (
         <span className="h-2 w-1 translate-x-0.5 rounded-r-full bg-primary" />
       )}
