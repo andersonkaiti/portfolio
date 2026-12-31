@@ -53,23 +53,23 @@ export function ProjectDetails({
 
   return (
     <div className="flex flex-col">
-      <time
-        dateTime={updated.format('YYYY-MM')}
-        className="text-sm text-muted-foreground"
-      >
-        {isPortuguese
-          ? updated.locale('pt-br').format('MMM[.] YYYY')
-          : updated.format('MMM YYYY')}
-      </time>
-
       <Heading
         className={cn(
-          'mt-1.5 leading-[1.15] font-semibold tracking-[-0.02em]',
+          'leading-[1.15] font-semibold',
           size === 'lg' ? 'text-[24px]' : 'text-xl',
         )}
       >
         {title}
       </Heading>
+
+      <time
+        dateTime={updated.format('YYYY-MM')}
+        className="mt-2 text-sm text-muted-foreground"
+      >
+        {isPortuguese
+          ? updated.locale('pt-br').format('MMM[.] YYYY')
+          : updated.format('MMM YYYY')}
+      </time>
 
       {description && (
         <p className="mt-3 max-w-[38em] text-base leading-relaxed text-body">

@@ -1,7 +1,6 @@
 import { TitleMorphSource } from '@components/motion/title-morph-source'
 import { Reveal } from '@components/ui/reveal'
 import type { IGithubRepository } from '@http/get-projects'
-import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { Project } from './project'
@@ -32,10 +31,9 @@ export async function ProjectList({ projects }: ProjectListProps) {
           <Link
             href="/projects"
             prefetch
-            className="btn inline-flex min-h-16 items-center gap-3.5 rounded-full border-[1.5px] border-foreground px-8 text-[17px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
+            className="btn inline-flex min-h-16 items-center rounded-full border-[1.5px] border-foreground px-8 text-[17px] font-semibold text-foreground no-underline hover:bg-foreground hover:text-background"
           >
             {t('viewAll')}
-            <ArrowRight aria-hidden="true" className="size-5" />
           </Link>
         </TitleMorphSource>
       </Reveal>
