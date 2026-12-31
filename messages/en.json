@@ -19,7 +19,7 @@
     "title": "Anderson Kaiti",
     "headline": "From front end to deploy, in",
     "headlineAccent": "TypeScript",
-    "subtitle": "I'm a full-stack developer working with React, Next.js, Node.js, AWS serverless and automated tests.",
+    "subtitle": "I'm <name>Anderson Kaiti</name>, a full-stack developer. I work with React, Next.js, Node.js, AWS serverless and automated tests.",
     "cta": "Let's talk",
     "linkedin": "LinkedIn",
     "artLabel": "Terminal running a release: lint, type check, Vitest tests and the build pass, then the site deploys to production"

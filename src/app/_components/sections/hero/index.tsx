@@ -37,30 +37,31 @@ export async function HeroSection() {
       id="hero"
     >
       <AsciiField className="ascii-field absolute inset-0 -z-10 size-full opacity-40 md:opacity-90" />
-      <h1>
-        <span className="block text-[22px] leading-tight font-semibold tracking-[-0.02em] sm:text-2xl">
-          <WordReveal text={t('title')} />
-        </span>{' '}
-        <span className="mt-4 block max-w-[13em] text-balance font-display text-[clamp(36px,min(5vw,9vh),64px)] leading-[1.08] font-semibold tracking-[-0.035em]">
-          <WordReveal text={t('headline')} offset={countWords(t('title'))} />{' '}
-          <span className="whitespace-nowrap text-primary">
-            <span aria-hidden="true" className="text-primary/55">
-              {'</'}
-            </span>
-            <WordReveal
-              text={t('headlineAccent')}
-              offset={countWords(`${t('title')} ${t('headline')}`)}
-            />
-            <span aria-hidden="true" className="text-primary/55">
-              {'>'}
-            </span>
+      <h1 className="max-w-[13em] text-balance font-display text-[clamp(36px,min(5vw,9vh),64px)] leading-[1.08] font-semibold tracking-[-0.035em]">
+        <WordReveal text={t('headline')} />{' '}
+        <span className="whitespace-nowrap text-primary">
+          <span aria-hidden="true" className="text-primary/55">
+            {'</'}
+          </span>
+          <WordReveal
+            text={t('headlineAccent')}
+            offset={countWords(t('headline'))}
+          />
+          <span aria-hidden="true" className="text-primary/55">
+            {'>'}
           </span>
         </span>
       </h1>
 
       <Rise delay={300}>
         <p className="mt-6 max-w-[34em] text-pretty text-[17px] leading-normal text-body">
-          {t('subtitle')}
+          {t.rich('subtitle', {
+            name: (chunks) => (
+              <strong className="font-semibold text-foreground">
+                {chunks}
+              </strong>
+            ),
+          })}
         </p>
       </Rise>
 

@@ -79,7 +79,7 @@ async function homeMarkdown(): Promise<string> {
 
   return `# ${t('hero.title')}. ${t('hero.headline')} ${t('hero.headlineAccent')}
 
-> ${t('hero.subtitle')}
+> ${t.markup('hero.subtitle', { name: (chunks) => chunks })}
 
 ${t('hero.available')}. ${t('work.openToValue')} · ${t('work.formatValue')} · ${t('work.languagesValue')}.
 
