@@ -111,9 +111,9 @@ export function LanguageToggle() {
 function CheckMark() {
   return (
     <motion.span
-      initial={{ scale: 0.4, opacity: 0 }}
+      initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 24 }}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
       className="flex"
     >
       <Check className="size-4" />
