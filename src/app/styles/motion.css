@@ -1,5 +1,6 @@
 [data-instant] .fade-word,
 [data-instant] .rise,
+[data-instant] .release-card,
 [data-instant] .nav-in {
   animation-duration: 0s;
   animation-delay: 0s;
