@@ -1,4 +1,5 @@
 .release-card {
+  --veil: 10%;
   max-height: 15.5rem;
   overflow: hidden;
   padding: 3px;
@@ -10,9 +11,14 @@
     var(--hub-rim-c)
   );
   box-shadow:
-    0 0 0 1px var(--hub-outline),
+    0 0 0 1px
+    color-mix(in srgb, var(--background) var(--veil), var(--hub-outline)),
     inset 0 1px 0 rgb(255 255 255 / 0.45);
   animation: release-rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.42s backwards;
+}
+
+.dark .release-card {
+  --veil: 30%;
 }
 
 @keyframes release-rise {
@@ -46,7 +52,12 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 35%, var(--background) 98%);
+  background-color: color-mix(
+    in srgb,
+    var(--background) var(--veil),
+    transparent
+  );
+  background-image: linear-gradient(transparent 35%, var(--background) 98%);
   pointer-events: none;
 }
 

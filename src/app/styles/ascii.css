@@ -65,23 +65,32 @@ main > #hero ~ section {
   opacity: 1;
 }
 
-.ascii-field[data-ready] {
-  animation: ascii-in 1.8s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s backwards;
+.sunrise canvas {
+  image-rendering: pixelated;
 }
 
-@keyframes ascii-in {
+.sunrise {
+  opacity: 0;
+}
+
+.sunrise[data-ready] {
+  opacity: 1;
+  animation: dawn 1.8s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s backwards;
+}
+
+@keyframes dawn {
   from {
     opacity: 0;
   }
 }
 
-[data-instant] .ascii-field[data-ready] {
+[data-instant] .sunrise[data-ready] {
   animation-duration: 0s;
   animation-delay: 0s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ascii-field[data-ready] {
+  .sunrise[data-ready] {
     animation: none;
   }
 }

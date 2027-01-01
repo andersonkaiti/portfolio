@@ -1,10 +1,10 @@
-import { AsciiField } from '@components/ui/ascii-field'
 import { countWords, WordReveal } from '@components/ui/word-reveal'
 import { cn } from 'cn'
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
 import { ReleaseFigure } from './release-figure'
+import { Sunrise } from './sunrise'
 
 function Rise({
   delay,
@@ -33,10 +33,9 @@ export async function HeroSection() {
 
   return (
     <header
-      className="relative mx-auto flex w-full max-w-6xl scroll-mt-[150px] flex-col items-center px-6 pt-20 text-center md:px-10 lg:pt-36"
+      className="relative mx-auto flex w-full max-w-6xl scroll-mt-[150px] flex-col items-center px-6 pt-20 text-center md:px-10 lg:pt-24"
       id="hero"
     >
-      <AsciiField className="ascii-field absolute inset-0 -z-10 size-full opacity-40 md:opacity-90" />
       <h1 className="max-w-[13em] text-balance font-display text-[clamp(32px,min(4vw,7vh),48px)] leading-[1.12] font-semibold tracking-[-0.02em]">
         <WordReveal text={t('headline')} />{' '}
         <span className="whitespace-nowrap text-primary">
@@ -83,7 +82,9 @@ export async function HeroSection() {
         </Link>
       </Rise>
 
-      <div className="mt-14 w-full min-w-0 max-w-4xl text-left">
+      <Sunrise />
+
+      <div className="w-full min-w-0 max-w-4xl text-left">
         <ReleaseFigure label={t('artLabel')} />
       </div>
     </header>
