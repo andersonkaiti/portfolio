@@ -1,4 +1,5 @@
 import { LiveScope } from '@components/ui/live-scope'
+import { Particles } from '@components/ui/particles'
 import { Reveal } from '@components/ui/reveal'
 import {
   SectionHeader,
@@ -13,6 +14,7 @@ import { ProjectsFigure } from './figures/projects-figure'
 import { YearsFigure } from './figures/years-figure'
 import { GithubGraph } from './github-graph'
 import { LoadingSkeleton } from './loading-skeleton'
+import particles from './particles.png'
 import { ProofStat } from './proof-stat'
 
 const STATS = [
@@ -38,7 +40,11 @@ export async function ProofSection() {
       id="proof"
       className="scroll-mt-[120px] space-y-8 pt-14 pb-6 md:space-y-10 md:pt-20"
     >
-      <div className="mx-auto w-full max-w-6xl px-6 md:px-10">
+      <div className="relative mx-auto w-full max-w-6xl px-6 md:px-10">
+        <Particles
+          art={particles}
+          className="-top-14 right-0 h-28 w-48 md:-top-20 md:h-38 md:w-128 xl:w-192"
+        />
         <SectionHeader side="left">
           <SectionLabel aria-hidden="true">{t('title')}</SectionLabel>
           <SectionTitle className="sr-only">{t('title')}</SectionTitle>

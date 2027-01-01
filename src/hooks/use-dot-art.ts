@@ -9,6 +9,7 @@ function paint(
   canvas: HTMLCanvasElement,
   image: HTMLImageElement,
   width: number,
+  anchor: number,
 ) {
   const ctx = canvas.getContext('2d')
 
@@ -32,7 +33,7 @@ function paint(
   ctx.imageSmoothingEnabled = false
   ctx.drawImage(
     image,
-    (image.width - cols) / 2,
+    (image.width - cols) * anchor,
     dark ? 0 : rows,
     cols,
     rows,
@@ -51,7 +52,10 @@ function paint(
   }
 }
 
-export function useDotArt<T extends HTMLElement>({ src }: StaticImageData) {
+export function useDotArt<T extends HTMLElement>(
+  { src }: StaticImageData,
+  anchor = 0.5,
+) {
   const ref = useRef<T>(null)
 
   useEffect(() => {
@@ -66,7 +70,7 @@ export function useDotArt<T extends HTMLElement>({ src }: StaticImageData) {
     let active = true
 
     const draw = () => {
-      paint(canvas, image, target.clientWidth)
+      paint(canvas, image, target.clientWidth, anchor)
       target.setAttribute('data-ready', '')
     }
 
@@ -86,7 +90,7 @@ export function useDotArt<T extends HTMLElement>({ src }: StaticImageData) {
       resize.disconnect()
       theme.disconnect()
     }
-  }, [src])
+  }, [src, anchor])
 
   return ref
 }

@@ -1,8 +1,10 @@
+import { Particles } from '@components/ui/particles'
 import { Reveal } from '@components/ui/reveal'
 import { SectionContainer, SectionTitle } from '@components/ui/section'
 import { cn } from 'cn'
 import { getTranslations } from 'next-intl/server'
 import type { CSSProperties } from 'react'
+import particles from './particles.png'
 
 const INCLUDES = ['i1', 'i2', 'i3', 'i4', 'i5', 'i6'] as const
 
@@ -15,7 +17,11 @@ export async function WorkSection() {
   const t = await getTranslations('work')
 
   return (
-    <SectionContainer id="work">
+    <SectionContainer id="work" className="relative">
+      <Particles
+        art={particles}
+        className="top-0 right-0 h-28 w-48 md:w-96 lg:h-92 xl:w-128"
+      />
       <div>
         <Reveal>
           <SectionTitle>{t('title')}</SectionTitle>

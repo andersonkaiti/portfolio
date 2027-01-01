@@ -65,8 +65,34 @@ main > #hero ~ section {
   opacity: 1;
 }
 
+.particles {
+  position: absolute;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particles canvas {
+  position: absolute;
+  top: 1px;
+  right: 0;
+}
+
+.particles canvas,
 .sunrise canvas {
   image-rendering: pixelated;
+}
+
+@media (width < 80rem) {
+  .particles {
+    mask-image: radial-gradient(
+      100% 100% at 100% 0%,
+      #000,
+      rgb(0 0 0 / 0.5) 45%,
+      rgb(0 0 0 / 0.14) 75%,
+      transparent
+    );
+  }
 }
 
 .sunrise {
